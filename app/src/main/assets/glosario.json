@@ -1,0 +1,167 @@
+{
+  "terminos": [
+    {
+      "termino": "Aguja",
+      "definicion": "Pieza de metal con ojo por donde pasa el hilo. Las de máquina se eligen por número (grosor) y tipo según la tela."
+    },
+    {
+      "termino": "Alfiler",
+      "definicion": "Sujeta temporalmente las telas antes de coser. Se colocan perpendiculares al borde."
+    },
+    {
+      "termino": "Bies",
+      "mexico": "bies o sesgo",
+      "definicion": "Dirección diagonal a 45° respecto al hilo de la tela; en esa dirección la tela estira. También se llama así a la tira cortada en esa dirección."
+    },
+    {
+      "termino": "Canilla",
+      "mexico": "canilla o bobina",
+      "definicion": "Carrete pequeño que va debajo de la placa y da el hilo inferior de la puntada."
+    },
+    {
+      "termino": "Carrete",
+      "definicion": "Rollo de hilo que va en el portacarretes de la máquina."
+    },
+    {
+      "termino": "Cierre",
+      "mexico": "cierre (en España: cremallera)",
+      "definicion": "Cinta con dientes y jalador para abrir y cerrar una abertura."
+    },
+    {
+      "termino": "Costura",
+      "definicion": "Línea de puntadas que une dos o más piezas de tela."
+    },
+    {
+      "termino": "Derecho de la tela",
+      "definicion": "La cara bonita de la tela, la que queda por fuera de la prenda."
+    },
+    {
+      "termino": "Revés de la tela",
+      "definicion": "La cara interior de la tela."
+    },
+    {
+      "termino": "Descosedor",
+      "definicion": "Herramienta con punta y cuchilla pequeña para cortar puntadas y abrir ojales."
+    },
+    {
+      "termino": "Dobladillo",
+      "mexico": "bastilla",
+      "definicion": "Doblez cosido en el borde de una prenda (por ejemplo, el bajo del pantalón) para terminarlo."
+    },
+    {
+      "termino": "Entretela",
+      "definicion": "Tela de refuerzo, que puede ser adherible con plancha, que da firmeza a pretinas, cuellos y zonas de ojales."
+    },
+    {
+      "termino": "Escuadrar",
+      "definicion": "En el trazo de moldes, trazar una línea a 90° de otra."
+    },
+    {
+      "termino": "Gis de sastre",
+      "mexico": "gis (en España: jaboncillo o tiza)",
+      "definicion": "Tiza plana para marcar la tela; se borra con el cepillo o al lavar."
+    },
+    {
+      "termino": "Hilo de la tela",
+      "mexico": "hilo recto o hilo",
+      "definicion": "Dirección de los hilos paralelos al orillo. La flecha del molde se coloca paralela al orillo."
+    },
+    {
+      "termino": "Hilván",
+      "definicion": "Puntada larga y temporal para unir o marcar; se quita después."
+    },
+    {
+      "termino": "Línea de raya",
+      "definicion": "En el pantalón, la línea vertical del centro de cada pierna; coincide con el hilo de la tela y es donde se plancha la raya."
+    },
+    {
+      "termino": "Margen de costura",
+      "definicion": "Distancia entre la línea de costura y el borde cortado. En la app es de 1.5 cm por defecto."
+    },
+    {
+      "termino": "Molde",
+      "mexico": "molde (en España: patrón)",
+      "definicion": "Plantilla de papel con la forma de cada pieza de la prenda."
+    },
+    {
+      "termino": "Manta",
+      "mexico": "manta (prueba en manta)",
+      "definicion": "Tela de algodón económica que se usa para hacer una prueba de la prenda antes de cortar la tela definitiva."
+    },
+    {
+      "termino": "Ojal",
+      "definicion": "Abertura reforzada con puntadas por donde pasa el botón."
+    },
+    {
+      "termino": "Orillo",
+      "definicion": "Borde de fábrica a lo largo de la tela, que no se deshilacha."
+    },
+    {
+      "termino": "Piquete",
+      "definicion": "Pequeña marca en el borde del molde y la tela para hacer coincidir las piezas al coserlas. Por convención, uno en el delantero y dos en el trasero."
+    },
+    {
+      "termino": "Pinza",
+      "definicion": "Doblez cosido en forma de triángulo que da forma a la prenda, por ejemplo en la cintura del pantalón."
+    },
+    {
+      "termino": "Planchar abierto",
+      "definicion": "Abrir con la plancha los dos márgenes de una costura, uno a cada lado."
+    },
+    {
+      "termino": "Prensatelas",
+      "mexico": "prensatelas o pie",
+      "definicion": "Pieza de la máquina que presiona la tela contra los dientes de arrastre. Hay prensatelas para cierre, ojal, sobrehilado, etc."
+    },
+    {
+      "termino": "Dientes de arrastre",
+      "definicion": "Dientes metálicos bajo el prensatelas que avanzan la tela en cada puntada."
+    },
+    {
+      "termino": "Pretina",
+      "definicion": "Tira que termina la cintura del pantalón o la falda."
+    },
+    {
+      "termino": "Bragueta",
+      "definicion": "Abertura delantera del pantalón, normalmente con cierre."
+    },
+    {
+      "termino": "Puntada",
+      "definicion": "Cada vuelta del hilo que entra y sale de la tela."
+    },
+    {
+      "termino": "Remate",
+      "definicion": "Puntadas en reversa al inicio y al final de una costura para que no se deshaga."
+    },
+    {
+      "termino": "Sobrehilado",
+      "mexico": "sobrehilado; a la máquina especial se le dice overlock",
+      "definicion": "Puntada que envuelve el borde cortado para que no se deshilache."
+    },
+    {
+      "termino": "Tensión",
+      "definicion": "Fuerza con que la máquina sujeta el hilo. Si está equilibrada, el cruce de los hilos queda entre las capas."
+    },
+    {
+      "termino": "Tira-hilo",
+      "definicion": "Palanca de la máquina que sube y baja jalando el hilo superior en cada puntada."
+    },
+    {
+      "termino": "Tiro",
+      "definicion": "Costura curva que va de la cintura delantera a la trasera pasando por la entrepierna. También la medida de altura de asiento."
+    },
+    {
+      "termino": "Entrepierna",
+      "definicion": "Costura interior de la pierna del pantalón; también la medida desde la entrepierna hasta el bajo."
+    },
+    {
+      "termino": "Trabilla",
+      "mexico": "presilla o trabilla [verificar]",
+      "definicion": "Tira pequeña cosida a la pretina por donde pasa el cinturón."
+    },
+    {
+      "termino": "Volante",
+      "definicion": "Rueda del lado derecho de la máquina; se gira siempre hacia ti para subir o bajar la aguja a mano."
+    }
+  ]
+}

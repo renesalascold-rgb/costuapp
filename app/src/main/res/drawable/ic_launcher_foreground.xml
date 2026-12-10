@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icono dibujado a mano: aguja con hilo formando una puntada. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- aguja -->
+    <path
+        android:fillColor="#FF5D4037"
+        android:pathData="M72,28 L76,32 L42,74 L36,78 L38,72 Z" />
+    <!-- ojo de la aguja -->
+    <path
+        android:fillColor="#FFF3E9DC"
+        android:pathData="M70,32 L72,34 L66,41 L64,39 Z" />
+    <!-- hilo -->
+    <path
+        android:strokeColor="#FFC0392B"
+        android:strokeWidth="2.5"
+        android:fillColor="#00000000"
+        android:strokeLineCap="round"
+        android:pathData="M67,37 C58,30 46,36 50,46 C54,56 40,60 34,52" />
+    <!-- puntadas -->
+    <path
+        android:strokeColor="#FF5D4037"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M30,84 L38,84 M44,84 L52,84 M58,84 L66,84 M72,84 L80,84" />
+</vector>

@@ -1,0 +1,49 @@
+{
+  "medidas": [
+    {
+      "id": "cintura",
+      "diagrama": "cintura",
+      "como": "Rodea la parte más angosta del torso (o donde quieres que quede la pretina) con la cinta paralela al suelo, sin apretar. Truco: amarra un cordón en la cintura y deja que se acomode solo; te sirve de referencia para las demás medidas."
+    },
+    {
+      "id": "cadera",
+      "diagrama": "cadera",
+      "como": "Con los pies juntos, rodea la parte más ancha de los glúteos con la cinta paralela al suelo. Mírate de lado en un espejo para comprobar que la cinta no esté inclinada."
+    },
+    {
+      "id": "altura_cadera",
+      "diagrama": "altura_cadera",
+      "como": "Por el costado, mide en vertical desde el cordón de la cintura hasta la línea donde tomaste la cadera."
+    },
+    {
+      "id": "tiro",
+      "diagrama": "tiro",
+      "como": "Siéntate derecho en una silla firme y plana. Por el costado, mide en vertical desde el cordón de la cintura hasta el asiento de la silla."
+    },
+    {
+      "id": "largo_exterior",
+      "diagrama": "largo_exterior",
+      "como": "De pie, por el costado, mide desde el cordón de la cintura hasta donde quieres que llegue el bajo (o hasta el suelo). Si usarás zapatos con tacón o suela gruesa, mídete con ellos."
+    },
+    {
+      "id": "entrepierna",
+      "diagrama": "entrepierna",
+      "como": "De pie, mide por la cara interna de la pierna desde la entrepierna (pegando la cinta al cuerpo) hasta el mismo largo que usaste en el largo exterior. Si es posible, que alguien más te ayude."
+    },
+    {
+      "id": "muslo",
+      "diagrama": "muslo",
+      "como": "Rodea la parte más ancha del muslo, cerca de la entrepierna, con la cinta horizontal y sin apretar."
+    },
+    {
+      "id": "rodilla",
+      "diagrama": "rodilla",
+      "como": "Rodea la rodilla por la mitad, con la pierna recta y la cinta horizontal."
+    },
+    {
+      "id": "bajo",
+      "diagrama": "bajo",
+      "como": "No es una medida del cuerpo: es el contorno que quieres en el bajo del pantalón. Lo más fácil es medir un pantalón que te guste: mide el bajo extendido de lado a lado y multiplícalo por 2. Comprueba que sea mayor que el contorno de tu talón y empeine para que el pie pase."
+    }
+  ]
+}

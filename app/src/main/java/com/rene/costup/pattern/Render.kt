@@ -1,0 +1,190 @@
+package com.rene.costup.pattern
+
+import kotlin.math.ceil
+import kotlin.math.max
+
+/**
+ * Pieza lista para dibujar (pantalla o PDF): todo en polilíneas, en cm.
+ * Así los dos dibujantes (Compose y PDF) no repiten cálculos.
+ */
+data class RenderPiece(
+    val name: String,
+    val cutInstruction: String,
+    val sewLine: List<Pt>,
+    val cutLine: List<Pt>,
+    val darts: List<List<Pt>>,
+    val grain: Pair<Pt, Pt>,
+    val notches: List<Pair<Pt, Pt>>,
+    val labelAt: Pt,
+    val bounds: Bounds,
+) {
+    fun translate(dx: Double, dy: Double): RenderPiece {
+        val d = Pt(dx, dy)
+        fun List<Pt>.t() = map { it + d }
+        return copy(
+            sewLine = sewLine.t(),
+            cutLine = cutLine.t(),
+            darts = darts.map { it.t() },
+            grain = (grain.first + d) to (grain.second + d),
+            notches = notches.map { (a, b) -> (a + d) to (b + d) },
+            labelAt = labelAt + d,
+            bounds = Bounds(bounds.minX + dx, bounds.minY + dy, bounds.maxX + dx, bounds.maxY + dy),
+        )
+    }
+}
+
+object RenderPrep {
+    /** Convierte una pieza en polilíneas agregando el margen de costura [seamAllowance] (cm). */
+    fun prepare(piece: Piece, seamAllowance: Double): RenderPiece {
+        val sew = Polyline.closed(piece.outline)
+        val cut = Polyline.offset(sew, seamAllowance)
+        val notchLen = max(seamAllowance, 0.6)
+        val notches = mutableListOf<Pair<Pt, Pt>>()
+        for (n in piece.notches) {
+            val i = Polyline.nearestIndex(sew, n.at)
+            val normal = Polyline.outwardNormalAt(sew, i)
+            val tangent = Pt(-normal.y, normal.x)
+            val offsets = if (n.count == 1) listOf(0.0) else listOf(-0.4, 0.4)
+            for (o in offsets) {
+                val base = n.at + tangent * o
+                notches += base to (base + normal * notchLen)
+            }
+        }
+        val darts = piece.darts.map { listOf(it.legA, it.apex, it.legB) }
+        val all = cut + sew
+        return RenderPiece(
+            name = piece.name,
+            cutInstruction = piece.cutInstruction,
+            sewLine = sew,
+            cutLine = cut,
+            darts = darts,
+            grain = piece.grainStart to piece.grainEnd,
+            notches = notches,
+            labelAt = piece.labelAt,
+            bounds = Bounds.of(all),
+        )
+    }
+
+    /**
+     * Coloca las piezas una al lado de otra (en horizontal) separadas [gapCm], empezando en (left, top).
+     */
+    fun arrange(pieces: List<RenderPiece>, gapCm: Double = 2.0, left: Double = 0.0, top: Double = 0.0): List<RenderPiece> {
+        var x = left
+        return pieces.map { p ->
+            val moved = p.translate(x - p.bounds.minX, top - p.bounds.minY)
+            x = moved.bounds.maxX + gapCm
+            moved
+        }
+    }
+
+    fun boundsOf(pieces: List<RenderPiece>): Bounds =
+        Bounds.of(pieces.flatMap { listOf(Pt(it.bounds.minX, it.bounds.minY), Pt(it.bounds.maxX, it.bounds.maxY)) })
+}
+
+/**
+ * Plan de impresión del PDF a escala 1:1 en hojas tamaño Carta (8.5 × 11 in = 612 × 792 pt).
+ * Es Kotlin puro para poder probar la escala sin Android.
+ *
+ * El contenido se organiza en cm así:
+ *  - Cuadro de prueba de 10 × 10 cm en (1, 1)–(11, 11).
+ *  - Las piezas empiezan en y = [PIECES_TOP_CM].
+ * Cada hoja muestra una "ventana" del contenido del tamaño del área imprimible.
+ */
+object PdfLayout {
+    const val PT_PER_INCH = 72.0
+    const val CM_PER_INCH = 2.54
+    const val PT_PER_CM = PT_PER_INCH / CM_PER_INCH
+    const val PAGE_W_PT = 612.0
+    const val PAGE_H_PT = 792.0
+    const val MARGIN_PT = 36.0 // 0.5 in: margen que casi todas las impresoras pueden imprimir
+    const val TEST_SQUARE_CM = 10.0
+    const val TEST_SQUARE_POS_CM = 1.0
+    const val PIECES_TOP_CM = 13.0
+
+    val printableWcm get() = (PAGE_W_PT - 2 * MARGIN_PT) / PT_PER_CM
+    val printableHcm get() = (PAGE_H_PT - 2 * MARGIN_PT) / PT_PER_CM
+
+    data class Page(val index: Int, val row: Int, val col: Int, val originXcm: Double, val originYcm: Double) {
+        /** Etiqueta tipo "A1": letra = fila, número = columna. */
+        val label: String get() = "${'A' + row}${col + 1}"
+    }
+
+    data class Plan(val rows: Int, val cols: Int, val pages: List<Page>)
+
+    fun plan(contentWcm: Double, contentHcm: Double): Plan {
+        val cols = max(1, ceil(contentWcm / printableWcm).toInt())
+        val rows = max(1, ceil(contentHcm / printableHcm).toInt())
+        val pages = ArrayList<Page>()
+        var i = 0
+        for (r in 0 until rows) for (c in 0 until cols) {
+            pages += Page(i++, r, c, c * printableWcm, r * printableHcm)
+        }
+        return Plan(rows, cols, pages)
+    }
+
+    /** Convierte un punto del contenido (cm) a coordenadas de la hoja (pt). */
+    fun toPagePt(page: Page, p: Pt): Pt =
+        Pt(MARGIN_PT + (p.x - page.originXcm) * PT_PER_CM, MARGIN_PT + (p.y - page.originYcm) * PT_PER_CM)
+
+    /** Rectángulo del cuadro de prueba en la primera hoja, en pt: (izq, arriba, der, abajo). */
+    fun testSquareOnFirstPagePt(): Bounds {
+        val first = Page(0, 0, 0, 0.0, 0.0)
+        val a = toPagePt(first, Pt(TEST_SQUARE_POS_CM, TEST_SQUARE_POS_CM))
+        val b = toPagePt(first, Pt(TEST_SQUARE_POS_CM + TEST_SQUARE_CM, TEST_SQUARE_POS_CM + TEST_SQUARE_CM))
+        return Bounds(a.x, a.y, b.x, b.y)
+    }
+}
+
+/**
+ * Calculadora de consumo de tela a partir de las piezas REALES del molde (con margen de costura).
+ * Acomodo simple y conservador: piezas con el hilo paralelo al orillo (rectángulo envolvente),
+ * en una sola capa o con la tela doblada a lo largo.
+ */
+object FabricCalculator {
+    data class Result(val lengthCm: Double, val folded: Boolean, val fits: Boolean, val note: String)
+
+    /**
+     * @param pieces piezas preparadas (con margen), con el hilo vertical (eje Y = largo de la tela).
+     * @param copies cuántas veces se corta cada pieza.
+     * @param fabricWidthCm ancho de la tela de orillo a orillo.
+     * @param extraPercent porcentaje extra por encogimiento y enderezar la tela.
+     */
+    fun estimate(pieces: List<Pair<RenderPiece, Int>>, fabricWidthCm: Double, extraPercent: Double): Result {
+        val usable = fabricWidthCm - 2.0 // se descuenta 1 cm por cada orillo
+        val maxW = pieces.maxOf { it.first.bounds.width }
+        // Opción A: tela doblada a lo largo (se cortan 2 piezas a la vez en espejo).
+        val foldedW = usable / 2.0
+        val canFold = pieces.all { it.second % 2 == 0 } && maxW <= foldedW
+        val base: Double
+        val folded: Boolean
+        if (canFold) {
+            folded = true
+            base = shelfLength(pieces.map { it.first to it.second / 2 }, foldedW)
+        } else if (maxW <= usable) {
+            folded = false
+            base = shelfLength(pieces, usable)
+        } else {
+            return Result(0.0, false, false, "Alguna pieza es más ancha que la tela. Usa una tela más ancha.")
+        }
+        val total = base * (1 + extraPercent / 100.0)
+        val how = if (folded) "con la tela doblada a lo largo" else "en una sola capa"
+        return Result(total, folded, true, "Calculado $how, con las piezas a hilo y ${extraPercent.toInt()} % extra.")
+    }
+
+    /** Acomoda rectángulos en "repisas": de izquierda a derecha y, si no caben, una fila nueva. */
+    private fun shelfLength(items: List<Pair<RenderPiece, Int>>, width: Double): Double {
+        val rects = items.flatMap { (p, n) -> List(n) { p.bounds.width to p.bounds.height } }
+            .sortedByDescending { it.second }
+        var total = 0.0
+        var rowW = 0.0
+        var rowH = 0.0
+        for ((w, h) in rects) {
+            if (rowW + w > width && rowW > 0) {
+                total += rowH; rowW = 0.0; rowH = 0.0
+            }
+            rowW += w + 1.0
+            rowH = max(rowH, h)
+        }
+        return total + rowH
+    }
+}

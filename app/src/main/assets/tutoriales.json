@@ -1,0 +1,614 @@
+{
+  "rutas": [
+    {
+      "id": "maquina",
+      "nombre": "1. Tu máquina de coser",
+      "descripcion": "Enhebrar, preparar la canilla y ajustar la tensión."
+    },
+    {
+      "id": "mano",
+      "nombre": "2. Puntadas a mano",
+      "descripcion": "Lo básico para hilvanar, coser firme y hacer bastillas invisibles."
+    },
+    {
+      "id": "costuras",
+      "nombre": "3. Costuras y acabados",
+      "descripcion": "Costura recta, zigzag, sobrehilado, costura francesa y dobladillos."
+    },
+    {
+      "id": "detalles",
+      "nombre": "4. Cierres, botones, pinzas y bolsillos",
+      "descripcion": "Los detalles que lleva un pantalón."
+    },
+    {
+      "id": "pantalon",
+      "nombre": "5. Armado de un pantalón",
+      "descripcion": "Todo junto: del molde impreso al pantalón terminado."
+    }
+  ],
+  "tutoriales": [
+    {
+      "id": "enhebrado-superior",
+      "ruta": "maquina",
+      "titulo": "Enhebrar el hilo superior",
+      "nivel": "Básico",
+      "tiempo_min": 15,
+      "materiales": [
+        "Máquina de coser",
+        "Hilo",
+        "Manual de tu máquina"
+      ],
+      "pasos": [
+        {
+          "texto": "Gira el volante hacia ti hasta que la aguja quede en su punto más alto y sube el prensatelas. Con el prensatelas arriba se abren los discos de tensión y el hilo entra bien.",
+          "ilustracion": "maquina"
+        },
+        {
+          "texto": "Coloca el carrete en el portacarretes y pasa el hilo por la primera guía superior.",
+          "ilustracion": "carrete"
+        },
+        {
+          "texto": "Baja el hilo por el canal frontal, rodea el disco de tensión y súbelo hasta el tira-hilo (la palanca que sube y baja). Pásalo por su ranura u ojo como indique el manual [verificar en tu manual].",
+          "ilustracion": "enhebrado"
+        },
+        {
+          "texto": "Baja otra vez por el canal y pasa el hilo por las guías que están justo arriba de la aguja.",
+          "ilustracion": "enhebrado"
+        },
+        {
+          "texto": "Enhebra la aguja. En la mayoría de las máquinas domésticas va de frente hacia atrás, pero algunas van de lado [verificar en tu manual]. Deja unos 10 cm de hilo libre.",
+          "ilustracion": "aguja_enhebrar"
+        },
+        {
+          "texto": "Si la puntada sale mal o hace nudos abajo, vuelve a enhebrar desde el principio con el prensatelas arriba: casi siempre el problema es un enhebrado incompleto.",
+          "ilustracion": "enhebrado"
+        }
+      ]
+    },
+    {
+      "id": "canilla",
+      "ruta": "maquina",
+      "titulo": "Devanar y colocar la canilla",
+      "nivel": "Básico",
+      "tiempo_min": 15,
+      "materiales": [
+        "Máquina de coser",
+        "Canilla del modelo de tu máquina",
+        "Hilo"
+      ],
+      "pasos": [
+        {
+          "texto": "Usa canillas del tipo que pide tu máquina; una canilla de otro modelo puede verse igual y causar puntadas malas [verificar en tu manual].",
+          "ilustracion": "canilla_colocar"
+        },
+        {
+          "texto": "Pasa el hilo por la guía del devanador, enrolla a mano unas vueltas en la canilla, colócala en el eje y empújala hacia el tope.",
+          "ilustracion": "canilla_devanar"
+        },
+        {
+          "texto": "Pisa el pedal a velocidad media. En muchas máquinas hay que desembragar el volante (girando su perilla) para que la aguja no se mueva; otras lo hacen solas [verificar en tu manual]. El devanador se detiene cuando la canilla está llena.",
+          "ilustracion": "canilla_devanar"
+        },
+        {
+          "texto": "Corta el hilo, regresa el eje a su lugar y vuelve a embragar el volante si lo aflojaste.",
+          "ilustracion": "maquina"
+        },
+        {
+          "texto": "Coloca la canilla en su caja o alojamiento con el hilo saliendo en el sentido que marca el manual o la tapa de la máquina [verificar en tu manual] y pásalo por la ranura de tensión.",
+          "ilustracion": "canilla_colocar"
+        },
+        {
+          "texto": "Para subir el hilo de la canilla: sujeta la punta del hilo superior, da una vuelta completa al volante hacia ti y jala el hilo superior. Saldrá un lazo con el hilo de la canilla. Lleva ambos hilos hacia atrás, debajo del prensatelas.",
+          "ilustracion": "subir_hilo_canilla"
+        }
+      ]
+    },
+    {
+      "id": "tension",
+      "ruta": "maquina",
+      "titulo": "Ajustar la tensión del hilo",
+      "nivel": "Básico",
+      "tiempo_min": 20,
+      "materiales": [
+        "Retazos de la tela que vas a usar",
+        "Hilo de dos colores distintos"
+      ],
+      "pasos": [
+        {
+          "texto": "Haz una muestra en dos capas de la misma tela que usarás, con un color de hilo arriba y otro en la canilla. Así ves fácil qué hilo se asoma.",
+          "ilustracion": "costura_recta"
+        },
+        {
+          "texto": "Una puntada equilibrada tiene el cruce de los dos hilos escondido entre las capas: por arriba solo se ve el hilo de arriba y por abajo solo el de la canilla.",
+          "ilustracion": "tension"
+        },
+        {
+          "texto": "Si por arriba se ve el hilo de la canilla, la tensión superior está muy apretada: baja el número. Si por abajo salen lazos del hilo superior, está muy floja: sube el número.",
+          "ilustracion": "tension"
+        },
+        {
+          "texto": "Mueve la perilla de a medio número y vuelve a probar. La tensión de la canilla casi nunca hay que tocarla [verificar en tu manual].",
+          "ilustracion": "tension"
+        },
+        {
+          "texto": "Antes de mover la tensión, revisa lo básico: enhebrado hecho con el prensatelas arriba, aguja nueva y del grosor adecuado para la tela, canilla bien colocada.",
+          "ilustracion": "enhebrado"
+        }
+      ]
+    },
+    {
+      "id": "nudo-hilvan",
+      "ruta": "mano",
+      "titulo": "Enhebrar a mano, nudo e hilván",
+      "nivel": "Básico",
+      "tiempo_min": 15,
+      "materiales": [
+        "Aguja de mano",
+        "Hilo",
+        "Retazo de tela"
+      ],
+      "pasos": [
+        {
+          "texto": "Corta un hilo de más o menos el largo de tu brazo; si es más largo se enreda. Pásalo por el ojo de la aguja (cortar el hilo en diagonal ayuda).",
+          "ilustracion": "aguja_enhebrar"
+        },
+        {
+          "texto": "Para el nudo: enrolla la punta 2 o 3 vueltas alrededor de tu dedo índice, gira el hilo con el pulgar para que las vueltas se tuerzan y jala hasta formar el nudo.",
+          "ilustracion": "nudo"
+        },
+        {
+          "texto": "El hilván son puntadas largas y parejas (alrededor de 1 cm) para unir telas de forma temporal. Mete y saca la aguja varias veces y luego jala el hilo.",
+          "ilustracion": "hilvan"
+        },
+        {
+          "texto": "Al terminar, da dos o tres puntadas pequeñas en el mismo lugar para rematar. El hilván se quita después de coser a máquina.",
+          "ilustracion": "hilvan"
+        }
+      ]
+    },
+    {
+      "id": "punto-atras",
+      "ruta": "mano",
+      "titulo": "Punto atrás",
+      "nivel": "Básico",
+      "tiempo_min": 20,
+      "materiales": [
+        "Aguja de mano",
+        "Hilo",
+        "Retazo de tela"
+      ],
+      "pasos": [
+        {
+          "texto": "Es la puntada a mano más resistente; por el derecho se parece a la de máquina. Saca la aguja por el derecho en el inicio de la línea.",
+          "ilustracion": "punto_atras"
+        },
+        {
+          "texto": "Mete la aguja unos 3 mm hacia atrás y sácala unos 3 mm adelante del punto donde salió.",
+          "ilustracion": "punto_atras"
+        },
+        {
+          "texto": "Vuelve a meter la aguja justo en el final de la puntada anterior y sigue igual a lo largo de la línea.",
+          "ilustracion": "punto_atras"
+        },
+        {
+          "texto": "Remata por el revés con dos puntadas pequeñas en el mismo lugar.",
+          "ilustracion": "nudo"
+        }
+      ]
+    },
+    {
+      "id": "punto-escondido",
+      "ruta": "mano",
+      "titulo": "Punto escondido para bastillas",
+      "nivel": "Básico",
+      "tiempo_min": 25,
+      "materiales": [
+        "Aguja de mano",
+        "Hilo del color de la tela",
+        "Plancha"
+      ],
+      "pasos": [
+        {
+          "texto": "Dobla y plancha el dobladillo. Prende alfileres.",
+          "ilustracion": "dobladillo"
+        },
+        {
+          "texto": "Toma con la aguja solo uno o dos hilos de la tela exterior, justo arriba del doblez, y luego avanza de 5 a 8 mm por dentro del doblez.",
+          "ilustracion": "punto_escondido"
+        },
+        {
+          "texto": "No jales de más: si aprietas, la tela se frunce y las puntadas se marcan por el derecho.",
+          "ilustracion": "punto_escondido"
+        },
+        {
+          "texto": "Por el derecho las puntadas casi no deben verse. Plancha al terminar.",
+          "ilustracion": "planchar"
+        }
+      ]
+    },
+    {
+      "id": "costura-recta",
+      "ruta": "costuras",
+      "titulo": "Costura recta y remate",
+      "nivel": "Básico",
+      "tiempo_min": 20,
+      "materiales": [
+        "Máquina enhebrada",
+        "Retazos",
+        "Alfileres",
+        "Plancha"
+      ],
+      "pasos": [
+        {
+          "texto": "Junta las telas derecho con derecho y prende alfileres perpendiculares al borde.",
+          "ilustracion": "alfileres"
+        },
+        {
+          "texto": "Coloca el borde de la tela en la guía de la placa de la aguja. La marca de 1.5 cm (5/8 in) es la más común; la app usa 1.5 cm por defecto.",
+          "ilustracion": "costura_recta"
+        },
+        {
+          "texto": "Al empezar, da 2 o 3 puntadas, cose en reversa sobre ellas y vuelve a avanzar: eso es el remate. Haz lo mismo al final.",
+          "ilustracion": "remate"
+        },
+        {
+          "texto": "Guía la tela sin jalarla ni empujarla; los dientes de arrastre la mueven. Quita cada alfiler antes de que llegue a la aguja.",
+          "ilustracion": "costura_recta"
+        },
+        {
+          "texto": "Plancha la costura primero cerrada, tal como se cosió, y después ábrela con la plancha.",
+          "ilustracion": "planchar"
+        }
+      ]
+    },
+    {
+      "id": "zigzag",
+      "ruta": "costuras",
+      "titulo": "Puntada zigzag",
+      "nivel": "Básico",
+      "tiempo_min": 15,
+      "materiales": [
+        "Máquina con zigzag",
+        "Retazos"
+      ],
+      "pasos": [
+        {
+          "texto": "Elige la puntada zigzag. El ancho controla cuánto se mueve la aguja de lado a lado; el largo, qué tan separadas quedan las puntadas.",
+          "ilustracion": "zigzag"
+        },
+        {
+          "texto": "En telas elásticas usa un zigzag angosto para unir: la costura puede estirarse sin reventar.",
+          "ilustracion": "zigzag"
+        },
+        {
+          "texto": "Prueba siempre en un retazo de la misma tela antes de coser la prenda.",
+          "ilustracion": "costura_recta"
+        }
+      ]
+    },
+    {
+      "id": "sobrehilado",
+      "ruta": "costuras",
+      "titulo": "Sobrehilado con zigzag",
+      "nivel": "Básico",
+      "tiempo_min": 15,
+      "materiales": [
+        "Máquina con zigzag",
+        "Tijeras"
+      ],
+      "pasos": [
+        {
+          "texto": "Sirve para que el borde cortado no se deshilache. Después de coser, recorta el margen si hace falta.",
+          "ilustracion": "corte"
+        },
+        {
+          "texto": "Cose un zigzag ancho cerca del borde: de un lado la aguja entra en la tela y del otro cae justo afuera del borde, envolviéndolo.",
+          "ilustracion": "sobrehilado"
+        },
+        {
+          "texto": "Si tu máquina trae prensatelas de sobrehilado, úsalo: mantiene el borde plano [verificar en tu manual].",
+          "ilustracion": "sobrehilado"
+        },
+        {
+          "texto": "Plancha. Otras opciones para acabar bordes: tijeras de picos o costura francesa.",
+          "ilustracion": "planchar"
+        }
+      ]
+    },
+    {
+      "id": "costura-francesa",
+      "ruta": "costuras",
+      "titulo": "Costura francesa",
+      "nivel": "Intermedio",
+      "tiempo_min": 30,
+      "materiales": [
+        "Tela delgada",
+        "Máquina",
+        "Plancha",
+        "Tijeras"
+      ],
+      "pasos": [
+        {
+          "texto": "Ideal para telas delgadas: el borde queda encerrado. Con un margen de 1.5 cm: une las piezas REVÉS con revés y cose a 0.6 cm del borde.",
+          "ilustracion": "costura_francesa_1"
+        },
+        {
+          "texto": "Recorta el margen a unos 3 mm.",
+          "ilustracion": "corte"
+        },
+        {
+          "texto": "Plancha la costura, luego dobla las telas derecho con derecho justo sobre la costura y plancha el doblez.",
+          "ilustracion": "planchar"
+        },
+        {
+          "texto": "Cose a 0.9 cm del doblez. El borde cortado queda atrapado adentro (0.6 + 0.9 = 1.5 cm).",
+          "ilustracion": "costura_francesa_2"
+        },
+        {
+          "texto": "Plancha la costura hacia un lado.",
+          "ilustracion": "planchar"
+        }
+      ]
+    },
+    {
+      "id": "dobladillo",
+      "ruta": "costuras",
+      "titulo": "Dobladillo (bastilla) doble a máquina",
+      "nivel": "Básico",
+      "tiempo_min": 25,
+      "materiales": [
+        "Plancha",
+        "Alfileres",
+        "Regla o cinta métrica"
+      ],
+      "pasos": [
+        {
+          "texto": "Marca el largo final. Dobla 1 cm hacia el revés y plancha.",
+          "ilustracion": "planchar"
+        },
+        {
+          "texto": "Dobla otra vez el ancho del dobladillo que quieras (por ejemplo 3 cm), plancha y prende alfileres.",
+          "ilustracion": "dobladillo"
+        },
+        {
+          "texto": "Cose por el revés, cerca del primer doblez, o hazlo a mano con punto escondido.",
+          "ilustracion": "dobladillo"
+        },
+        {
+          "texto": "Ojo: el molde de la app trae el mismo margen en todo el contorno. Para el bajo del pantalón necesitas más tela (1 cm + el ancho del dobladillo): agrégalo al cortar.",
+          "ilustracion": "molde_tela"
+        }
+      ]
+    },
+    {
+      "id": "cierre-centrado",
+      "ruta": "detalles",
+      "titulo": "Pegar un cierre centrado",
+      "nivel": "Intermedio",
+      "tiempo_min": 40,
+      "materiales": [
+        "Cierre",
+        "Prensatelas para cierre",
+        "Hilo",
+        "Plancha"
+      ],
+      "pasos": [
+        {
+          "texto": "Cose la costura con puntada normal hasta donde termina el cierre y remata. El tramo donde irá el cierre ciérralo con hilván a máquina (la puntada más larga, sin remate).",
+          "ilustracion": "hilvan"
+        },
+        {
+          "texto": "Plancha la costura abierta.",
+          "ilustracion": "planchar"
+        },
+        {
+          "texto": "Por el revés, coloca el cierre boca abajo, con los dientes justo sobre la costura. Sujétalo con alfileres o hilván.",
+          "ilustracion": "cierre"
+        },
+        {
+          "texto": "Pon el prensatelas para cierre. Por el derecho, cose a unos 6 mm de la costura: baja por un lado, cruza por abajo del tope del cierre y sube por el otro.",
+          "ilustracion": "cierre"
+        },
+        {
+          "texto": "Quita el hilván con el descosedor para abrir el cierre.",
+          "ilustracion": "cierre"
+        }
+      ]
+    },
+    {
+      "id": "boton",
+      "ruta": "detalles",
+      "titulo": "Pegar un botón",
+      "nivel": "Básico",
+      "tiempo_min": 15,
+      "materiales": [
+        "Botón",
+        "Aguja",
+        "Hilo resistente",
+        "Alfiler"
+      ],
+      "pasos": [
+        {
+          "texto": "Marca el lugar del botón. Usa hilo doble con nudo.",
+          "ilustracion": "marcar"
+        },
+        {
+          "texto": "Pon un alfiler encima del botón, entre los agujeros, y cose pasando varias veces por ellos. El alfiler deja holgura para el grosor de la tela del ojal.",
+          "ilustracion": "boton"
+        },
+        {
+          "texto": "Quita el alfiler, saca la aguja entre el botón y la tela y enrolla el hilo varias veces para formar el «pie».",
+          "ilustracion": "boton"
+        },
+        {
+          "texto": "Pasa al revés y remata con puntadas pequeñas.",
+          "ilustracion": "nudo"
+        }
+      ]
+    },
+    {
+      "id": "ojal",
+      "ruta": "detalles",
+      "titulo": "Ojal a máquina",
+      "nivel": "Intermedio",
+      "tiempo_min": 25,
+      "materiales": [
+        "Máquina con programa de ojal",
+        "Entretela",
+        "Descosedor",
+        "Alfileres"
+      ],
+      "pasos": [
+        {
+          "texto": "Marca el largo del ojal. Una regla común es diámetro del botón más su grosor [verificar con una prueba].",
+          "ilustracion": "marcar"
+        },
+        {
+          "texto": "Refuerza la zona con entretela por el revés.",
+          "ilustracion": "ojal"
+        },
+        {
+          "texto": "Pon el prensatelas de ojal y usa el programa de tu máquina (de 1 o de 4 pasos, según el modelo) [verificar en tu manual]. Prueba primero en un retazo con las mismas capas.",
+          "ilustracion": "ojal"
+        },
+        {
+          "texto": "Pon un alfiler atravesado en cada extremo para no cortar de más y abre con el descosedor del centro hacia los extremos.",
+          "ilustracion": "ojal"
+        }
+      ]
+    },
+    {
+      "id": "pinza",
+      "ruta": "detalles",
+      "titulo": "Coser una pinza",
+      "nivel": "Intermedio",
+      "tiempo_min": 20,
+      "materiales": [
+        "Gis o marcador para tela",
+        "Alfileres",
+        "Máquina",
+        "Plancha"
+      ],
+      "pasos": [
+        {
+          "texto": "Marca las dos piernas y el vértice de la pinza. En los moldes de la app vienen dibujadas.",
+          "ilustracion": "marcar"
+        },
+        {
+          "texto": "Dobla la tela derecho con derecho haciendo coincidir las dos piernas, y prende alfileres.",
+          "ilustracion": "pinza"
+        },
+        {
+          "texto": "Cose desde el borde hacia el vértice. Las últimas puntadas van muy pegadas al doblez y se sale por la punta sin coser en reversa; amarra los hilos con un nudo.",
+          "ilustracion": "pinza"
+        },
+        {
+          "texto": "Plancha la pinza sobre un cojín de sastre o una toalla enrollada, sin aplastar la punta. Las pinzas verticales suelen plancharse hacia el centro de la prenda [verificar].",
+          "ilustracion": "planchar"
+        }
+      ]
+    },
+    {
+      "id": "bolsillo-parche",
+      "ruta": "detalles",
+      "titulo": "Bolsillo de parche",
+      "nivel": "Intermedio",
+      "tiempo_min": 40,
+      "materiales": [
+        "Tela",
+        "Cartulina",
+        "Plancha",
+        "Máquina"
+      ],
+      "pasos": [
+        {
+          "texto": "Corta el bolsillo con margen de costura en los lados y abajo, y una vista (doblez) arriba de unos 3 cm.",
+          "ilustracion": "corte"
+        },
+        {
+          "texto": "Haz el dobladillo de la vista superior.",
+          "ilustracion": "dobladillo"
+        },
+        {
+          "texto": "Corta una plantilla de cartulina con la forma final del bolsillo y úsala para planchar los márgenes hacia el revés.",
+          "ilustracion": "planchar"
+        },
+        {
+          "texto": "Prende el bolsillo en su lugar y cose a orilla (unos 2 mm del borde). Refuerza las esquinas de arriba con un pequeño triángulo o una puntada de ida y vuelta.",
+          "ilustracion": "bolsillo_parche"
+        }
+      ]
+    },
+    {
+      "id": "pantalon-completo",
+      "ruta": "pantalon",
+      "titulo": "Armado completo de un pantalón básico",
+      "nivel": "Avanzado",
+      "tiempo_min": 300,
+      "materiales": [
+        "Molde impreso desde la app",
+        "Tela (calcúlala en Trucos)",
+        "Hilo",
+        "Cierre [verificar largo, suele usarse de 18 a 20 cm]",
+        "Botón",
+        "Entretela",
+        "Alfileres",
+        "Gis de sastre"
+      ],
+      "pasos": [
+        {
+          "texto": "Exporta el PDF desde Moldes, imprímelo al 100 % y mide el cuadro de prueba: debe medir 10 × 10 cm. Une las hojas por las marcas (A1, A2…) y recorta por la línea continua.",
+          "ilustracion": "medir"
+        },
+        {
+          "texto": "Recomendado: haz primero una prueba en manta o una tela barata para revisar el ajuste antes de cortar la tela buena.",
+          "ilustracion": "molde_tela"
+        },
+        {
+          "texto": "Prelava la tela como la vas a lavar. Dóblala a lo largo y coloca las piezas con la flecha del hilo paralela al orillo. Agrega tela extra en el bajo para el dobladillo.",
+          "ilustracion": "molde_tela"
+        },
+        {
+          "texto": "Corta 2 delanteros y 2 traseros. Marca los piquetes, las pinzas y la línea de raya.",
+          "ilustracion": "corte"
+        },
+        {
+          "texto": "Cose las pinzas del delantero y del trasero, y plánchalas.",
+          "ilustracion": "pinza"
+        },
+        {
+          "texto": "Sobrehila los bordes de todas las piezas.",
+          "ilustracion": "sobrehilado"
+        },
+        {
+          "texto": "Une cada delantero con su trasero por el costado, derecho con derecho, haciendo coincidir los piquetes. Plancha las costuras abiertas.",
+          "ilustracion": "costura_recta"
+        },
+        {
+          "texto": "Cose la entrepierna de cada pierna y plancha.",
+          "ilustracion": "pantalon_piezas"
+        },
+        {
+          "texto": "Voltea una pierna al derecho y métela dentro de la otra (que está al revés). Cose el tiro desde el final de la abertura del cierre, en el delantero, hasta la cintura trasera. Refuerza la curva con una segunda costura.",
+          "ilustracion": "pantalon_entrepierna"
+        },
+        {
+          "texto": "Pega el cierre en el centro delantero (mira el tutorial de cierre centrado).",
+          "ilustracion": "cierre"
+        },
+        {
+          "texto": "Pretina: corta una tira del largo de la cintura del pantalón más el cruce y los márgenes, con entretela; cósela a la cintura, dóblala y cierra por dentro [verificar medidas: el molde base todavía no incluye la pretina].",
+          "ilustracion": "pretina"
+        },
+        {
+          "texto": "Haz el ojal y pega el botón en la pretina.",
+          "ilustracion": "ojal"
+        },
+        {
+          "texto": "Pruébate el pantalón, marca el largo y haz el dobladillo.",
+          "ilustracion": "dobladillo"
+        }
+      ]
+    }
+  ]
+}

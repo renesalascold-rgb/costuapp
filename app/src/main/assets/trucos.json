@@ -1,0 +1,46 @@
+{
+  "categorias": [
+    {
+      "nombre": "Tela",
+      "trucos": [
+        "Prelava la tela como la lavarás después: así encoge antes de cortar y no después de coser.",
+        "Para encontrar el derecho, revisa el orillo: a veces trae letras o agujeritos que se sienten lisos por el derecho [verificar en cada tela].",
+        "Corta siempre con la flecha del hilo paralela al orillo; mide en dos puntos de la flecha para confirmarlo.",
+        "Para tu primer pantalón usa una tela de algodón de grosor medio y sin elasticidad: es más fácil de coser que la mezclilla gruesa o las telas resbalosas.",
+        "Guarda los retazos: sirven para probar la tensión, el largo de puntada y los ojales."
+      ]
+    },
+    {
+      "nombre": "Máquina",
+      "trucos": [
+        "Cambia la aguja seguido; una aguja despuntada causa saltos de puntada y jalones en la tela.",
+        "Usa el mismo hilo arriba y en la canilla.",
+        "Al empezar, sujeta los dos hilos hacia atrás durante las primeras puntadas para que no se enreden abajo.",
+        "Si la máquina hace nudos por debajo, casi siempre es el hilo de arriba: vuelve a enhebrar con el prensatelas arriba.",
+        "Gira el volante solo hacia ti.",
+        "Limpia la pelusa de la zona de la canilla con un pincel; revisa en tu manual si tu máquina necesita aceite [verificar]."
+      ]
+    },
+    {
+      "nombre": "Planchado",
+      "trucos": [
+        "Plancha cada costura antes de cruzarla con otra: el resultado se ve mucho más profesional.",
+        "Primero plancha la costura cerrada para asentar las puntadas y después ábrela.",
+        "Usa un trapo de planchar encima en telas oscuras o sintéticas para evitar brillos.",
+        "Prueba la temperatura en un retazo antes de planchar la prenda.",
+        "Para planchar pinzas y curvas, usa una toalla enrollada si no tienes cojín de sastre."
+      ]
+    },
+    {
+      "nombre": "Corte",
+      "trucos": [
+        "Reserva tus tijeras de tela solo para tela; el papel les quita filo.",
+        "Antes de cortar, acomoda todas las piezas sobre la tela y revisa que quepan.",
+        "Corta con la tela plana sobre la mesa, sin levantarla.",
+        "Marca los piquetes con un corte pequeño hacia afuera o con gis; no cortes hacia adentro del margen.",
+        "Revisa el cuadro de prueba de 10 × 10 cm del PDF antes de recortar el molde.",
+        "Para piezas en espejo, corta con la tela doblada derecho con derecho; así sale una pieza derecha y una izquierda."
+      ]
+    }
+  ]
+}
