@@ -5,7 +5,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /*
- * Contenido editable sin tocar código: todo vive en app/src/main/assets/*.json
+ * Contenido editable sin tocar código: todo vive en los archivos .json de app/src/main/assets
  *  - tutoriales.json  rutas y tutoriales paso a paso
  *  - medidas.json     cómo tomar cada medida
  *  - glosario.json    glosario de costura
