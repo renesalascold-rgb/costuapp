@@ -104,7 +104,7 @@ sealed class VestBlock(
         val armB = armhole(tipB, Pt(-sin(Math.toRadians(20.0)), cos(Math.toRadians(20.0))), midB, sideB)
         val sideSegB = listOf(sideCurve(sideB, sideWaistB), LineSeg(sideWaistB, sideHemB))
         val backOutline = buildList<Seg> {
-            add(CubicSeg(nape, Pt(neckW * 0.55, 0.0), Pt(neckW * 0.95, -0.7), snpB)) // 0 cuello
+            add(CubicSeg(nape, Pt(neckW * 0.5, 0.0), Pt(neckW * 0.82, -1.0), snpB)) // 0 cuello
             add(LineSeg(snpB, tipB))                                                    // 1 hombro
             addAll(armB)                                                                // 2–3 sisa
             addAll(sideSegB)                                                            // 4–5 costado
