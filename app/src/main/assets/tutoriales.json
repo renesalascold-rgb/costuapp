@@ -24,6 +24,11 @@
       "id": "pantalon",
       "nombre": "5. Armado de un pantalón",
       "descripcion": "Todo junto: del molde impreso al pantalón terminado."
+    },
+    {
+      "id": "sastreria",
+      "nombre": "6. Pantalón con pinzas y chaleco",
+      "descripcion": "El orden de armado de los moldes de sastrería de la app."
     }
   ],
   "tutoriales": [
@@ -607,6 +612,142 @@
         {
           "texto": "Pruébate el pantalón, marca el largo y haz el dobladillo.",
           "ilustracion": "dobladillo"
+        }
+      ]
+    },
+    {
+      "id": "pantalon-pinzas",
+      "ruta": "sastreria",
+      "titulo": "Armar un pantalón con pinzas",
+      "nivel": "Intermedio",
+      "tiempo_min": 480,
+      "materiales": [
+        "Molde impreso de la sección Moldes",
+        "Manta para la prueba",
+        "Tela con caída: lana fría, gabardina ligera o mezcla de viscosa",
+        "Popelina para bolsillos",
+        "Entretela para pretina y bragueta",
+        "Cierre de 18 cm, botón o gancho",
+        "Hilo del color de la tela"
+      ],
+      "pasos": [
+        {
+          "texto": "Corta y cose primero una prueba en manta, sin bolsillos. Pruébatela sentado y de pie, y corrige el molde antes de tocar la tela buena.",
+          "ilustracion": "molde_tela"
+        },
+        {
+          "texto": "Acomoda el hilo del molde paralelo al orillo. Si la tela tiene rayas, haz coincidir una raya con la línea marcada «Raya» en las cuatro piernas.",
+          "ilustracion": "corte"
+        },
+        {
+          "texto": "Marca pliegues, pinzas y piquetes con gis. Sobrehíla las orillas de las piernas, menos la cintura.",
+          "ilustracion": "marcar"
+        },
+        {
+          "texto": "Dobla cada pliegue del delantero: lleva la línea de adentro sobre la de afuera, hacia el costado. Hilvana dentro del margen. No lo cosas hacia abajo, debe abrir.",
+          "ilustracion": "pinza"
+        },
+        {
+          "texto": "Plancha la raya del delantero desde el primer pliegue hasta el bajo. En el modelo barril la raya es opcional.",
+          "ilustracion": "planchar"
+        },
+        {
+          "texto": "Cose las pinzas del trasero y plánchalas hacia el centro.",
+          "ilustracion": "pinza"
+        },
+        {
+          "texto": "Cose una bolsa de bolsillo a cada delantero y a cada trasero, entre los dos piquetes del costado.",
+          "ilustracion": "bolsillo_parche"
+        },
+        {
+          "texto": "Une los costados por arriba y por abajo del bolsillo, y sigue por el contorno de la bolsa.",
+          "ilustracion": "costura_recta"
+        },
+        {
+          "texto": "Arma la bragueta: entretela la vista, cósela al delantero izquierdo y coloca el cierre. En el derecho va la aletilla doblada.",
+          "ilustracion": "cierre"
+        },
+        {
+          "texto": "Une la entrepierna de cada pierna. El trasero es medio centímetro más corto: estíralo un poco arriba de la rodilla.",
+          "ilustracion": "pantalon_entrepierna"
+        },
+        {
+          "texto": "Mete una pierna dentro de la otra, derecho con derecho, y cose el tiro desde la bragueta hasta atrás. Pasa dos costuras: es la zona que más trabaja.",
+          "ilustracion": "punto_atras"
+        },
+        {
+          "texto": "Entretela las dos mitades de la pretina y cóselas a la cintura. Une el centro trasero al final, para poder ajustar la cintura.",
+          "ilustracion": "pretina"
+        },
+        {
+          "texto": "Pruébate el pantalón con los zapatos que vas a usar, marca el largo y haz el dobladillo con puntada escondida. El molde trae 4 cm para eso.",
+          "ilustracion": "dobladillo"
+        }
+      ]
+    },
+    {
+      "id": "chaleco-clasico",
+      "ruta": "sastreria",
+      "titulo": "Armar un chaleco clásico",
+      "nivel": "Intermedio",
+      "tiempo_min": 420,
+      "materiales": [
+        "Molde impreso de la sección Moldes",
+        "Manta para la prueba",
+        "Tela para el delantero",
+        "Forro para la espalda y el interior",
+        "Entretela",
+        "5 botones de 15 a 18 mm",
+        "Hebilla ajustadora de 2 cm"
+      ],
+      "pasos": [
+        {
+          "texto": "Cose una prueba en manta solo con delantero y espalda. Revisa que los picos cubran la pretina y que el escote no se abra.",
+          "ilustracion": "molde_tela"
+        },
+        {
+          "texto": "Corta el delantero y la vista en tela. La espalda va en forro: dos piezas de fuera y dos de dentro. Corta también dos delanteros en forro.",
+          "ilustracion": "corte"
+        },
+        {
+          "texto": "Pega la entretela a la vista y a las carteras del bolsillo.",
+          "ilustracion": "planchar"
+        },
+        {
+          "texto": "Cose las pinzas de rombo del delantero y de la espalda. Empieza en la parte ancha y termina en cada punta con un nudo, sin remate de máquina.",
+          "ilustracion": "pinza"
+        },
+        {
+          "texto": "Haz los bolsillos con cartera en la línea marcada. Si es tu primer chaleco, puedes omitirlos.",
+          "ilustracion": "bolsillo_parche"
+        },
+        {
+          "texto": "Recorta el forro del delantero donde queda la vista, dejando margen, y une el forro a la vista.",
+          "ilustracion": "costura_recta"
+        },
+        {
+          "texto": "Cose el centro de las espaldas, la de fuera y la de dentro. Dobla las cintas ajustadoras, cóselas y ponlas en la línea «Cinta» de la espalda de fuera.",
+          "ilustracion": "costura_recta"
+        },
+        {
+          "texto": "Junta cada delantero con su forro, derecho con derecho. Cose orilla, escote, picos y sisas. Deja abiertos hombros y costados.",
+          "ilustracion": "alfileres"
+        },
+        {
+          "texto": "Haz cortes en las curvas, recorta las puntas de los picos, voltea y plancha.",
+          "ilustracion": "planchar"
+        },
+        {
+          "texto": "Mete los delanteros entre las dos espaldas, derecho con derecho, y cose hombros y costados. Cose también el escote, las sisas y el bajo de la espalda, dejando 12 cm abiertos abajo.",
+          "ilustracion": "alfileres"
+        },
+        {
+          "texto": "Voltea todo por la abertura, plancha y ciérrala a mano con puntada escondida.",
+          "ilustracion": "punto_escondido"
+        },
+        {
+          "texto": "Haz los ojales en el delantero izquierdo y pega los botones en el derecho, en las cinco marcas. El último botón se lleva desabrochado.",
+          "ilustracion": "ojal"
         }
       ]
     }

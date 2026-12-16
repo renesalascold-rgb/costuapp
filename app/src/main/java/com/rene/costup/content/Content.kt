@@ -27,7 +27,15 @@ data class Tutorial(
     val steps: List<Step>,
 )
 
-data class MeasureGuide(val id: String, val how: String, val diagram: String)
+data class MeasureGuide(
+    val id: String,
+    val title: String,
+    val why: String,
+    val view: String,
+    val steps: List<String>,
+    val tipTitle: String,
+    val tip: String,
+)
 
 data class GlossaryTerm(val term: String, val mexico: String?, val definition: String)
 
@@ -65,7 +73,15 @@ class ContentRepository(private val context: Context) {
 
     val measureGuides: Map<String, MeasureGuide> by lazy {
         read("medidas.json").getJSONArray("medidas").objects().associate {
-            it.getString("id") to MeasureGuide(it.getString("id"), it.getString("como"), it.optString("diagrama", it.getString("id")))
+            it.getString("id") to MeasureGuide(
+                id = it.getString("id"),
+                title = it.getString("titulo"),
+                why = it.getString("para_que"),
+                view = it.optString("vista"),
+                steps = it.getJSONArray("pasos").strings(),
+                tipTitle = it.getString("nota_titulo"),
+                tip = it.getString("nota"),
+            )
         }
     }
 
