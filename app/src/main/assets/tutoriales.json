@@ -27,8 +27,8 @@
     },
     {
       "id": "sastreria",
-      "nombre": "6. Pantalón con pinzas y chaleco",
-      "descripcion": "El orden de armado de los moldes de sastrería de la app."
+      "nombre": "6. Pantalones, chalecos y camisas",
+      "descripcion": "El orden de armado de los moldes de hombre de la app."
     }
   ],
   "tutoriales": [
@@ -747,6 +747,180 @@
         },
         {
           "texto": "Haz los ojales en el delantero izquierdo y pega los botones en el derecho, en las cinco marcas. El último botón se lleva desabrochado.",
+          "ilustracion": "ojal"
+        }
+      ]
+    },
+    {
+      "id": "pantalon-resorte",
+      "ruta": "sastreria",
+      "titulo": "Armar un pantalón de resorte",
+      "nivel": "Básico",
+      "tiempo_min": 180,
+      "materiales": [
+        "Molde impreso de la sección Moldes",
+        "Tela ligera: lino, popelina gruesa o gabardina suave",
+        "Resorte de 3 a 3.5 cm de ancho",
+        "Cordón de 1.4 m (opcional)",
+        "Popelina para bolsillos",
+        "Hilo del color de la tela"
+      ],
+      "pasos": [
+        {
+          "texto": "Corta las piezas con el hilo paralelo al orillo y pasa los piquetes. Sobrehíla las orillas de las piernas.",
+          "ilustracion": "corte"
+        },
+        {
+          "texto": "Cose una bolsa de bolsillo a cada delantero y a cada trasero, entre los dos piquetes del costado.",
+          "ilustracion": "bolsillo_parche"
+        },
+        {
+          "texto": "Une los costados y sigue por el contorno de la bolsa, en una sola costura.",
+          "ilustracion": "costura_recta"
+        },
+        {
+          "texto": "Une la entrepierna de cada pierna. El trasero es medio centímetro más corto: estíralo un poco.",
+          "ilustracion": "pantalon_entrepierna"
+        },
+        {
+          "texto": "Mete una pierna dentro de la otra, derecho con derecho, y cose el tiro completo. Pasa dos costuras.",
+          "ilustracion": "punto_atras"
+        },
+        {
+          "texto": "Si vas a usar cordón, haz los dos ojales marcados al frente de la pretina antes de armarla.",
+          "ilustracion": "ojal"
+        },
+        {
+          "texto": "Une las dos mitades de la pretina para formar un aro, dóblala a lo largo y cósela a la cintura. Deja 5 cm sin coser atrás.",
+          "ilustracion": "pretina"
+        },
+        {
+          "texto": "Mete el resorte con un seguro, pruébate el pantalón, ajusta el largo del resorte y cose sus puntas. Cierra la abertura.",
+          "ilustracion": "alfileres"
+        },
+        {
+          "texto": "Haz el dobladillo. El molde trae 4 cm para eso.",
+          "ilustracion": "dobladillo"
+        }
+      ]
+    },
+    {
+      "id": "playera-basica",
+      "ruta": "sastreria",
+      "titulo": "Armar una playera",
+      "nivel": "Básico",
+      "tiempo_min": 150,
+      "materiales": [
+        "Molde impreso de la sección Moldes",
+        "Jersey de algodón",
+        "Rib o cárdigan para el cuello",
+        "Aguja para tela de punto (punta de bola) 80/12",
+        "Hilo de poliéster"
+      ],
+      "pasos": [
+        {
+          "texto": "Pon aguja de punta de bola y prueba en un retazo un zigzag angosto, de 0.5 a 1 mm de ancho. Esa costura estira sin reventarse.",
+          "ilustracion": "zigzag"
+        },
+        {
+          "texto": "Dobla la tela y corta el delantero y la espalda con la orilla marcada «Doblez» sobre el doblez.",
+          "ilustracion": "corte"
+        },
+        {
+          "texto": "Une los hombros. Puedes coser encima una tira de la misma tela para que no se estiren.",
+          "ilustracion": "costura_recta"
+        },
+        {
+          "texto": "Cose el rib en aro y dóblalo a lo largo. Divide el aro y el escote en cuatro partes con alfileres.",
+          "ilustracion": "alfileres"
+        },
+        {
+          "texto": "Cose el rib al escote estirando solo el rib, cuarto por cuarto. Plancha con vapor.",
+          "ilustracion": "zigzag"
+        },
+        {
+          "texto": "Con la playera abierta, cose cada manga a la sisa. Dos piquetes van atrás y uno adelante.",
+          "ilustracion": "alfileres"
+        },
+        {
+          "texto": "Cose manga y costado de una sola pasada, de la boca de la manga al bajo.",
+          "ilustracion": "costura_recta"
+        },
+        {
+          "texto": "Dobla los bajos y cóselos con zigzag o aguja doble, sin estirar la tela.",
+          "ilustracion": "dobladillo"
+        }
+      ]
+    },
+    {
+      "id": "camisa-hombre",
+      "ruta": "sastreria",
+      "titulo": "Armar una camisa",
+      "nivel": "Intermedio",
+      "tiempo_min": 480,
+      "materiales": [
+        "Molde impreso: camisa cubana o de manga larga",
+        "Manta para la prueba",
+        "Popelina, lino, oxford o viscosa",
+        "Entretela ligera",
+        "5 botones para la cubana o 9 para la de manga larga",
+        "Hilo del color de la tela"
+      ],
+      "pasos": [
+        {
+          "texto": "Si es tu primera camisa, empieza por la cubana: no lleva tirilla ni puños. Cose primero una prueba en manta.",
+          "ilustracion": "molde_tela"
+        },
+        {
+          "texto": "Corta todo. Espalda, canesú y cuello van con su orilla sobre el doblez de la tela. Pega la entretela al cuello y a la vista, o a la tirilla y los puños.",
+          "ilustracion": "corte"
+        },
+        {
+          "texto": "Cose el bolsillo en la línea marcada del delantero izquierdo.",
+          "ilustracion": "bolsillo_parche"
+        },
+        {
+          "texto": "Manga larga: dobla la tabla de la espalda en la marca e hilvánala.",
+          "ilustracion": "hilvan"
+        },
+        {
+          "texto": "Pon la espalda entre los dos canesús y cose. Une también los hombros del delantero entre los dos canesús.",
+          "ilustracion": "alfileres"
+        },
+        {
+          "texto": "Cubana: cose la vista a la orilla del delantero y voltéala. Manga larga: dobla la orilla hacia adentro por la línea «Doblez» y cose.",
+          "ilustracion": "planchar"
+        },
+        {
+          "texto": "Arma el cuello derecho con derecho, recorta las puntas, voltéalo y plánchalo. En la de manga larga, mételo entre las dos tirillas.",
+          "ilustracion": "planchar"
+        },
+        {
+          "texto": "Cose el cuello al escote de centro a centro, empezando por la nuca. Haz cortes pequeños en la curva para que abra.",
+          "ilustracion": "alfileres"
+        },
+        {
+          "texto": "Manga larga: haz la abertura de la manga con una tira de tela, antes de cerrarla.",
+          "ilustracion": "costura_recta"
+        },
+        {
+          "texto": "Cose la manga a la sisa con la camisa abierta. La copa mide 1 cm más: repártelo arriba, sin pliegues.",
+          "ilustracion": "alfileres"
+        },
+        {
+          "texto": "Cose manga y costado de una sola pasada.",
+          "ilustracion": "costura_recta"
+        },
+        {
+          "texto": "Manga larga: dobla los dos pliegues de la boca y cose el puño. Mide tu muñeca antes de cortarlo.",
+          "ilustracion": "costura_recta"
+        },
+        {
+          "texto": "Haz el dobladillo. En el bajo curvo dobla 5 mm dos veces y ve despacio.",
+          "ilustracion": "dobladillo"
+        },
+        {
+          "texto": "Haz los ojales en el delantero izquierdo y pega los botones en el derecho, en las marcas.",
           "ilustracion": "ojal"
         }
       ]

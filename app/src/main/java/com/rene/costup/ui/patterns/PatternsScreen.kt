@@ -74,6 +74,7 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.key
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
@@ -83,7 +84,7 @@ import androidx.compose.ui.input.pointer.positionChanged
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import com.rene.costup.pattern.Garment
+import com.rene.costup.pattern.GarmentType
 import com.rene.costup.ui.common.GarmentArt
 import com.rene.costup.ui.measure.MeasureRoute
 import com.rene.costup.ui.theme.Taller
@@ -177,17 +178,35 @@ fun PatternsScreen(app: AppContainer, onMeasure: (Long, String) -> Unit) {
         CostupTopBar("Moldes")
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
             Row(
-                Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
+                Modifier.horizontalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 10.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                GarmentType.entries.forEach { t ->
+                    FilterChip(
+                        selected = t == block.garment.type,
+                        onClick = { if (t != block.garment.type) blockId = PatternRegistry.all.first { it.garment.type == t }.id },
+                        label = { Text(t.label) }, modifier = Modifier.heightIn(min = 44.dp),
+                    )
+                }
+            }
+            // Cada tipo guarda su propio desplazamiento: al cambiar, la galería empieza desde el principio.
+            val cards = key(block.garment.type) { rememberScrollState() }
+            Row(
+                Modifier.horizontalScroll(cards).padding(horizontal = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                PatternRegistry.all.forEach { b -> GarmentCard(b, b.id == block.id) { blockId = b.id } }
+                PatternRegistry.all.filter { it.garment.type == block.garment.type }.forEach { b -> GarmentCard(b, b.id == block.id) { blockId = b.id } }
             }
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(block.name, style = MaterialTheme.typography.headlineMedium)
                 Text(block.summary, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (list.isNotEmpty()) Picker("Medidas de", list, profile, { it.name }) { profileId = it.id }
 
-                val guideId = if (block.garment == Garment.VEST) MeasureRoute.VEST.id else MeasureRoute.TROUSERS.id
+                val guideId = when (block.garment.type) {
+                    GarmentType.TROUSERS -> MeasureRoute.TROUSERS
+                    GarmentType.VESTS -> MeasureRoute.VEST
+                    GarmentType.TOPS -> MeasureRoute.SHIRT
+                }.id
                 when (state) {
                     DraftState.NoProfile -> Todo("El molde se traza con tus medidas. Tómalas con la guía y regresa aquí.", "Tomar medidas") { onMeasure(0L, guideId) }
                     is DraftState.Missing -> Todo(
@@ -209,7 +228,7 @@ fun PatternsScreen(app: AppContainer, onMeasure: (Long, String) -> Unit) {
                             onValueChange = { saText = it },
                             label = { Text("Margen de costura") }, suffix = { Text("cm") },
                             isError = saError,
-                            supportingText = { Text(if (saError) "Escribe un valor entre 0 y 5" else "El bajo del pantalón de pinzas lleva 4 cm") },
+                            supportingText = { Text(if (saError) "Escribe un valor entre 0 y 5" else "Los bajos ya traen su propio margen para el dobladillo") },
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                             singleLine = true, modifier = Modifier.fillMaxWidth(),
                         )
@@ -285,7 +304,7 @@ private fun CutList(pieces: List<RenderPiece>) {
                 Column(Modifier.weight(1f)) {
                     Text(p.name, style = MaterialTheme.typography.titleMedium)
                     Text(
-                        p.cuts.entries.joinToString(", ") { (f, n) -> "$n en ${f.label.lowercase()}" },
+                        p.cuts.entries.joinToString(", ") { (f, n) -> "$n en ${f.label.lowercase()}" } + if (p.onFold) ", al doblez" else "",
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }

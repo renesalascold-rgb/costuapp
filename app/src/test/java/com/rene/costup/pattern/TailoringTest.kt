@@ -11,6 +11,7 @@ class TailoringTest {
         MeasurementKey.WAIST to waist, MeasurementKey.HIP to hip, MeasurementKey.BODY_RISE to rise,
         MeasurementKey.OUTSIDE_LEG to out, MeasurementKey.HEM to 52.0,
         MeasurementKey.CHEST to chest, MeasurementKey.BACK_LENGTH to back, MeasurementKey.SHOULDERS to sh,
+        MeasurementKey.SHIRT_LENGTH to 72.0, MeasurementKey.SLEEVE to 62.0,
     )
 
     private val bodies = listOf(
@@ -19,13 +20,17 @@ class TailoringTest {
         body(112.0, 110.0, 30.0, 104.0, 116.0, 47.0, 48.0),// robusto
         body(66.0, 86.0, 24.0, 96.0, 82.0, 40.0, 39.0),    // delgado
     )
-    private val trousers = listOf(PleatedTrouserBlock.TwoPleats, PleatedTrouserBlock.OnePleat, PleatedTrouserBlock.Barrel)
+    private val trousers = listOf(TrouserBlock.TwoPleats, TrouserBlock.OnePleat, TrouserBlock.Barrel)
+
+    private val allTrousers = trousers + listOf(TrouserBlock.Straight, TrouserBlock.Elastic, TrouserBlock.Bermuda)
+    private val vests = listOf(VestBlock.Classic, VestBlock.DoubleBreasted, VestBlock.Work)
+    private val shirts = listOf(ShirtBlock.Tee, ShirtBlock.Cuban, ShirtBlock.LongSleeve)
 
     private fun Piece.len(r: IntRange) = r.sumOf { outline[it].length() }
 
     @Test
     fun pantalon_costurasCasan() {
-        for (m in bodies) for (b in trousers) {
+        for (m in bodies) for (b in allTrousers) {
             val (f, t) = b.draft(m).pieces
             assertEquals("${b.name}: costado", f.len(1..3), t.len(1..3), 0.05)
             assertEquals("${b.name}: entrepierna", f.len(5..6) - 0.5, t.len(5..6), 0.05)
@@ -34,11 +39,11 @@ class TailoringTest {
 
     @Test
     fun pantalon_cinturaCerradaMideCinturaMasHolgura() {
-        for (m in bodies) for (b in trousers) {
+        for (m in bodies) for (b in trousers + TrouserBlock.Straight + TrouserBlock.Bermuda) {
             val (f, t, band) = b.draft(m).pieces
             val front = f.len(0..0) - f.pleats.sumOf { it.from.dist(it.to) }
             val back = t.len(0..0) - t.darts.sumOf { it.legA.dist(it.legB) }
-            val w = m.getValue(MeasurementKey.WAIST) + PleatedTrouserBlock.WAIST_EASE
+            val w = m.getValue(MeasurementKey.WAIST) + TrouserBlock.WAIST_EASE
             assertEquals(b.name, w, 2 * (front + back), 0.05)
             assertEquals("pretina", w / 2, band.points.getValue("cb").y - band.points.getValue("cf").y, 0.01)
         }
@@ -64,8 +69,8 @@ class TailoringTest {
 
     @Test
     fun chaleco_hombrosYCostadosCasan() {
-        for (m in bodies) {
-            val (f, e) = VestBlock.draft(m).pieces
+        for (m in bodies) for (v in vests) {
+            val (f, e) = v.draft(m).pieces
             assertEquals("hombro", f.len(0..0), e.len(1..1), 0.01)
             assertEquals("costado", f.len(3..4), e.len(4..5), 0.05)
         }
@@ -73,19 +78,20 @@ class TailoringTest {
 
     @Test
     fun chaleco_holguraEnPechoYCintura() {
-        for (m in bodies) {
-            val (f, e) = VestBlock.draft(m).pieces
+        for (m in bodies) for (v in vests) {
+            val (f, e) = v.draft(m).pieces
             val chest = 2 * (f.points.getValue("side").x + e.points.getValue("side").x)
-            assertEquals(m.getValue(MeasurementKey.CHEST) + VestBlock.CHEST_EASE, chest, 0.01)
+            assertEquals(m.getValue(MeasurementKey.CHEST) + v.chestEase, chest, 0.01)
             fun darts(p: Piece) = p.darts.firstOrNull()?.let { it.legA.dist(it.legB) } ?: 0.0
             val waist = 2 * (f.points.getValue("sideWaist").x - darts(f) + e.points.getValue("sideWaist").x - e.points.getValue("cbWaist").x - darts(e))
-            assertEquals(m.getValue(MeasurementKey.WAIST) + VestBlock.WAIST_EASE, waist, 0.01)
+            val target = m.getValue(MeasurementKey.WAIST) + v.waistEase
+            if (v.fitted) assertEquals(target, waist, 0.01) else assertTrue("${v.name}: cintura $waist", waist >= target - 0.01)
         }
     }
 
     @Test
     fun todasLasPiezas_cerradasYSinCruzarse() {
-        for (m in bodies) for (b in trousers + VestBlock) for (p in b.draft(m).pieces) {
+        for (m in bodies) for (b in PatternRegistry.all) for (p in b.draft(m).pieces) {
             for (i in p.outline.indices) {
                 assertTrue("${b.name}/${p.name}: segmento $i abierto", p.outline[i].end.dist(p.outline[(i + 1) % p.outline.size].start) < 1e-6)
             }
@@ -104,7 +110,7 @@ class TailoringTest {
 
     @Test
     fun bajo_llevaCuatroCentimetrosDeMargen() {
-        val p = PleatedTrouserBlock.TwoPleats.draft(bodies[0]).pieces[0]
+        val p = TrouserBlock.TwoPleats.draft(bodies[0]).pieces[0]
         val r = RenderPrep.prepare(p, 1.5)
         assertEquals(4.0, Bounds.of(r.cutLine).maxY - Bounds.of(r.sewLine).maxY, 0.01)
         assertEquals(1.5, Bounds.of(r.sewLine).minY - Bounds.of(r.cutLine).minY, 0.01)
@@ -112,7 +118,7 @@ class TailoringTest {
 
     @Test
     fun acomodoEnColumnas_noEncimaPiezas() {
-        for (b in trousers + VestBlock) {
+        for (b in PatternRegistry.all) {
             val a = RenderPrep.arrangeColumns(b.draft(bodies[0]).pieces.map { RenderPrep.prepare(it, 1.5) })
             for (i in a.indices) for (j in i + 1 until a.size) {
                 val p = a[i].bounds; val q = a[j].bounds
@@ -126,5 +132,78 @@ class TailoringTest {
         val bad = mapOf(MeasurementKey.OUTSIDE_LEG to 106.0, MeasurementKey.INSIDE_LEG to 80.0, MeasurementKey.BODY_RISE to 35.0)
         assertTrue(MeasurementReview.review(bad).any { !it.ok })
         assertTrue(MeasurementReview.review(bad + (MeasurementKey.BODY_RISE to 27.0)).all { it.ok })
+    }
+
+    @Test
+    fun resorte_pasaPorLaCaderaYCasaConLaPretina() {
+        for (m in bodies) {
+            val (f, t, band) = TrouserBlock.Elastic.draft(m).pieces
+            val open = 2 * (f.len(0..0) + t.len(0..0))
+            assertTrue("abertura $open", open >= m.getValue(MeasurementKey.HIP))
+            assertEquals(open / 2, band.len(1..1), 0.05)
+        }
+    }
+
+    @Test
+    fun bermuda_terminaArribaDeLaRodillaYNoPideBajo() {
+        for (m in bodies) {
+            val (f, _) = TrouserBlock.Bermuda.draft(m - MeasurementKey.HEM).pieces
+            val knee = TrouserBlock.TwoPleats.draft(m).pieces[0].points.getValue("kneeIn").y
+            assertEquals(knee - 4.0, f.points.getValue("hemIn").y, 0.01)
+        }
+    }
+
+    @Test
+    fun camisas_laMangaCasaConLaSisa() {
+        for (m in bodies) for (b in shirts) {
+            val p = b.draft(m).pieces
+            val front = p.first { it.name == "Delantero" }.len(1..2)
+            val back = p.first { it.name == "Espalda" }.len(1..2) + (p.firstOrNull { it.name == "Canesú" }?.len(1..1) ?: 0.0)
+            val sleeve = p.first { it.name == "Manga" }
+            assertEquals("${b.name}: copa", front + back + b.capEase, sleeve.len(0..1), 0.1)
+            assertEquals("${b.name}: costura de manga", sleeve.len(2..2), sleeve.len(4..4), 0.2)
+            assertTrue("${b.name}: ancho de manga", sleeve.len(0..1) > 0 && sleeve.points.getValue("under").x - sleeve.points.getValue("underB").x >= m.getValue(MeasurementKey.CHEST) / 3 + 4.0 - 0.01)
+        }
+    }
+
+    @Test
+    fun camisas_hombrosCostadosYPechoCasan() {
+        for (m in bodies) for (b in shirts) {
+            val p = b.draft(m).pieces
+            val f = p.first { it.name == "Delantero" }
+            val e = p.first { it.name == "Espalda" }
+            val shoulder = (p.firstOrNull { it.name == "Canesú" } ?: e).len(0..0)
+            assertEquals("${b.name}: hombro", f.len(0..0), shoulder, 0.01)
+            assertEquals("${b.name}: costado", f.len(3..3), e.len(3..3), 0.01)
+            assertEquals(m.getValue(MeasurementKey.CHEST) + b.ease, 2 * (f.points.getValue("side").x + e.points.getValue("side").x), 0.01)
+        }
+    }
+
+    @Test
+    fun camisas_elCuelloCasaConElEscote() {
+        for (m in bodies) for (b in listOf(ShirtBlock.Cuban, ShirtBlock.LongSleeve)) {
+            val p = b.draft(m).pieces
+            val neck = p.first { it.name == "Delantero" }.outline.last().length() + p.first { it.name == "Canesú" }.outline.last().length()
+            if (b == ShirtBlock.Cuban) assertEquals(neck, p.first { it.name == "Cuello" }.len(0..0), 0.05)
+            else {
+                val stand = p.first { it.name == "Tirilla" }
+                assertEquals(neck + 1.75, stand.len(0..0), 0.05)
+                assertEquals(stand.len(2..2), p.first { it.name == "Cuello" }.len(0..0), 0.05)
+            }
+        }
+    }
+
+    @Test
+    fun orillaAlDoblez_noLlevaMargen() {
+        for (b in shirts) for (p in b.draft(bodies[0]).pieces.filter { it.onFold }) {
+            val r = RenderPrep.prepare(p, 1.5)
+            assertEquals("${b.name}/${p.name}", Bounds.of(r.sewLine).minX, Bounds.of(r.cutLine).minX, 0.01)
+        }
+    }
+
+    @Test
+    fun galeria_soloHombre() {
+        assertTrue(PatternRegistry.all.none { it === AldrichTrouserBlock })
+        assertEquals(PatternRegistry.all.size, PatternRegistry.all.map { it.id }.toSet().size)
     }
 }

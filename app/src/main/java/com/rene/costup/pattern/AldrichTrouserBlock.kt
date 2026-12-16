@@ -14,7 +14,7 @@ import kotlin.math.sqrt
  *
  * IMPORTANTE: es un bloque de pantalón de MUJER. Para un cuerpo de hombre se recomienda el bloque
  * de *Metric Pattern Cutting for Menswear* (Aldrich), que tiene otras fórmulas y aquí no está.
- * Para hombre, la app ofrece [PleatedTrouserBlock], que es un trazado propio.
+ * Para hombre, la app ofrece [TrouserBlock], que es un trazado propio.
  *
  * Correspondencia de medidas de la app con las del método:
  *  - waist            = Cintura

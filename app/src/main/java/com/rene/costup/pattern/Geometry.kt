@@ -67,6 +67,14 @@ data class CubicSeg(override val start: Pt, val c1: Pt, val c2: Pt, override val
         )
     }
 
+    /** Parte la curva en dos en el parámetro [t] (De Casteljau). */
+    fun split(t: Double): Pair<CubicSeg, CubicSeg> {
+        val a = lerp(start, c1, t); val b = lerp(c1, c2, t); val c = lerp(c2, end, t)
+        val d = lerp(a, b, t); val e = lerp(b, c, t)
+        val p = lerp(d, e, t)
+        return CubicSeg(start, a, d, p) to CubicSeg(p, e, c, end)
+    }
+
     override fun flatten(steps: Int) = (0..steps).map { at(it.toDouble() / steps) }
 }
 
