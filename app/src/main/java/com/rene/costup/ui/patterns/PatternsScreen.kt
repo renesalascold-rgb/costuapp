@@ -184,7 +184,7 @@ fun PatternsScreen(app: AppContainer, onMeasure: (Long, String) -> Unit) {
             }
             Row(
                 Modifier.horizontalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 10.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(5.dp),
             ) {
                 PatternRegistry.types(block.gender).forEach { t ->
                     FilterChip(

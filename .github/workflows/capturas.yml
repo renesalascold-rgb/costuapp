@@ -18,9 +18,6 @@ jobs:
           chmod +x gradlew
           set -o pipefail
           ./gradlew test assembleDebug 2>&1 | tee build.log
-          cp app/build/outputs/apk/debug/app-debug.apk /tmp/new.apk
-          git fetch -q --depth 1 origin main && git worktree add -q /tmp/old FETCH_HEAD
-          (cd /tmp/old && chmod +x gradlew && ./gradlew assembleDebug -q && cp app/build/outputs/apk/debug/app-debug.apk /tmp/old.apk)
       - name: Publicar errores
         if: failure()
         run: |
