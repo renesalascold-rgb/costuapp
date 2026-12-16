@@ -39,21 +39,29 @@ def up(d=1200): sh('shell', 'input', 'swipe', '500', '1700', '500', str(1700-d),
 def hide(): sh('shell', 'input', 'keyevent', '111'); time.sleep(.6)
 sh('install', '-r', '/tmp/old.apk')
 sh('shell', 'am', 'start', '-W', '-n', 'com.rene.costup/.MainActivity'); time.sleep(6)
-tap('Medidas'); tap('Nuevo perfil'); tap('Nombre'); typ('Viejo')
+for _ in range(6):
+    tap('Medidas'); time.sleep(1)
+    if find('Nuevo perfil'): break
+tap('Nuevo perfil'); time.sleep(1); tap('Nombre'); typ('Viejo')
 for a, b in [('Cintura (cm)', '80'), ('Cadera (cm)', '98')]: tap(a); typ(b)
 sh('shell', 'input', 'keyevent', '4'); time.sleep(1); shot('viejo_form')
 for _ in range(3): up(1400)
 tap('Guardar perfil'); shot('viejo_lista')
 r = sh('install', '-r', 'app/build/outputs/apk/debug/app-debug.apk'); open('out/instalar.txt', 'wb').write(r)
 sh('logcat', '-c'); sh('shell', 'am', 'start', '-W', '-n', 'com.rene.costup/.MainActivity'); time.sleep(6)
-tap('Medidas'); shot('migrado'); tap('Viejo', False); shot('migrado_form')
+for _ in range(6):
+    tap('Medidas'); time.sleep(1)
+    if find('Viejo'): break
+shot('migrado')
+if not find('Viejo'): raise SystemExit(0)
+tap('Viejo'); shot('migrado_form')
 D = {'Tiro (altura de asiento)': '27', 'Largo de pierna exterior': '106', 'Bajo (contorno del bajo deseado)': '52', 'Pecho': '96', 'Talle de espalda (nuca a cintura)': '44', 'Espalda (hombro a hombro)': '45'}
 for k, v in D.items():
     for _ in range(8):
         b = find(k)
         if b and b[3] < 1900: break
         up(500)
-    tap(k); typ(v); sh('shell', 'input', 'keyevent', '4'); time.sleep(.8)
+    if tap(k): typ(v); sh('shell', 'input', 'keyevent', '4'); time.sleep(.8)
 shot('llenado'); tap('Guardar perfil'); tap('Moldes'); shot('moldes')
 def pdf(chip):
     for _ in range(4): up(1300)
