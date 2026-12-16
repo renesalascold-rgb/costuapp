@@ -85,6 +85,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import com.rene.costup.pattern.GarmentType
+import com.rene.costup.pattern.Gender
 import com.rene.costup.ui.common.GarmentArt
 import com.rene.costup.ui.measure.MeasureRoute
 import com.rene.costup.ui.theme.Taller
@@ -177,35 +178,42 @@ fun PatternsScreen(app: AppContainer, onMeasure: (Long, String) -> Unit) {
     Column(Modifier.fillMaxSize()) {
         CostupTopBar("Moldes")
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
+            GenderSwitch(block.gender) { g ->
+                // Conserva el tipo de prenda si existe en la otra sección.
+                blockId = (PatternRegistry.of(g, block.garment.type).firstOrNull() ?: PatternRegistry.of(g, PatternRegistry.types(g).first()).first()).id
+            }
             Row(
                 Modifier.horizontalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 10.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                GarmentType.entries.forEach { t ->
+                PatternRegistry.types(block.gender).forEach { t ->
                     FilterChip(
                         selected = t == block.garment.type,
-                        onClick = { if (t != block.garment.type) blockId = PatternRegistry.all.first { it.garment.type == t }.id },
-                        label = { Text(t.label) }, modifier = Modifier.heightIn(min = 44.dp),
+                        onClick = { if (t != block.garment.type) blockId = PatternRegistry.of(block.gender, t).first().id },
+                        label = { Text(t.labelFor(block.gender)) }, modifier = Modifier.heightIn(min = 44.dp),
                     )
                 }
             }
             // Cada tipo guarda su propio desplazamiento: al cambiar, la galería empieza desde el principio.
-            val cards = key(block.garment.type) { rememberScrollState() }
+            val cards = key(block.gender, block.garment.type) { rememberScrollState() }
             Row(
                 Modifier.horizontalScroll(cards).padding(horizontal = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                PatternRegistry.all.filter { it.garment.type == block.garment.type }.forEach { b -> GarmentCard(b, b.id == block.id) { blockId = b.id } }
+                PatternRegistry.of(block.gender, block.garment.type).forEach { b -> GarmentCard(b, b.id == block.id) { blockId = b.id } }
             }
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(block.name, style = MaterialTheme.typography.headlineMedium)
                 Text(block.summary, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (list.isNotEmpty()) Picker("Medidas de", list, profile, { it.name }) { profileId = it.id }
 
+                val women = block.gender == Gender.WOMEN
                 val guideId = when (block.garment.type) {
-                    GarmentType.TROUSERS -> MeasureRoute.TROUSERS
+                    GarmentType.TROUSERS -> if (women) MeasureRoute.TROUSERS_W else MeasureRoute.TROUSERS
+                    GarmentType.TOPS -> if (women) MeasureRoute.DRESS else MeasureRoute.SHIRT
+                    GarmentType.DRESSES -> MeasureRoute.DRESS
+                    GarmentType.SKIRTS -> MeasureRoute.SKIRT
                     GarmentType.VESTS -> MeasureRoute.VEST
-                    GarmentType.TOPS -> MeasureRoute.SHIRT
                 }.id
                 when (state) {
                     DraftState.NoProfile -> Todo("El molde se traza con tus medidas. Tómalas con la guía y regresa aquí.", "Tomar medidas") { onMeasure(0L, guideId) }
@@ -251,6 +259,30 @@ fun PatternsScreen(app: AppContainer, onMeasure: (Long, String) -> Unit) {
                     }
                 }
                 Text(block.method, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+    }
+}
+
+/** Mujer / Hombre: cambia toda la galería. */
+@Composable
+private fun GenderSwitch(current: Gender, onChange: (Gender) -> Unit) {
+    Row(
+        Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp).fillMaxWidth().clip(MaterialTheme.shapes.medium)
+            .background(MaterialTheme.colorScheme.surfaceContainer).padding(4.dp),
+    ) {
+        Gender.entries.forEach { g ->
+            val on = g == current
+            Box(
+                Modifier.weight(1f).heightIn(min = 44.dp).clip(MaterialTheme.shapes.small)
+                    .background(if (on) MaterialTheme.colorScheme.onSurface else Color.Transparent)
+                    .selectable(on, role = Role.Tab) { if (!on) onChange(g) },
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    g.label, style = MaterialTheme.typography.labelLarge,
+                    color = if (on) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.onSurface,
+                )
             }
         }
     }

@@ -21,8 +21,12 @@ enum class MeasurementKey(
     THIGH("muslo", "Muslo", 30.0, 100.0),
     KNEE("rodilla", "Rodilla", 25.0, 70.0),
     HEM("bajo", "Bajo (contorno del bajo deseado)", 20.0, 80.0),
-    CHEST("pecho", "Pecho", 65.0, 170.0, MeasurementGroup.TORSO),
+    SKIRT_LENGTH("largo_falda", "Largo de falda (desde la cintura)", 25.0, 120.0),
+    CHEST("pecho", "Pecho o busto", 65.0, 170.0, MeasurementGroup.TORSO),
     BACK_LENGTH("talle_espalda", "Talle de espalda (nuca a cintura)", 30.0, 62.0, MeasurementGroup.TORSO),
+    FRONT_LENGTH("talle_delantero", "Talle delantero (hombro a cintura)", 32.0, 65.0, MeasurementGroup.TORSO),
+    BUST_HEIGHT("altura_busto", "Altura de busto (hombro a punta)", 18.0, 45.0, MeasurementGroup.TORSO),
+    BUST_SPAN("separacion_busto", "Separación de busto", 12.0, 35.0, MeasurementGroup.TORSO),
     SHOULDERS("hombros", "Espalda (hombro a hombro)", 30.0, 65.0, MeasurementGroup.TORSO),
     NECK("cuello", "Cuello", 28.0, 55.0, MeasurementGroup.TORSO),
     SLEEVE("manga", "Largo de manga", 45.0, 80.0, MeasurementGroup.TORSO),
@@ -105,6 +109,8 @@ interface PatternBlock {
     val garment: Garment
     /** Método de trazado y fuente. */
     val method: String
+    /** En qué sección de la galería aparece. */
+    val gender: Gender get() = Gender.MEN
     val required: List<MeasurementKey>
     /** Medidas que no entran en las fórmulas pero se usan para revisar el resultado. */
     val checks: List<MeasurementKey>
@@ -112,25 +118,42 @@ interface PatternBlock {
     fun draft(m: Measurements): DraftResult
 }
 
-enum class GarmentType(val label: String) { TROUSERS("Pantalones"), VESTS("Chalecos"), TOPS("Camisas") }
+enum class Gender(val label: String) { WOMEN("Mujer"), MEN("Hombre") }
+
+enum class GarmentType(val label: String) {
+    DRESSES("Vestidos"), TOPS("Camisas"), SKIRTS("Faldas"), TROUSERS("Pantalones"), VESTS("Chalecos");
+
+    fun labelFor(g: Gender) = if (this == TOPS && g == Gender.WOMEN) "Blusas" else label
+}
 
 enum class Garment(val type: GarmentType) {
     BASIC(GarmentType.TROUSERS), PLEATED_TWO(GarmentType.TROUSERS), PLEATED_ONE(GarmentType.TROUSERS),
     BARREL(GarmentType.TROUSERS), STRAIGHT(GarmentType.TROUSERS), ELASTIC(GarmentType.TROUSERS), BERMUDA(GarmentType.TROUSERS),
+    SHORT_MEN(GarmentType.TROUSERS),
     VEST(GarmentType.VESTS), VEST_DOUBLE(GarmentType.VESTS), VEST_WORK(GarmentType.VESTS),
     TEE(GarmentType.TOPS), CUBAN(GarmentType.TOPS), SHIRT(GarmentType.TOPS),
+    HIGH_WAIST(GarmentType.TROUSERS), PALAZZO(GarmentType.TROUSERS), SHORT_WOMEN(GarmentType.TROUSERS),
+    PENCIL(GarmentType.SKIRTS), A_LINE(GarmentType.SKIRTS), CIRCLE(GarmentType.SKIRTS), TIERED(GarmentType.SKIRTS),
+    SHELL(GarmentType.TOPS), BLOUSE(GarmentType.TOPS), KIMONO(GarmentType.TOPS),
+    DRESS_A(GarmentType.DRESSES), DRESS_FITTED(GarmentType.DRESSES),
 }
 
 class MissingMeasurementException(val missing: List<MeasurementKey>) :
     IllegalArgumentException("Faltan medidas: " + missing.joinToString { it.label })
 
-/** Moldes que ofrece la app. Todos son para hombre; [AldrichTrouserBlock] (mujer) queda fuera a propósito. */
 object PatternRegistry {
     val all: List<PatternBlock> = listOf(
-        TrouserBlock.TwoPleats, TrouserBlock.OnePleat, TrouserBlock.Barrel,
-        TrouserBlock.Straight, TrouserBlock.Elastic, TrouserBlock.Bermuda,
+        TrouserBlock.TwoPleats, TrouserBlock.OnePleat, TrouserBlock.Barrel, TrouserBlock.Straight,
+        TrouserBlock.Elastic, TrouserBlock.Bermuda, TrouserBlock.ShortMen,
         VestBlock.Classic, VestBlock.DoubleBreasted, VestBlock.Work,
         ShirtBlock.Tee, ShirtBlock.Cuban, ShirtBlock.LongSleeve,
+        BodiceBlock.DressA, BodiceBlock.DressFitted,
+        BodiceBlock.Shell, BodiceBlock.ShortSleeve, KimonoBlock,
+        SkirtBlock.ALine, SkirtBlock.Pencil, SkirtBlock.Circle, SkirtBlock.Tiered,
+        TrouserBlock.HighWaist, TrouserBlock.Palazzo, TrouserBlock.ShortWomen, AldrichTrouserBlock,
     )
     fun byId(id: String): PatternBlock? = all.firstOrNull { it.id == id }
+    fun of(g: Gender) = all.filter { it.gender == g }
+    fun of(g: Gender, t: GarmentType) = of(g).filter { it.garment.type == t }
+    fun types(g: Gender) = GarmentType.entries.filter { of(g, it).isNotEmpty() }
 }

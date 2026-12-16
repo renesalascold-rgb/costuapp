@@ -51,7 +51,10 @@ import com.rene.costup.ui.measure.GuideText
 import com.rene.costup.ui.measure.MeasureFigure
 import com.rene.costup.ui.measure.MeasureGuideScreen
 import com.rene.costup.ui.measure.MeasureRoute
+import com.rene.costup.pattern.Gender
 import com.rene.costup.pattern.MeasurementGroup
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -226,15 +229,19 @@ fun ProfileEditScreen(app: AppContainer, id: Long, startGuide: String? = null, o
             )
             Text("Medir paso a paso", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(top = 8.dp))
             Text("La guía te enseña dónde va la cinta y anota cada medida.", color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                for (r in MeasureRoute.entries) {
-                    val done = r.keys.count { texts[it].orEmpty().isNotBlank() }
-                    Column(
-                        Modifier.weight(1f).clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.primaryContainer)
-                            .clickable(role = Role.Button) { guideId = r.id }.padding(12.dp),
-                    ) {
-                        Text(r.label, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
-                        Text("$done de ${r.keys.size}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onPrimaryContainer)
+            for (g in Gender.entries) {
+                Text(g.label, style = MaterialTheme.typography.titleSmall)
+                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    for (r in MeasureRoute.entries.filter { it.gender == g }) {
+                        val done = r.keys.count { texts[it].orEmpty().isNotBlank() }
+                        Column(
+                            Modifier.weight(1f).fillMaxHeight().clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.primaryContainer)
+                                .clickable(role = Role.Button) { guideId = r.id }.padding(12.dp),
+                            verticalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            Text(r.label, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                            Text("$done de ${r.keys.size}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                        }
                     }
                 }
             }

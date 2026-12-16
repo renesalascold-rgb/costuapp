@@ -40,6 +40,10 @@ data class ProfileEntity(
     val arm: Double? = null,
     val shirtLength: Double? = null,
     val height: Double? = null,
+    val skirtLength: Double? = null,
+    val frontLength: Double? = null,
+    val bustHeight: Double? = null,
+    val bustSpan: Double? = null,
 ) {
     fun measurements(): Measurements = buildMap<MeasurementKey, Double> {
         waist?.let { put(MeasurementKey.WAIST, it) }
@@ -59,6 +63,10 @@ data class ProfileEntity(
         arm?.let { put(MeasurementKey.ARM, it) }
         shirtLength?.let { put(MeasurementKey.SHIRT_LENGTH, it) }
         height?.let { put(MeasurementKey.HEIGHT, it) }
+        skirtLength?.let { put(MeasurementKey.SKIRT_LENGTH, it) }
+        frontLength?.let { put(MeasurementKey.FRONT_LENGTH, it) }
+        bustHeight?.let { put(MeasurementKey.BUST_HEIGHT, it) }
+        bustSpan?.let { put(MeasurementKey.BUST_SPAN, it) }
     }
 
     companion object {
@@ -82,6 +90,10 @@ data class ProfileEntity(
             arm = m[MeasurementKey.ARM],
             shirtLength = m[MeasurementKey.SHIRT_LENGTH],
             height = m[MeasurementKey.HEIGHT],
+            skirtLength = m[MeasurementKey.SKIRT_LENGTH],
+            frontLength = m[MeasurementKey.FRONT_LENGTH],
+            bustHeight = m[MeasurementKey.BUST_HEIGHT],
+            bustSpan = m[MeasurementKey.BUST_SPAN],
         )
     }
 }
@@ -123,7 +135,7 @@ interface ProgressDao {
     suspend fun upsert(p: TutorialProgressEntity)
 }
 
-@Database(entities = [ProfileEntity::class, TutorialProgressEntity::class], version = 2, exportSchema = false)
+@Database(entities = [ProfileEntity::class, TutorialProgressEntity::class], version = 3, exportSchema = false)
 abstract class CostupDatabase : RoomDatabase() {
     abstract fun profiles(): ProfileDao
     abstract fun progress(): ProgressDao
@@ -140,9 +152,18 @@ abstract class CostupDatabase : RoomDatabase() {
             }
         }
 
+        /** v3: medidas para faldas, blusas y vestidos. */
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                for (c in listOf("skirtLength", "frontLength", "bustHeight", "bustSpan")) {
+                    db.execSQL("ALTER TABLE profiles ADD COLUMN $c REAL")
+                }
+            }
+        }
+
         fun get(context: Context): CostupDatabase = instance ?: synchronized(this) {
             instance ?: Room.databaseBuilder(context.applicationContext, CostupDatabase::class.java, "costup.db")
-                .addMigrations(MIGRATION_1_2)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                 .build().also { instance = it }
         }
     }

@@ -29,6 +29,11 @@
       "id": "sastreria",
       "nombre": "6. Pantalones, chalecos y camisas",
       "descripcion": "El orden de armado de los moldes de hombre de la app."
+    },
+    {
+      "id": "mujer",
+      "nombre": "7. Faldas, blusas y vestidos",
+      "descripcion": "El orden de armado de los moldes de mujer de la app."
     }
   ],
   "tutoriales": [
@@ -754,7 +759,7 @@
     {
       "id": "pantalon-resorte",
       "ruta": "sastreria",
-      "titulo": "Armar un pantalón de resorte",
+      "titulo": "Armar un pantalón, short o palazzo de resorte",
       "nivel": "Básico",
       "tiempo_min": 180,
       "materiales": [
@@ -922,6 +927,197 @@
         {
           "texto": "Haz los ojales en el delantero izquierdo y pega los botones en el derecho, en las marcas.",
           "ilustracion": "ojal"
+        }
+      ]
+    },
+    {
+      "id": "falda-olanes",
+      "ruta": "mujer",
+      "titulo": "Armar una falda de olanes",
+      "nivel": "Básico",
+      "tiempo_min": 180,
+      "materiales": [
+        "Molde impreso, o corta los rectángulos con sus medidas",
+        "Tela ligera: viscosa, popelina o manta de cielo",
+        "Resorte de 3 cm de ancho",
+        "Hilo del color de la tela"
+      ],
+      "pasos": [
+        {
+          "texto": "Corta dos piezas de cada olán sobre el doblez de la tela. Marca los piquetes: sirven para repartir el fruncido.",
+          "ilustracion": "corte"
+        },
+        {
+          "texto": "Cose los costados de cada olán para formar tres aros. Sobrehíla las orillas.",
+          "ilustracion": "costura_recta"
+        },
+        {
+          "texto": "Pasa dos costuras de puntada larga por la orilla de arriba del olán de en medio y del de abajo. No remates.",
+          "ilustracion": "hilvan"
+        },
+        {
+          "texto": "Jala los hilos de abajo hasta que cada olán mida lo mismo que el de arriba. Haz coincidir costados y piquetes, y reparte el vuelo.",
+          "ilustracion": "alfileres"
+        },
+        {
+          "texto": "Cose los olanes, derecho con derecho. Plancha la costura hacia arriba.",
+          "ilustracion": "costura_recta"
+        },
+        {
+          "texto": "Dobla la orilla de arriba: 1 cm y luego 3.5 cm. Cose el túnel y deja 5 cm abiertos.",
+          "ilustracion": "dobladillo"
+        },
+        {
+          "texto": "Mete el resorte con un seguro, pruébate la falda, une las puntas y cierra el túnel.",
+          "ilustracion": "alfileres"
+        },
+        {
+          "texto": "Haz el dobladillo.",
+          "ilustracion": "dobladillo"
+        }
+      ]
+    },
+    {
+      "id": "falda-cierre",
+      "ruta": "mujer",
+      "titulo": "Armar una falda con cierre",
+      "nivel": "Intermedio",
+      "tiempo_min": 300,
+      "materiales": [
+        "Molde impreso: línea A, recta o media campana",
+        "Manta para la prueba",
+        "Tela con cuerpo para línea A o recta; con caída para media campana",
+        "Forro (falda recta)",
+        "Cierre invisible de 20 cm",
+        "Entretela, broche e hilo"
+      ],
+      "pasos": [
+        {
+          "texto": "Cose una prueba en manta y revisa cintura y cadera antes de cortar la tela buena.",
+          "ilustracion": "molde_tela"
+        },
+        {
+          "texto": "Corta todo. Marca pinzas, cierre y abertura con gis.",
+          "ilustracion": "corte"
+        },
+        {
+          "texto": "Cose las pinzas, de la cintura a la punta. Plánchalas hacia el centro. La media campana no lleva.",
+          "ilustracion": "pinza"
+        },
+        {
+          "texto": "Pon el cierre entre la cintura y el piquete: en el centro de atrás, o en el costado izquierdo si es media campana.",
+          "ilustracion": "cierre"
+        },
+        {
+          "texto": "Cose el resto de esa costura. En la falda recta, detente donde empieza la marca «Abertura» y dobla sus orillas hacia adentro.",
+          "ilustracion": "costura_recta"
+        },
+        {
+          "texto": "Cose los costados. En la falda recta, arma el forro igual y únelo por la cintura.",
+          "ilustracion": "costura_recta"
+        },
+        {
+          "texto": "Pega la entretela a la pretina, recorta el cruce de una punta y cósela a la cintura. Agrega el broche.",
+          "ilustracion": "pretina"
+        },
+        {
+          "texto": "Media campana: cuelga la falda un día completo y empareja el largo. Después haz el dobladillo.",
+          "ilustracion": "dobladillo"
+        }
+      ]
+    },
+    {
+      "id": "blusa-vestido",
+      "ruta": "mujer",
+      "titulo": "Armar una blusa o vestido con pinza de busto",
+      "nivel": "Intermedio",
+      "tiempo_min": 420,
+      "materiales": [
+        "Molde impreso: blusa sin manga, de manga corta o vestido",
+        "Manta para la prueba",
+        "Popelina, lino, viscosa o crepé",
+        "Forro y cierre invisible de 55 cm para el vestido entallado",
+        "Un botón pequeño",
+        "Hilo del color de la tela"
+      ],
+      "pasos": [
+        {
+          "texto": "En el papel, dobla la pinza de busto hacia abajo y recorta el costado con la pinza doblada. Ábrela: la orilla queda con un piquito que hace falta.",
+          "ilustracion": "molde_tela"
+        },
+        {
+          "texto": "Cose una prueba en manta. La pinza debe apuntar a la punta del busto y terminar antes. Si no, muévela en el molde.",
+          "ilustracion": "molde_tela"
+        },
+        {
+          "texto": "Corta la tela con el hilo paralelo al orillo y marca pinzas y piquetes.",
+          "ilustracion": "corte"
+        },
+        {
+          "texto": "Cose las pinzas de busto y plánchalas hacia abajo. En el vestido entallado cose también las de cintura.",
+          "ilustracion": "pinza"
+        },
+        {
+          "texto": "Une los hombros.",
+          "ilustracion": "costura_recta"
+        },
+        {
+          "texto": "Blusas y vestido línea A: corta la abertura del cuello en el centro de atrás, remátala y remata el escote con el bies.",
+          "ilustracion": "dobladillo"
+        },
+        {
+          "texto": "Vestido entallado: pon el cierre en el centro de atrás, cose hasta la abertura y arma el forro igual. Une vestido y forro por el escote.",
+          "ilustracion": "cierre"
+        },
+        {
+          "texto": "Con manga: cósela a la sisa con la blusa abierta. Dos piquetes van atrás. La copa mide 1.5 cm más; repártelo arriba.",
+          "ilustracion": "alfileres"
+        },
+        {
+          "texto": "Cose los costados. Sin manga, remata las sisas con bies o con el forro.",
+          "ilustracion": "costura_recta"
+        },
+        {
+          "texto": "Pon el botón y una presilla en la abertura del cuello. Haz el dobladillo.",
+          "ilustracion": "boton"
+        }
+      ]
+    },
+    {
+      "id": "blusa-kimono",
+      "ruta": "mujer",
+      "titulo": "Armar una blusa kimono",
+      "nivel": "Básico",
+      "tiempo_min": 120,
+      "materiales": [
+        "Molde impreso de la sección Moldes",
+        "Viscosa, popelina delgada o lino",
+        "Hilo del color de la tela"
+      ],
+      "pasos": [
+        {
+          "texto": "Corta delantero y espalda sobre el doblez. Sobrehíla las orillas.",
+          "ilustracion": "corte"
+        },
+        {
+          "texto": "Une hombros y parte de arriba de las mangas en una sola costura, derecho con derecho.",
+          "ilustracion": "costura_recta"
+        },
+        {
+          "texto": "Remata el escote con una tira al sesgo o con un dobladillo angosto.",
+          "ilustracion": "dobladillo"
+        },
+        {
+          "texto": "Cose la parte de abajo de la manga y el costado de una sola pasada. En la curva usa puntada corta.",
+          "ilustracion": "costura_recta"
+        },
+        {
+          "texto": "Haz cortes pequeños en la curva de la axila, sin llegar a la costura. Plancha.",
+          "ilustracion": "planchar"
+        },
+        {
+          "texto": "Haz el dobladillo de mangas y bajo.",
+          "ilustracion": "dobladillo"
         }
       ]
     }

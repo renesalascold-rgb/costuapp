@@ -51,6 +51,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.rene.costup.content.MeasureGuide
+import com.rene.costup.pattern.Gender
 import com.rene.costup.pattern.MeasurementKey
 import com.rene.costup.pattern.MeasurementKey.*
 import com.rene.costup.pattern.MeasurementReview
@@ -62,10 +63,13 @@ import com.rene.costup.ui.theme.Taller
 import kotlin.math.abs
 
 /** Recorridos de medición: cada prenda pide solo lo que usa. */
-enum class MeasureRoute(val id: String, val label: String, val keys: List<MeasurementKey>) {
-    TROUSERS("pantalon", "Pantalón", listOf(WAIST, HIP, WAIST_TO_HIP, THIGH, KNEE, OUTSIDE_LEG, INSIDE_LEG, BODY_RISE, HEM)),
-    VEST("chaleco", "Chaleco", listOf(CHEST, WAIST, BACK_LENGTH, SHOULDERS, NECK)),
-    SHIRT("camisa", "Camisa", listOf(NECK, SHOULDERS, CHEST, WAIST, HIP, SLEEVE, ARM, SHIRT_LENGTH));
+enum class MeasureRoute(val id: String, val label: String, val gender: Gender, val keys: List<MeasurementKey>) {
+    TROUSERS("pantalon", "Pantalón", Gender.MEN, listOf(WAIST, HIP, WAIST_TO_HIP, THIGH, KNEE, OUTSIDE_LEG, INSIDE_LEG, BODY_RISE, HEM)),
+    VEST("chaleco", "Chaleco", Gender.MEN, listOf(CHEST, WAIST, BACK_LENGTH, SHOULDERS, NECK)),
+    SHIRT("camisa", "Camisa", Gender.MEN, listOf(NECK, SHOULDERS, CHEST, WAIST, HIP, SLEEVE, ARM, SHIRT_LENGTH)),
+    DRESS("vestido", "Vestido y blusa", Gender.WOMEN, listOf(CHEST, WAIST, HIP, WAIST_TO_HIP, SHOULDERS, BACK_LENGTH, FRONT_LENGTH, BUST_HEIGHT, BUST_SPAN, NECK, ARM, SKIRT_LENGTH)),
+    SKIRT("falda", "Falda", Gender.WOMEN, listOf(WAIST, HIP, WAIST_TO_HIP, SKIRT_LENGTH)),
+    TROUSERS_W("pantalon_mujer", "Pantalón", Gender.WOMEN, listOf(WAIST, HIP, WAIST_TO_HIP, THIGH, KNEE, OUTSIDE_LEG, INSIDE_LEG, BODY_RISE, HEM));
 
     companion object { fun byId(id: String?) = entries.firstOrNull { it.id == id } }
 }
@@ -115,7 +119,7 @@ fun MeasureGuideScreen(
                 Summary(route, texts) { step = route.keys.indexOf(it) + 1 }
             } else {
                 guides[key?.id ?: "preparacion"]?.let { g ->
-                    MeasureFigure(g.id, "${g.title}: dónde va la cinta. ${g.view}", g.view, Modifier.fillMaxWidth().height(260.dp))
+                    MeasureFigure(g.id, "${g.title}: dónde va la cinta. ${g.view}", g.view, Modifier.fillMaxWidth().height(260.dp), woman = route.gender == Gender.WOMEN)
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         GuideText(g, big = true)
                         if (step == 0 && name != null) OutlinedTextField(

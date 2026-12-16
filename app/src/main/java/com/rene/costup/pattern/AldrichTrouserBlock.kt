@@ -33,7 +33,8 @@ import kotlin.math.sqrt
  */
 object AldrichTrouserBlock : PatternBlock {
     override val id = "pantalon_basico"
-    override val name = "Pantalón básico (mujer)"
+    override val name = "Pantalón básico"
+    override val gender = Gender.WOMEN
     override val summary = "Recto, con pinzas cosidas. Solo el bloque base."
     override val garment = Garment.BASIC
     override val method = "Winifred Aldrich – bloque de pantalón básico (Metric Pattern Cutting for Women's Wear)"
@@ -241,7 +242,6 @@ object AldrichTrouserBlock : PatternBlock {
 
     private fun warnings(m: Measurements, front: Piece, back: Piece): List<String> {
         val out = mutableListOf<String>()
-        out += "Este es el bloque de pantalón de MUJER de Aldrich. Para cuerpo de hombre usa uno de los pantalones con pinzas."
         val rise = m.getValue(MeasurementKey.BODY_RISE)
         val length = m.getValue(MeasurementKey.OUTSIDE_LEG)
         m[MeasurementKey.INSIDE_LEG]?.let { inside ->

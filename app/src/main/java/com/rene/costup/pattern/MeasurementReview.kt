@@ -26,8 +26,15 @@ object MeasurementReview {
             add(if (thigh / hip in 0.45..0.72) Note(true, "El muslo es proporcional a la cadera.") else Note(false, "El muslo no parece proporcional a la cadera. Mide los dos otra vez."))
         }
         if (chest != null && shoulders != null) {
-            add(if (shoulders / chest in 0.36..0.58) Note(true, "La espalda es proporcional al pecho.") else Note(false, "La espalda no parece proporcional al pecho. Repite ambas."))
+            add(if (shoulders / chest in 0.33..0.58) Note(true, "La espalda es proporcional al pecho.") else Note(false, "La espalda no parece proporcional al pecho. Repite ambas."))
         }
+        val frontLen = m[MeasurementKey.FRONT_LENGTH]; val backLen = m[MeasurementKey.BACK_LENGTH]; val bustH = m[MeasurementKey.BUST_HEIGHT]
+        if (frontLen != null && backLen != null) {
+            val d = frontLen - backLen
+            add(if (d in 0.0..8.0) Note(true, "El talle delantero es ${cm(d)} cm más largo que el de espalda. De ahí sale la pinza de busto.")
+                else Note(false, "El talle delantero debería medir de 0 a 8 cm más que el de espalda, y sale ${cm(d)} cm. Repite los dos."))
+        }
+        if (frontLen != null && bustH != null && bustH > frontLen - 10) add(Note(false, "La altura de busto casi llega a la cintura. Mídela del hombro a la punta del busto."))
         if (chest != null && neck != null && neck / chest !in 0.30..0.50) add(Note(false, "El cuello se ve raro para tu pecho. Mídelo en la base."))
     }
 }

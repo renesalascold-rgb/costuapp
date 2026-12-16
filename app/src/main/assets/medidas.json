@@ -132,10 +132,11 @@
     },
     {
       "id": "pecho",
-      "titulo": "Pecho",
-      "para_que": "Es la medida principal de chalecos y camisas.",
+      "titulo": "Pecho o busto",
+      "para_que": "Es la medida principal de blusas, vestidos, chalecos y camisas.",
       "vista": "De frente",
       "pasos": [
+        "Si usas brasier, ponte el que vas a llevar con la prenda.",
         "Levanta los brazos, pasa la cinta por debajo de las axilas y bájalos.",
         "Que cruce la parte más ancha del pecho y quede horizontal en la espalda.",
         "Respira normal y lee al soltar el aire."
@@ -146,7 +147,7 @@
     {
       "id": "talle_espalda",
       "titulo": "Talle de espalda",
-      "para_que": "Coloca la cintura del chaleco a tu altura.",
+      "para_que": "Coloca la cintura de la prenda a tu altura.",
       "vista": "De espaldas",
       "pasos": [
         "Amárrate el listón en la cintura.",
@@ -179,8 +180,8 @@
         "Mete un dedo entre la cinta y la piel.",
         "Lee el número sin levantar la barbilla."
       ],
-      "nota_titulo": "Para chaleco",
-      "nota": "Es opcional. Si no la tienes, la app la estima con tu pecho."
+      "nota_titulo": "Es opcional",
+      "nota": "Si no la tienes, la app la estima con tu pecho o busto."
     },
     {
       "id": "manga",
@@ -233,6 +234,56 @@
       ],
       "nota_titulo": "Consejo",
       "nota": "Usa aquí la cinta de metal, que no se dobla."
+    },
+    {
+      "id": "largo_falda",
+      "titulo": "Largo de falda",
+      "para_que": "Define dónde termina la falda. En los vestidos cuenta desde la cintura.",
+      "vista": "De frente",
+      "pasos": [
+        "Deja el listón amarrado en la cintura.",
+        "Pon el cero en el listón, a un costado.",
+        "Baja la cinta por fuera de la pierna hasta donde quieres que termine."
+      ],
+      "nota_titulo": "Referencia",
+      "nota": "A la rodilla suele ser de 55 a 60 cm; a media pierna, de 70 a 80 cm."
+    },
+    {
+      "id": "talle_delantero",
+      "titulo": "Talle delantero",
+      "para_que": "Junto con el talle de espalda, define qué tan profunda es la pinza de busto.",
+      "vista": "De frente",
+      "pasos": [
+        "Amárrate el listón en la cintura.",
+        "Pon el cero donde se juntan el cuello y el hombro.",
+        "Baja pasando por la punta del busto y sigue recto hasta el listón."
+      ],
+      "nota_titulo": "Compara",
+      "nota": "Suele medir de 2 a 6 cm más que el talle de espalda. Si sale menor, repite las dos."
+    },
+    {
+      "id": "altura_busto",
+      "titulo": "Altura de busto",
+      "para_que": "Dice a qué altura apunta la pinza.",
+      "vista": "De frente",
+      "pasos": [
+        "Pon el cero en el mismo punto: donde se juntan el cuello y el hombro.",
+        "Baja la cinta hasta la punta del busto."
+      ],
+      "nota_titulo": "Consejo",
+      "nota": "Tómala junto con el talle delantero, sin mover la cinta."
+    },
+    {
+      "id": "separacion_busto",
+      "titulo": "Separación de busto",
+      "para_que": "Coloca las pinzas a los lados correctos.",
+      "vista": "De frente",
+      "pasos": [
+        "Mide en línea recta de una punta del busto a la otra.",
+        "No dejes que la cinta se hunda entre los dos."
+      ],
+      "nota_titulo": "Error común",
+      "nota": "Medir con un brasier distinto al que usarás: cambia la altura y la separación."
     }
   ]
 }
