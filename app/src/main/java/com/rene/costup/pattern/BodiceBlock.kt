@@ -318,7 +318,8 @@ object KimonoBlock : PatternBlock {
                     LineSeg(snp, end), LineSeg(end, low),
                     CubicSeg(low, low + Pt(-cos(s), -sin(s)) * ((low.x - w) * 0.6), under - Pt(0.0, 5.0), under),
                     LineSeg(under, Pt(w, yHem)), LineSeg(Pt(w, yHem), hem), LineSeg(hem, c),
-                    CubicSeg(c, Pt(snp.x * 0.6, c.y), Pt(snp.x * 0.97, snp.y + depth * 0.5), snp),
+                    if (depth < 6.0) CubicSeg(c, Pt(snp.x * 0.5, c.y), Pt(snp.x * 0.84, snp.y + depth * 0.45), snp)
+                    else CubicSeg(c, Pt(snp.x * 0.6, c.y), Pt(snp.x * 0.97, snp.y + depth * 0.5), snp),
                 ),
                 darts = emptyList(), grainStart = Pt(4.0, 14.0), grainEnd = Pt(4.0, yHem - 6.0),
                 notches = listOf(Notch(Pt(w, (under.y + yHem) / 2), if (name == "Espalda") 2 else 1)), labelAt = Pt(7.0, 24.0),
