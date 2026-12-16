@@ -127,7 +127,7 @@ fun MeasureFigure(id: String, description: String, view: String, modifier: Modif
         if (view.isNotBlank()) {
             Text(
                 view,
-                Modifier.align(Alignment.BottomStart).padding(12.dp)
+                Modifier.align(Alignment.TopStart).padding(12.dp)
                     .background(Taller.Ink, RoundedCornerShape(6.dp)).padding(horizontal = 10.dp, vertical = 3.dp),
                 color = Color.White, style = MaterialTheme.typography.bodySmall,
             )

@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -23,6 +24,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -37,12 +39,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
@@ -82,6 +86,9 @@ fun MeasureGuideScreen(
     route: MeasureRoute,
     guides: Map<String, MeasureGuide>,
     texts: Map<MeasurementKey, String>,
+    /** Nombre de la persona; null cuando el perfil ya existe y no hay que pedirlo. */
+    name: String?,
+    onName: (String) -> Unit,
     onValue: (MeasurementKey, String) -> Unit,
     onClose: () -> Unit,
     onFinish: () -> Unit,
@@ -89,7 +96,10 @@ fun MeasureGuideScreen(
     var step by rememberSaveable { mutableIntStateOf(0) }
     val last = route.keys.size + 1
     val scroll = rememberScrollState()
-    LaunchedEffect(step) { scroll.scrollTo(0) }
+    val focus = LocalFocusManager.current
+    // Al cambiar de medida se cierra el teclado para que se vea la figura.
+    LaunchedEffect(step) { focus.clearFocus(); scroll.scrollTo(0) }
+    val key = route.keys.getOrNull(step - 1)
     BackHandler { if (step > 0) step-- else onClose() }
 
     Column(Modifier.fillMaxSize().imePadding()) {
@@ -104,15 +114,23 @@ fun MeasureGuideScreen(
             if (step == last) {
                 Summary(route, texts) { step = route.keys.indexOf(it) + 1 }
             } else {
-                val key = route.keys.getOrNull(step - 1)
                 guides[key?.id ?: "preparacion"]?.let { g ->
-                    MeasureFigure(g.id, "${g.title}: dónde va la cinta. ${g.view}", g.view, Modifier.fillMaxWidth().height(300.dp))
+                    MeasureFigure(g.id, "${g.title}: dónde va la cinta. ${g.view}", g.view, Modifier.fillMaxWidth().height(260.dp))
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         GuideText(g, big = true)
-                        if (key != null) Takes(key, texts[key].orEmpty()) { onValue(key, it) }
+                        if (step == 0 && name != null) OutlinedTextField(
+                            name, onName, Modifier.fillMaxWidth(),
+                            label = { Text("¿De quién son las medidas?") }, singleLine = true,
+                            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
+                        )
                     }
                 }
             }
+        }
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        // Los campos quedan fijos aquí abajo: siempre a la vista, también con el teclado abierto.
+        if (key != null) Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 10.dp)) {
+            androidx.compose.runtime.key(key) { Takes(key, texts[key].orEmpty(), onNext = { step++ }) { onValue(key, it) } }
         }
         Row(Modifier.fillMaxWidth().padding(16.dp, 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             if (step > 0) OutlinedButton(onClick = { step-- }, Modifier.weight(1f).heightIn(min = 52.dp)) { Text("Anterior") }
@@ -153,7 +171,7 @@ fun GuideText(g: MeasureGuide, big: Boolean = false) {
 
 /** Dos tomas de la misma medida; se guarda el promedio. El bajo se toma extendido y se multiplica por 2. */
 @Composable
-private fun Takes(key: MeasurementKey, current: String, onValue: (String) -> Unit) {
+private fun Takes(key: MeasurementKey, current: String, onNext: () -> Unit, onValue: (String) -> Unit) {
     val factor = if (key == HEM) 2 else 1
     var a by rememberSaveable(key) { mutableStateOf(number(current)?.let { oneDecimal(it / factor) } ?: current) }
     var b by rememberSaveable(key) { mutableStateOf("") }
@@ -164,8 +182,8 @@ private fun Takes(key: MeasurementKey, current: String, onValue: (String) -> Uni
     }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            TapeField(if (factor == 2) "Ancho extendido" else "Primera toma", a, ImeAction.Next, Modifier.weight(1f)) { a = it; push() }
-            TapeField("Segunda toma", b, ImeAction.Done, Modifier.weight(1f)) { b = it; push() }
+            TapeField(if (factor == 2) "Ancho extendido" else "Primera toma", a, KeyboardActions.Default, Modifier.weight(1f)) { a = it; push() }
+            TapeField("Segunda toma", b, KeyboardActions(onNext = { onNext() }), Modifier.weight(1f)) { b = it; push() }
         }
         val na = number(a); val nb = number(b)
         val values = listOfNotNull(na, nb)
@@ -184,11 +202,11 @@ private fun Takes(key: MeasurementKey, current: String, onValue: (String) -> Uni
 
 /** Campo con aspecto de cinta métrica. */
 @Composable
-private fun TapeField(label: String, value: String, ime: ImeAction, modifier: Modifier, onChange: (String) -> Unit) {
+private fun TapeField(label: String, value: String, actions: KeyboardActions, modifier: Modifier, onChange: (String) -> Unit) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(label, style = MaterialTheme.typography.bodySmall)
         Row(
-            Modifier.fillMaxWidth().height(68.dp).clip(RoundedCornerShape(8.dp)).background(Taller.Tape)
+            Modifier.fillMaxWidth().height(62.dp).clip(RoundedCornerShape(8.dp)).background(Taller.Tape)
                 .drawBehind {
                     val gap = 9.dp.toPx()
                     var x = gap / 2; var i = 0
@@ -204,7 +222,8 @@ private fun TapeField(label: String, value: String, ime: ImeAction, modifier: Mo
                 Modifier.weight(1f).padding(top = 10.dp).semantics { contentDescription = "$label en centímetros" },
                 textStyle = MaterialTheme.typography.headlineLarge.copy(color = Taller.Ink),
                 singleLine = true, cursorBrush = SolidColor(Taller.Ink),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ime),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Next),
+                keyboardActions = actions,
             )
             Text("cm", Modifier.padding(top = 10.dp), color = Taller.Ink, style = MaterialTheme.typography.bodyMedium)
         }

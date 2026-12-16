@@ -175,7 +175,7 @@ fun ProfileEditScreen(app: AppContainer, id: Long, startGuide: String? = null, o
         MeasurementValidator.crossCheck(values).forEach { (k, msg) -> errors[k] = msg }
         if (errors.isNotEmpty() || nameError != null) {
             formError = "Aún no se guarda. Falta corregir: " +
-                (listOfNotNull(nameError?.let { "Nombre" }) + errors.keys.map { it.label }).joinToString(", ") + "."
+                (listOfNotNull(nameError?.let { "nombre" }) + MeasurementKey.entries.filter { it in errors }.map { it.label.substringBefore(" (").lowercase() }).joinToString(", ") + "."
             if (nameError != null) scope.launch { scroll.animateScrollTo(0) }
             return
         }
@@ -192,6 +192,8 @@ fun ProfileEditScreen(app: AppContainer, id: Long, startGuide: String? = null, o
     if (route != null) {
         MeasureGuideScreen(
             route, app.content.measureGuides, texts,
+            name = if (id == 0L) name else null,
+            onName = { name = it; nameError = null },
             onValue = { k, v -> texts[k] = v; errors.remove(k) },
             onClose = { guideId = null },
             onFinish = { guideId = null; save() },

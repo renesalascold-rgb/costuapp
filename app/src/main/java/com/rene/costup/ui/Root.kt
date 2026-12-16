@@ -49,7 +49,8 @@ fun CostupRoot(app: AppContainer) {
         val current = entry?.destination?.route
         Scaffold(
             bottomBar = {
-                NavigationBar {
+                // Al medir o seguir un tutorial se aprovecha toda la pantalla.
+                if (tabs.any { it.route == current }) NavigationBar {
                     tabs.forEach { tab ->
                         val selected = current?.startsWith(tab.route) == true ||
                             (tab.route == "tutoriales" && current?.startsWith("tutorial/") == true) ||
