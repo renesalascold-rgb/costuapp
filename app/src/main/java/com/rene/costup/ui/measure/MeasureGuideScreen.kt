@@ -65,7 +65,7 @@ import kotlin.math.abs
 enum class MeasureRoute(val id: String, val label: String, val keys: List<MeasurementKey>) {
     TROUSERS("pantalon", "Pantalón", listOf(WAIST, HIP, WAIST_TO_HIP, THIGH, KNEE, OUTSIDE_LEG, INSIDE_LEG, BODY_RISE, HEM)),
     VEST("chaleco", "Chaleco", listOf(CHEST, WAIST, BACK_LENGTH, SHOULDERS, NECK)),
-    SHIRT("camisa", "Camisa", listOf(NECK, SHOULDERS, CHEST, WAIST, BACK_LENGTH, SLEEVE, ARM, SHIRT_LENGTH, HEIGHT));
+    SHIRT("camisa", "Camisa", listOf(NECK, SHOULDERS, CHEST, WAIST, HIP, SLEEVE, ARM, SHIRT_LENGTH));
 
     companion object { fun byId(id: String?) = entries.firstOrNull { it.id == id } }
 }

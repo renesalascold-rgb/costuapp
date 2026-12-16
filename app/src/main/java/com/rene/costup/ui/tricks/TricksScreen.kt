@@ -97,7 +97,7 @@ private fun FabricTab(app: AppContainer) {
             value = extraText, onValueChange = { extraText = it },
             label = { Text("Extra por encogimiento y enderezar (%)") },
             isError = extra == null || extra < 0 || extra > 50,
-            supportingText = { Text("Sugerido 10 % [verificar según la tela]") },
+            supportingText = { Text("Sugerido: 10 %. Cambia según la tela.") },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             singleLine = true, modifier = Modifier.fillMaxWidth(),
         )
@@ -109,7 +109,8 @@ private fun FabricTab(app: AppContainer) {
             state is DraftState.Missing -> Text("Faltan medidas: " + state.labels.joinToString(", "), color = MaterialTheme.colorScheme.error)
             state is DraftState.Ready -> {
                 for (fabric in Fabric.entries) {
-                    val pairs = state.pieces.mapNotNull { p -> p.cuts[fabric]?.let { p to it } }
+                    val pairs = state.pieces.mapNotNull { p -> // Una pieza al doblez son dos mitades de tela.
+                        p.cuts[fabric]?.let { p to if (p.onFold) it * 2 else it } }
                     if (pairs.isEmpty()) continue
                     val r = FabricCalculator.estimate(pairs, width!!, extra!!)
                     Card(Modifier.fillMaxWidth()) {

@@ -21,6 +21,7 @@ data class RenderPiece(
     val guides: List<Guide> = emptyList(),
     val marks: List<Mark> = emptyList(),
     val cuts: Map<Fabric, Int> = mapOf(Fabric.MAIN to 2),
+    val onFold: Boolean = false,
 ) {
     fun translate(dx: Double, dy: Double): RenderPiece {
         val d = Pt(dx, dy)
@@ -77,6 +78,7 @@ object RenderPrep {
             guides = piece.guides,
             marks = piece.marks,
             cuts = piece.cuts,
+            onFold = piece.onFold,
         )
     }
 

@@ -59,7 +59,7 @@ data class Guide(val points: List<Pt>, val label: String = "")
 data class Mark(val at: Pt, val label: String = "")
 
 enum class Fabric(val label: String) {
-    MAIN("Tela principal"), LINING("Forro"), INTERFACING("Entretela"),
+    MAIN("Tela principal"), LINING("Forro"), INTERFACING("Entretela"), RIB("Rib o cárdigan"),
 }
 
 /** Pieza de molde trazada SIN margen de costura (línea de costura). */
@@ -81,6 +81,8 @@ data class Piece(
     val cuts: Map<Fabric, Int> = mapOf(Fabric.MAIN to 2),
     /** Margen propio (cm) de algunos segmentos del contorno, por índice. Ej.: 4 cm en el bajo. */
     val allowances: Map<Int, Double> = emptyMap(),
+    /** La pieza es media prenda: se corta poniendo su orilla sobre el doblez de la tela. */
+    val onFold: Boolean = false,
 )
 
 data class DraftResult(
@@ -110,18 +112,25 @@ interface PatternBlock {
     fun draft(m: Measurements): DraftResult
 }
 
-enum class Garment { BASIC, PLEATED_TWO, PLEATED_ONE, BARREL, VEST }
+enum class GarmentType(val label: String) { TROUSERS("Pantalones"), VESTS("Chalecos"), TOPS("Camisas") }
+
+enum class Garment(val type: GarmentType) {
+    BASIC(GarmentType.TROUSERS), PLEATED_TWO(GarmentType.TROUSERS), PLEATED_ONE(GarmentType.TROUSERS),
+    BARREL(GarmentType.TROUSERS), STRAIGHT(GarmentType.TROUSERS), ELASTIC(GarmentType.TROUSERS), BERMUDA(GarmentType.TROUSERS),
+    VEST(GarmentType.VESTS), VEST_DOUBLE(GarmentType.VESTS), VEST_WORK(GarmentType.VESTS),
+    TEE(GarmentType.TOPS), CUBAN(GarmentType.TOPS), SHIRT(GarmentType.TOPS),
+}
 
 class MissingMeasurementException(val missing: List<MeasurementKey>) :
     IllegalArgumentException("Faltan medidas: " + missing.joinToString { it.label })
 
+/** Moldes que ofrece la app. Todos son para hombre; [AldrichTrouserBlock] (mujer) queda fuera a propósito. */
 object PatternRegistry {
     val all: List<PatternBlock> = listOf(
-        PleatedTrouserBlock.TwoPleats,
-        PleatedTrouserBlock.OnePleat,
-        PleatedTrouserBlock.Barrel,
-        VestBlock,
-        AldrichTrouserBlock,
+        TrouserBlock.TwoPleats, TrouserBlock.OnePleat, TrouserBlock.Barrel,
+        TrouserBlock.Straight, TrouserBlock.Elastic, TrouserBlock.Bermuda,
+        VestBlock.Classic, VestBlock.DoubleBreasted, VestBlock.Work,
+        ShirtBlock.Tee, ShirtBlock.Cuban, ShirtBlock.LongSleeve,
     )
     fun byId(id: String): PatternBlock? = all.firstOrNull { it.id == id }
 }

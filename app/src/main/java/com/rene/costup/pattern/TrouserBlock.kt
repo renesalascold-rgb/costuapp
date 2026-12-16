@@ -5,7 +5,7 @@ import kotlin.math.max
 import kotlin.math.min
 
 /**
- * PANTALÓN DE HOMBRE CON PINZAS (pliegues en la cintura)
+ * PANTALONES DE HOMBRE: con pinzas (pliegues en la cintura), recto, de resorte y bermuda
  *
  * Trazado PROPIO de Costup. No reproduce ningún libro: usa las proporciones habituales de sastrería
  * (cuartos de cadera y de cintura, gancho delantero ≈ 1/16 de cadera, gancho trasero ≈ 1/8) y ajusta
@@ -16,7 +16,7 @@ import kotlin.math.min
  * y = 0 es el borde de ARRIBA de la pretina. El pantalón empieza en y = [BAND], porque la pretina
  * ocupa esos primeros centímetros.
  */
-sealed class PleatedTrouserBlock(
+sealed class TrouserBlock(
     final override val id: String,
     final override val name: String,
     final override val summary: String,
@@ -29,32 +29,57 @@ sealed class PleatedTrouserBlock(
     private val kneeIn: Double,
     private val kneeOut: Double,
     /** true = el costado se arquea en la rodilla y vuelve a cerrar en el bajo. */
-    private val barrel: Boolean,
+    private val barrel: Boolean = false,
+    /** Holgura del delantero en la cadera (por cuarto). */
+    private val frontEase: Double = 2.0,
+    private val cut: Cut = Cut.TAILORED,
 ) : PatternBlock {
 
-    data object TwoPleats : PleatedTrouserBlock(
+    /** TAILORED: bragueta y pretina. SHORT: igual, arriba de la rodilla. ELASTIC: se jala, con resorte. */
+    enum class Cut { TAILORED, SHORT, ELASTIC }
+
+
+    data object TwoPleats : TrouserBlock(
         "pantalon_dos_pinzas", "Pantalón de dos pinzas",
         "Pierna ancha y recta, dos pinzas por lado.", Garment.PLEATED_TWO,
         pleats = listOf(4.0, 3.0), firstPleatAt = 0.0, kneeIn = 0.15, kneeOut = 0.15, barrel = false,
     )
 
-    data object OnePleat : PleatedTrouserBlock(
+    data object OnePleat : TrouserBlock(
         "pantalon_una_pinza", "Pantalón de una pinza",
         "Raya marcada y pierna que cierra un poco.", Garment.PLEATED_ONE,
         pleats = listOf(4.5), firstPleatAt = 0.0, kneeIn = 0.4, kneeOut = 0.4, barrel = false,
     )
 
-    data object Barrel : PleatedTrouserBlock(
+    data object Barrel : TrouserBlock(
         "pantalon_barril", "Pantalón barril",
         "Pliegue profundo al costado y pierna curva.", Garment.BARREL,
         pleats = listOf(8.0), firstPleatAt = 3.5, kneeIn = 0.4, kneeOut = 1.3, barrel = true,
     )
 
+    data object Straight : TrouserBlock(
+        "pantalon_recto", "Pantalón recto",
+        "Frente liso, sin pinzas. Para vestir o diario.", Garment.STRAIGHT,
+        pleats = emptyList(), firstPleatAt = 0.0, kneeIn = 0.25, kneeOut = 0.25, frontEase = 1.0,
+    )
+
+    data object Elastic : TrouserBlock(
+        "pantalon_resorte", "Pantalón de resorte",
+        "Sin cierre, con resorte y cordón. El más fácil.", Garment.ELASTIC,
+        pleats = emptyList(), firstPleatAt = 0.0, kneeIn = 0.35, kneeOut = 0.35, frontEase = 2.5, cut = Cut.ELASTIC,
+    )
+
+    data object Bermuda : TrouserBlock(
+        "bermuda_pinza", "Bermuda con pinza",
+        "Una pinza por lado, termina arriba de la rodilla.", Garment.BERMUDA,
+        pleats = listOf(4.0), firstPleatAt = 0.0, kneeIn = 0.45, kneeOut = 0.45, cut = Cut.SHORT,
+    )
+
     override val method = "Trazado propio de Costup con proporciones de sastrería. Cose primero una prueba en manta."
 
-    override val required = listOf(
+    override val required = listOfNotNull(
         MeasurementKey.WAIST, MeasurementKey.HIP, MeasurementKey.BODY_RISE,
-        MeasurementKey.OUTSIDE_LEG, MeasurementKey.HEM,
+        MeasurementKey.OUTSIDE_LEG, MeasurementKey.HEM.takeIf { cut != Cut.SHORT },
     )
     override val checks = listOf(
         MeasurementKey.WAIST_TO_HIP, MeasurementKey.INSIDE_LEG, MeasurementKey.THIGH, MeasurementKey.KNEE,
@@ -68,33 +93,41 @@ sealed class PleatedTrouserBlock(
         val waist = m.getValue(MeasurementKey.WAIST)
         val hip = m.getValue(MeasurementKey.HIP)
         val rise = m.getValue(MeasurementKey.BODY_RISE)
-        val length = m.getValue(MeasurementKey.OUTSIDE_LEG)
-        val hem = m.getValue(MeasurementKey.HEM)
+        val fullLength = m.getValue(MeasurementKey.OUTSIDE_LEG)
+        val elastic = cut == Cut.ELASTIC
 
         // ---------- Niveles ----------
         val yTop = BAND
         val yCrotch = rise + RISE_EASE
+        val bodyKnee = yCrotch + (fullLength - yCrotch) / 2 - 5.0
+        // La bermuda termina 4 cm arriba de la rodilla y su boca sale de la cadera, no de la medida de bajo.
+        val length = if (cut == Cut.SHORT) bodyKnee - 4.0 else fullLength
+        val hem = if (cut == Cut.SHORT) hip * 0.62 else m.getValue(MeasurementKey.HEM)
         // Sin la medida de altura de cadera se usa 3/4 del tiro.
         val yHip = (m[MeasurementKey.WAIST_TO_HIP] ?: (rise * 0.75)).coerceIn(yTop + 6.0, yCrotch - 4.0)
-        val yKnee = yCrotch + (length - yCrotch) / 2 - 5.0
+        val yKnee = if (cut == Cut.SHORT) yCrotch + (length - yCrotch) * 0.5 else bodyKnee
 
         // ---------- Delantero ----------
         val quarterWaist = waist / 4 + WAIST_EASE / 4
         // El pliegue se recorta si con él la cadera quedaría exagerada (cintura parecida a la cadera).
         val wanted = pleats.sum()
         val room = hip / 4 + MAX_FRONT_HIP_EASE - 1.0 - quarterWaist
-        val total = min(wanted, max(room, pleats.size * 1.5))
-        val scale = total / wanted
+        val total = if (wanted == 0.0) 0.0 else min(wanted, max(room, pleats.size * 1.5))
+        val scale = if (wanted == 0.0) 1.0 else total / wanted
         if (scale < 0.95) {
             warnings += "Con tu cintura y cadera, los pliegues se redujeron a %.1f cm por lado para que no sobre tela en la cadera.".format(total)
         }
-        val frontWaist = quarterWaist + total
-        val frontHip = max(hip / 4 + 2.0, frontWaist + 1.0)
+        // Sin pliegues, el delantero toma hasta 2 cm de la cintura del trasero: así el costado queda menos curvo.
+        val shift = if (pleats.isEmpty() && !elastic) (hip / 4 + frontEase - 3.5 - quarterWaist).coerceIn(0.0, 2.0) else 0.0
+        // Con resorte la cintura abierta tiene que pasar por la parte más ancha del cuerpo.
+        val girth = if (elastic) max(hip, waist) else hip
+        val frontHip = if (elastic) girth / 4 + frontEase else max(hip / 4 + frontEase, quarterWaist + shift + total + 1.0)
+        val frontWaist = if (elastic) frontHip - 0.5 else quarterWaist + shift + total
         val frontFork = hip / 16
         val xCf = -(frontHip - frontFork) / 2          // así la raya cae al centro del muslo
         val xSide = xCf + frontHip
         val tip = Pt(xCf - frontFork, yCrotch)
-        val cfWaist = Pt(xCf + 1.0, yTop)
+        val cfWaist = Pt(if (elastic) xCf else xCf + 1.0, yTop)
         val sideWaist = Pt(cfWaist.x + frontWaist, yTop)
         val sideHip = Pt(xSide, yHip)
 
@@ -133,8 +166,8 @@ sealed class PleatedTrouserBlock(
             pleatMarks += Pleat(Pt(x, yTop), Pt(x + w, yTop), 8.0)
             x += w + 3.0
         }
-        val sideRoom = sideWaist.x - pleatMarks.last().to.x
-        if (sideRoom < 2.0) warnings += "Los pliegues quedan muy cerca del costado. Pon el bolsillo más abajo o usa el modelo de una pinza."
+        val sideRoom = pleatMarks.lastOrNull()?.let { sideWaist.x - it.to.x }
+        if (sideRoom != null && sideRoom < 2.0) warnings += "Los pliegues quedan muy cerca del costado. Pon el bolsillo más abajo o usa el modelo de una pinza."
 
         val pocketTop = pointAlong(frontSide, 2.5)
         val pocketEnd = pointAlong(frontSide, 2.5 + POCKET_OPENING)
@@ -145,16 +178,18 @@ sealed class PleatedTrouserBlock(
             cutInstruction = "Cortar 2 en espejo",
             outline = frontOutline,
             darts = emptyList(),
-            grainStart = Pt(-4.0, yCrotch + 12.0),
-            grainEnd = Pt(-4.0, yKnee + 12.0),
-            notches = listOf(Notch(pocketTop), Notch(pocketEnd), Notch(kneeOutF), Notch(kneeInF), Notch(flyEnd)),
+            grainStart = Pt(-4.0, yCrotch + if (cut == Cut.SHORT) 4.0 else 12.0),
+            grainEnd = Pt(-4.0, if (cut == Cut.SHORT) length - 4.0 else yKnee + 12.0),
+            notches = listOfNotNull(
+                Notch(pocketTop), Notch(pocketEnd), Notch(kneeOutF), Notch(kneeInF), if (elastic) null else Notch(flyEnd),
+            ),
             labelAt = Pt(1.5, yCrotch + 4.0),
             points = mapOf(
                 "cfWaist" to cfWaist, "sideWaist" to sideWaist, "sideHip" to sideHip, "tip" to tip,
                 "cfHip" to Pt(xCf, yHip), "kneeIn" to kneeInF, "kneeOut" to kneeOutF, "hemIn" to hemInF, "hemOut" to hemOutF,
             ),
             pleats = pleatMarks,
-            guides = listOf(Guide(listOf(Pt(0.0, yTop + 9.0), Pt(0.0, length)), "Raya")),
+            guides = if (elastic) emptyList() else listOf(Guide(listOf(Pt(0.0, yTop + 9.0), Pt(0.0, length)), "Raya")),
             allowances = mapOf(4 to HEM_ALLOWANCE),
         )
 
@@ -165,7 +200,7 @@ sealed class PleatedTrouserBlock(
         val cbWaist = Pt(xSeat + 3.5, yTop - 2.5)
         val cbDir = (cbWaist - seatTop).norm()
         val cbHip = seatTop + (cbWaist - seatTop) * ((seatTop.y - yHip) / (seatTop.y - cbWaist.y))
-        val backHip = hip / 4 + 1.5
+        val backHip = girth / 4 + if (elastic) 2.0 else 1.5
         val sideHipB = Pt(cbHip.x + backHip, yHip)
 
         val hemB = hem / 4 + 0.5
@@ -175,9 +210,10 @@ sealed class PleatedTrouserBlock(
         val hemOutB = Pt(hemB, length)
 
         // Pinzas traseras: absorben lo que sobra entre cadera y cintura.
-        val spare = cbWaist.dist(Pt(sideHipB.x - 1.0, yTop)) - quarterWaist
-        val dartTotal = if (spare < 1.0) 0.0 else min(spare, 4.5)
-        val backWaist = quarterWaist + dartTotal
+        val backFinished = if (elastic) cbWaist.dist(Pt(sideHipB.x - 0.5, yTop)) else quarterWaist - shift
+        val spare = cbWaist.dist(Pt(sideHipB.x - 1.0, yTop)) - backFinished
+        val dartTotal = if (elastic || spare < 1.0) 0.0 else min(spare, 4.5)
+        val backWaist = backFinished + dartTotal
 
         // La costura del costado trasero debe medir lo mismo que la delantera: se corrige la altura de la cintura.
         val frontSideLen = frontSide.sumOf { it.length() }
@@ -190,7 +226,7 @@ sealed class PleatedTrouserBlock(
                 lowerLeg(kneeOutB, hemOutB),
             )
         }
-        val yw = bisect(yTop - 2.5, yTop + 2.5) { frontSideLen - backSide(it).sumOf { s -> s.length() } }
+        val yw = bisect(yTop - 4.0, yTop + 4.0) { frontSideLen - backSide(it).sumOf { s -> s.length() } }
         val backSideSegs = backSide(yw)
         val sideWaistB = backSideSegs.first().start
 
@@ -229,8 +265,8 @@ sealed class PleatedTrouserBlock(
             cutInstruction = "Cortar 2 en espejo",
             outline = backOutline,
             darts = darts,
-            grainStart = Pt(-4.0, yCrotch + 12.0),
-            grainEnd = Pt(-4.0, yKnee + 12.0),
+            grainStart = Pt(-4.0, yCrotch + if (cut == Cut.SHORT) 4.0 else 12.0),
+            grainEnd = Pt(-4.0, if (cut == Cut.SHORT) length - 4.0 else yKnee + 12.0),
             notches = listOf(
                 Notch(pointAlong(backSideSegs, 2.5)), Notch(pointAlong(backSideSegs, 2.5 + POCKET_OPENING)),
                 Notch(kneeOutB, 2), Notch(kneeInB, 2),
@@ -240,13 +276,16 @@ sealed class PleatedTrouserBlock(
                 "cbWaist" to cbWaist, "sideWaist" to sideWaistB, "cbHip" to cbHip, "sideHip" to sideHipB,
                 "tip" to tipB, "kneeIn" to kneeInB, "kneeOut" to kneeOutB, "hemIn" to hemInB, "hemOut" to hemOutB,
             ),
-            guides = listOf(Guide(listOf(Pt(0.0, yCrotch + 4.0), Pt(0.0, length)), "Raya")),
+            guides = if (elastic) emptyList() else listOf(Guide(listOf(Pt(0.0, yCrotch + 4.0), Pt(0.0, length)), "Raya")),
             allowances = mapOf(4 to HEM_ALLOWANCE),
         )
 
         val flyLen = cfFork.y - yTop
-        val pieces = listOf(front, back, waistband(waist, quarterWaist), flyFacing(flyLen), flyShield(flyLen), pocketBag())
-        return DraftResult(pieces, warnings + checks(m, front, back))
+        val band = waistband(frontWaist - total, backFinished, elastic)
+        val pieces = if (elastic) listOf(front, back, band, pocketBag())
+        else listOf(front, back, band, flyFacing(flyLen), flyShield(flyLen), pocketBag())
+        if (elastic) warnings += "Corta el resorte de %.0f cm (tu cintura menos 10 %%) y pruébatelo antes de cerrarlo.".format(waist * 0.9)
+        return DraftResult(pieces, warnings + checks(m, front, back, length))
     }
 
     // ---------- Curvas ----------
@@ -285,25 +324,28 @@ sealed class PleatedTrouserBlock(
         return listOf(LineSeg(a, b), LineSeg(b, c), LineSeg(c, d), LineSeg(d, a))
     }
 
-    private fun waistband(waist: Double, quarter: Double): Piece {
-        val half = 2 * quarter
-        val len = half + UNDERLAP
+    /** Media pretina: [front] + [back] es media cintura terminada. Con resorte no lleva cruce. */
+    private fun waistband(front: Double, back: Double, elastic: Boolean): Piece {
+        val half = front + back
+        val lap = if (elastic) 0.0 else UNDERLAP
+        val len = half + lap
         val w = 2 * BAND
         return Piece(
             name = "Pretina",
-            cutInstruction = "Cortar 2. Se une atrás",
+            cutInstruction = if (elastic) "Cortar 2. Se unen adelante y atrás" else "Cortar 2. Se une atrás",
             outline = rect(w, len),
             darts = emptyList(),
             grainStart = Pt(w * 0.25, 12.0), grainEnd = Pt(w * 0.25, len - 12.0),
-            notches = listOf(Notch(Pt(0.0, UNDERLAP)), Notch(Pt(0.0, UNDERLAP + quarter))),
+            notches = listOfNotNull(if (elastic) null else Notch(Pt(0.0, lap)), Notch(Pt(0.0, lap + front))),
             labelAt = Pt(w * 0.32, len * 0.45),
-            points = mapOf("cf" to Pt(0.0, UNDERLAP), "cb" to Pt(0.0, len)),
-            guides = listOf(
+            points = mapOf("cf" to Pt(0.0, lap), "cb" to Pt(0.0, len)),
+            guides = listOfNotNull(
                 Guide(listOf(Pt(w / 2, 0.0), Pt(w / 2, len)), "Doblez"),
-                Guide(listOf(Pt(0.0, UNDERLAP), Pt(w, UNDERLAP)), "Centro"),
+                if (elastic) null else Guide(listOf(Pt(0.0, lap), Pt(w, lap)), "Centro"),
             ),
-            cuts = mapOf(Fabric.MAIN to 2, Fabric.INTERFACING to 2),
-            allowances = mapOf(2 to 3.0), // margen extra atrás para poder ajustar la cintura
+            marks = if (elastic) listOf(Mark(Pt(w * 0.75, 2.5), "Ojal del cordón")) else emptyList(),
+            cuts = if (elastic) mapOf(Fabric.MAIN to 2) else mapOf(Fabric.MAIN to 2, Fabric.INTERFACING to 2),
+            allowances = if (elastic) emptyMap() else mapOf(2 to 3.0), // margen extra atrás para poder ajustar la cintura
         )
     }
 
@@ -356,7 +398,7 @@ sealed class PleatedTrouserBlock(
 
     // ---------- Avisos ----------
 
-    private fun checks(m: Measurements, front: Piece, back: Piece): List<String> {
+    private fun checks(m: Measurements, front: Piece, back: Piece, hemY: Double): List<String> {
         val out = mutableListOf<String>()
         val rise = m.getValue(MeasurementKey.BODY_RISE)
         val length = m.getValue(MeasurementKey.OUTSIDE_LEG)
@@ -366,17 +408,17 @@ sealed class PleatedTrouserBlock(
         }
         val f = Polyline.closed(front.outline)
         val b = Polyline.closed(back.outline)
-        fun around(y: Double) = AldrichTrouserBlock.widthAtY(f, y) + AldrichTrouserBlock.widthAtY(b, y)
+        fun around(y: Double) = widthAtY(f, y) + widthAtY(b, y)
         m[MeasurementKey.THIGH]?.let {
-            val c = around(rise + RISE_EASE + 4.0)
-            if (c < it + 6.0) out += "En el muslo el molde mide %.1f cm y tu muslo %.1f cm. Queda justo para un pantalón con pinzas.".format(c, it)
+            val c = around(min(rise + RISE_EASE + 4.0, hemY - 1.0))
+            if (c < it + 5.0) out += "En el muslo el molde mide %.1f cm y tu muslo %.1f cm. Va a quedar justo.".format(c, it)
         }
-        m[MeasurementKey.KNEE]?.let {
+        if (cut != Cut.SHORT) m[MeasurementKey.KNEE]?.let {
             val c = around(front.points.getValue("kneeIn").y)
             if (c < it + 5.0) out += "En la rodilla el molde mide %.1f cm y tu rodilla %.1f cm. Usa un bajo más ancho.".format(c, it)
         }
-        if (m.getValue(MeasurementKey.HEM) < 40.0) out += "El bajo es angosto para este estilo. Las piernas anchas suelen llevar de 48 a 56 cm de contorno."
-        if (m.getValue(MeasurementKey.WAIST) > m.getValue(MeasurementKey.HIP)) out += "Tu cintura es mayor que tu cadera. Prueba primero en manta: puede hacer falta abrir el centro delantero."
+        if (pleats.isNotEmpty() && cut == Cut.TAILORED && m.getValue(MeasurementKey.HEM) < 40.0) out += "El bajo es angosto para este estilo. Las piernas anchas suelen llevar de 48 a 56 cm de contorno."
+        if (cut != Cut.ELASTIC && m.getValue(MeasurementKey.WAIST) > m.getValue(MeasurementKey.HIP)) out += "Tu cintura es mayor que tu cadera. Prueba primero en manta: puede hacer falta abrir el centro delantero."
         return out
     }
 
@@ -389,6 +431,9 @@ sealed class PleatedTrouserBlock(
         const val UNDERLAP = 4.0
         const val POCKET_OPENING = 16.0
         const val HEM_ALLOWANCE = 4.0
+
+        /** Ancho de un contorno a la altura [y]. */
+        fun widthAtY(poly: List<Pt>, y: Double): Double = AldrichTrouserBlock.widthAtY(poly, y)
 
         /** Punto a [d] cm del inicio, caminando sobre los segmentos. */
         fun pointAlong(segs: List<Seg>, d: Double): Pt {
