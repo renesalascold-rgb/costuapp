@@ -17,6 +17,10 @@ data class RenderPiece(
     val notches: List<Pair<Pt, Pt>>,
     val labelAt: Pt,
     val bounds: Bounds,
+    val pleats: List<Pleat> = emptyList(),
+    val guides: List<Guide> = emptyList(),
+    val marks: List<Mark> = emptyList(),
+    val cuts: Map<Fabric, Int> = mapOf(Fabric.MAIN to 2),
 ) {
     fun translate(dx: Double, dy: Double): RenderPiece {
         val d = Pt(dx, dy)
@@ -29,6 +33,9 @@ data class RenderPiece(
             notches = notches.map { (a, b) -> (a + d) to (b + d) },
             labelAt = labelAt + d,
             bounds = Bounds(bounds.minX + dx, bounds.minY + dy, bounds.maxX + dx, bounds.maxY + dy),
+            pleats = pleats.map { it.copy(from = it.from + d, to = it.to + d) },
+            guides = guides.map { it.copy(points = it.points.t()) },
+            marks = marks.map { it.copy(at = it.at + d) },
         )
     }
 }
@@ -36,13 +43,17 @@ data class RenderPiece(
 object RenderPrep {
     /** Convierte una pieza en polilíneas agregando el margen de costura [seamAllowance] (cm). */
     fun prepare(piece: Piece, seamAllowance: Double): RenderPiece {
-        val sew = Polyline.closed(piece.outline)
-        val cut = Polyline.offset(sew, seamAllowance)
+        val sew = ArrayList<Pt>()
+        val sides = ArrayList<Double>()
+        piece.outline.forEachIndexed { i, seg ->
+            val d = if (seamAllowance <= 0.0) 0.0 else piece.allowances[i] ?: seamAllowance
+            seg.flatten().zipWithNext { a, b -> if (a.dist(b) > 1e-6) { sew += a; sides += d } }
+        }
+        val cut = Polyline.offset(sew, sides)
         val notchLen = max(seamAllowance, 0.6)
         val notches = mutableListOf<Pair<Pt, Pt>>()
         for (n in piece.notches) {
-            val i = Polyline.nearestIndex(sew, n.at)
-            val normal = Polyline.outwardNormalAt(sew, i)
+            val normal = Polyline.outwardNormalNear(sew, n.at)
             val tangent = Pt(-normal.y, normal.x)
             val offsets = if (n.count == 1) listOf(0.0) else listOf(-0.4, 0.4)
             for (o in offsets) {
@@ -62,6 +73,10 @@ object RenderPrep {
             notches = notches,
             labelAt = piece.labelAt,
             bounds = Bounds.of(all),
+            pleats = piece.pleats,
+            guides = piece.guides,
+            marks = piece.marks,
+            cuts = piece.cuts,
         )
     }
 
@@ -75,6 +90,34 @@ object RenderPrep {
             x = moved.bounds.maxX + gapCm
             moved
         }
+    }
+
+    /**
+     * Acomodo para imprimir: pone las piezas en columnas y apila las chicas mientras no rebasen la
+     * altura de la más alta. Gasta menos hojas que [arrange].
+     */
+    fun arrangeColumns(pieces: List<RenderPiece>, gapCm: Double = 2.0, left: Double = 0.0, top: Double = 0.0): List<RenderPiece> {
+        val maxH = pieces.maxOf { it.bounds.height }
+        class Column(val items: MutableList<RenderPiece>) {
+            val h get() = items.sumOf { it.bounds.height } + gapCm * (items.size - 1)
+            val w get() = items.maxOf { it.bounds.width }
+        }
+        val cols = mutableListOf<Column>()
+        for (p in pieces.sortedByDescending { it.bounds.height }) {
+            val c = cols.firstOrNull { it.h + gapCm + p.bounds.height <= maxH + 0.01 }
+            if (c != null) c.items += p else cols += Column(mutableListOf(p))
+        }
+        val out = ArrayList<RenderPiece>()
+        var x = left
+        for (c in cols) {
+            var y = top
+            for (p in c.items) {
+                out += p.translate(x - p.bounds.minX, y - p.bounds.minY)
+                y += p.bounds.height + gapCm
+            }
+            x += c.w + gapCm
+        }
+        return out
     }
 
     fun boundsOf(pieces: List<RenderPiece>): Bounds =
@@ -122,6 +165,36 @@ object PdfLayout {
         return Plan(rows, cols, pages)
     }
 
+    /** Quita las hojas por las que no pasa ninguna pieza (la primera siempre queda: trae el cuadro de prueba). */
+    fun withoutBlankPages(plan: Plan, pieces: List<RenderPiece>): Plan {
+        fun touches(page: Page): Boolean {
+            val x0 = page.originXcm; val x1 = x0 + printableWcm
+            val y0 = page.originYcm; val y1 = y0 + printableHcm
+            return pieces.any { p ->
+                val poly = p.cutLine
+                // Basta con que el contorno cruce la hoja, o que la hoja quede por completo dentro de la pieza.
+                poly.indices.any { i ->
+                    val a = poly[i]; val b = poly[(i + 1) % poly.size]
+                    val n = max(1, ceil(a.dist(b)).toInt() * 2)
+                    (0..n).any { k -> lerp(a, b, k.toDouble() / n).let { it.x in x0..x1 && it.y in y0..y1 } }
+                } || inside(poly, Pt((x0 + x1) / 2, (y0 + y1) / 2))
+            }
+        }
+        val kept = plan.pages.filter { it.index == 0 || touches(it) }
+        return plan.copy(pages = kept.mapIndexed { i, p -> p.copy(index = i) })
+    }
+
+    private fun inside(poly: List<Pt>, p: Pt): Boolean {
+        var c = false
+        var j = poly.size - 1
+        for (i in poly.indices) {
+            val a = poly[i]; val b = poly[j]
+            if ((a.y > p.y) != (b.y > p.y) && p.x < (b.x - a.x) * (p.y - a.y) / (b.y - a.y) + a.x) c = !c
+            j = i
+        }
+        return c
+    }
+
     /** Convierte un punto del contenido (cm) a coordenadas de la hoja (pt). */
     fun toPagePt(page: Page, p: Pt): Pt =
         Pt(MARGIN_PT + (p.x - page.originXcm) * PT_PER_CM, MARGIN_PT + (p.y - page.originYcm) * PT_PER_CM)
@@ -154,12 +227,13 @@ object FabricCalculator {
         val maxW = pieces.maxOf { it.first.bounds.width }
         // Opción A: tela doblada a lo largo (se cortan 2 piezas a la vez en espejo).
         val foldedW = usable / 2.0
-        val canFold = pieces.all { it.second % 2 == 0 } && maxW <= foldedW
+        // Una pieza que se corta una sola vez ocupa la tela doblada igual que un par.
+        val canFold = maxW <= foldedW
         val base: Double
         val folded: Boolean
         if (canFold) {
             folded = true
-            base = shelfLength(pieces.map { it.first to it.second / 2 }, foldedW)
+            base = shelfLength(pieces.map { it.first to (it.second + 1) / 2 }, foldedW)
         } else if (maxW <= usable) {
             folded = false
             base = shelfLength(pieces, usable)

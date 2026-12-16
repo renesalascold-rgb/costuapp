@@ -5,7 +5,13 @@ package com.rene.costup.pattern
  * Los rangos son límites "razonables" para detectar errores de captura (por ejemplo, escribir
  * pulgadas en lugar de cm o un cero de más). No son tallas ni normas.
  */
-enum class MeasurementKey(val id: String, val label: String, val min: Double, val max: Double) {
+enum class MeasurementKey(
+    val id: String,
+    val label: String,
+    val min: Double,
+    val max: Double,
+    val group: MeasurementGroup = MeasurementGroup.LEGS,
+) {
     WAIST("cintura", "Cintura", 40.0, 200.0),
     HIP("cadera", "Cadera", 50.0, 220.0),
     WAIST_TO_HIP("altura_cadera", "Altura de cadera (cintura a cadera)", 10.0, 35.0),
@@ -14,12 +20,23 @@ enum class MeasurementKey(val id: String, val label: String, val min: Double, va
     INSIDE_LEG("entrepierna", "Entrepierna", 40.0, 100.0),
     THIGH("muslo", "Muslo", 30.0, 100.0),
     KNEE("rodilla", "Rodilla", 25.0, 70.0),
-    HEM("bajo", "Bajo (contorno del bajo deseado)", 20.0, 80.0);
+    HEM("bajo", "Bajo (contorno del bajo deseado)", 20.0, 80.0),
+    CHEST("pecho", "Pecho", 65.0, 170.0, MeasurementGroup.TORSO),
+    BACK_LENGTH("talle_espalda", "Talle de espalda (nuca a cintura)", 30.0, 62.0, MeasurementGroup.TORSO),
+    SHOULDERS("hombros", "Espalda (hombro a hombro)", 30.0, 65.0, MeasurementGroup.TORSO),
+    NECK("cuello", "Cuello", 28.0, 55.0, MeasurementGroup.TORSO),
+    SLEEVE("manga", "Largo de manga", 45.0, 80.0, MeasurementGroup.TORSO),
+    ARM("brazo", "Brazo", 20.0, 55.0, MeasurementGroup.TORSO),
+    SHIRT_LENGTH("largo_camisa", "Largo de camisa", 50.0, 95.0, MeasurementGroup.TORSO),
+    HEIGHT("estatura", "Estatura", 120.0, 215.0, MeasurementGroup.TORSO);
 
     companion object {
         fun byId(id: String) = entries.firstOrNull { it.id == id }
     }
 }
+
+/** Cómo se agrupan las medidas en el perfil. */
+enum class MeasurementGroup(val label: String) { LEGS("Cintura y piernas"), TORSO("Torso y brazos") }
 
 typealias Measurements = Map<MeasurementKey, Double>
 
@@ -28,6 +45,22 @@ data class Dart(val legA: Pt, val apex: Pt, val legB: Pt)
 
 /** Piquete sobre la línea de costura. count = 1 (delantero) o 2 (trasero), por convención. */
 data class Notch(val at: Pt, val count: Int = 1)
+
+/**
+ * Pliegue (pinza de pantalón de vestir): no se cose como pinza, se dobla en la cintura llevando
+ * [from] sobre [to]. [length] es lo que se marca hacia abajo como guía.
+ */
+data class Pleat(val from: Pt, val to: Pt, val length: Double)
+
+/** Línea de referencia dentro de la pieza (raya, bolsillo, doblez…). */
+data class Guide(val points: List<Pt>, val label: String = "")
+
+/** Marca puntual: botón u ojal. */
+data class Mark(val at: Pt, val label: String = "")
+
+enum class Fabric(val label: String) {
+    MAIN("Tela principal"), LINING("Forro"), INTERFACING("Entretela"),
+}
 
 /** Pieza de molde trazada SIN margen de costura (línea de costura). */
 data class Piece(
@@ -41,6 +74,13 @@ data class Piece(
     val labelAt: Pt,
     /** Puntos de trazado con su número del método, útiles para pruebas y depuración. */
     val points: Map<String, Pt>,
+    val pleats: List<Pleat> = emptyList(),
+    val guides: List<Guide> = emptyList(),
+    val marks: List<Mark> = emptyList(),
+    /** Cuántas veces se corta en cada material. */
+    val cuts: Map<Fabric, Int> = mapOf(Fabric.MAIN to 2),
+    /** Margen propio (cm) de algunos segmentos del contorno, por índice. Ej.: 4 cm en el bajo. */
+    val allowances: Map<Int, Double> = emptyMap(),
 )
 
 data class DraftResult(
@@ -57,22 +97,31 @@ data class DraftResult(
 interface PatternBlock {
     val id: String
     val name: String
+    /** Una línea que describe la prenda en la galería de moldes. */
+    val summary: String
+    /** Dibujo de la prenda en la galería. */
+    val garment: Garment
     /** Método de trazado y fuente. */
     val method: String
     val required: List<MeasurementKey>
     /** Medidas que no entran en las fórmulas pero se usan para revisar el resultado. */
     val checks: List<MeasurementKey>
 
-    /** Cuántas veces se corta cada pieza (para la calculadora de tela). */
-    fun copiesOf(piece: Piece): Int
-
     fun draft(m: Measurements): DraftResult
 }
+
+enum class Garment { BASIC, PLEATED_TWO, PLEATED_ONE, BARREL, VEST }
 
 class MissingMeasurementException(val missing: List<MeasurementKey>) :
     IllegalArgumentException("Faltan medidas: " + missing.joinToString { it.label })
 
 object PatternRegistry {
-    val all: List<PatternBlock> = listOf(AldrichTrouserBlock)
+    val all: List<PatternBlock> = listOf(
+        PleatedTrouserBlock.TwoPleats,
+        PleatedTrouserBlock.OnePleat,
+        PleatedTrouserBlock.Barrel,
+        VestBlock,
+        AldrichTrouserBlock,
+    )
     fun byId(id: String): PatternBlock? = all.firstOrNull { it.id == id }
 }

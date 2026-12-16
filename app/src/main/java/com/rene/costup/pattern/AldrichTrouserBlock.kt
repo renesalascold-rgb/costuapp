@@ -13,8 +13,8 @@ import kotlin.math.sqrt
  * largo 104, ancho de bajo 22).
  *
  * IMPORTANTE: es un bloque de pantalón de MUJER. Para un cuerpo de hombre se recomienda el bloque
- * de *Metric Pattern Cutting for Menswear* (Aldrich), que tiene otras fórmulas. TODO: agregarlo
- * como otro PatternBlock; no se adaptaron fórmulas aquí para no inventarlas.
+ * de *Metric Pattern Cutting for Menswear* (Aldrich), que tiene otras fórmulas y aquí no está.
+ * Para hombre, la app ofrece [PleatedTrouserBlock], que es un trazado propio.
  *
  * Correspondencia de medidas de la app con las del método:
  *  - waist            = Cintura
@@ -33,7 +33,9 @@ import kotlin.math.sqrt
  */
 object AldrichTrouserBlock : PatternBlock {
     override val id = "pantalon_basico"
-    override val name = "Pantalón básico"
+    override val name = "Pantalón básico (mujer)"
+    override val summary = "Recto, con pinzas cosidas. Solo el bloque base."
+    override val garment = Garment.BASIC
     override val method = "Winifred Aldrich – bloque de pantalón básico (Metric Pattern Cutting for Women's Wear)"
     override val required = listOf(
         MeasurementKey.WAIST,
@@ -47,8 +49,6 @@ object AldrichTrouserBlock : PatternBlock {
 
     const val FRONT = "Delantero"
     const val BACK = "Trasero"
-
-    override fun copiesOf(piece: Piece): Int = 2
 
     /**
      * Constantes que el método cambia según la talla (grupos 8–14, 16–22, 24–30).
@@ -241,7 +241,7 @@ object AldrichTrouserBlock : PatternBlock {
 
     private fun warnings(m: Measurements, front: Piece, back: Piece): List<String> {
         val out = mutableListOf<String>()
-        out += "Este es el bloque de pantalón de MUJER de Aldrich. Para cuerpo de hombre el método usa otro bloque (pendiente)."
+        out += "Este es el bloque de pantalón de MUJER de Aldrich. Para cuerpo de hombre usa uno de los pantalones con pinzas."
         val rise = m.getValue(MeasurementKey.BODY_RISE)
         val length = m.getValue(MeasurementKey.OUTSIDE_LEG)
         m[MeasurementKey.INSIDE_LEG]?.let { inside ->

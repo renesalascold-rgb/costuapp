@@ -30,6 +30,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.rene.costup.AppContainer
+import com.rene.costup.pattern.Fabric
 import com.rene.costup.pattern.FabricCalculator
 import com.rene.costup.pattern.PatternRegistry
 import com.rene.costup.ui.common.CostupTopBar
@@ -107,22 +108,22 @@ private fun FabricTab(app: AppContainer) {
             state is DraftState.NoProfile -> Text("Primero crea un perfil en la sección Medidas.")
             state is DraftState.Missing -> Text("Faltan medidas: " + state.labels.joinToString(", "), color = MaterialTheme.colorScheme.error)
             state is DraftState.Ready -> {
-                val draft = block.draft(profile!!.measurements())
-                val pairs = state.pieces.mapIndexed { i, rp -> rp to block.copiesOf(draft.pieces[i]) }
-                val r = FabricCalculator.estimate(pairs, width!!, extra!!)
-                Card(Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(16.dp)) {
-                        if (r.fits) {
-                            Text("Necesitas aprox. ${fmt(r.lengthCm / 100)} m", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                            Text("(${fmt(r.lengthCm, 0)} cm de largo)")
+                for (fabric in Fabric.entries) {
+                    val pairs = state.pieces.mapNotNull { p -> p.cuts[fabric]?.let { p to it } }
+                    if (pairs.isEmpty()) continue
+                    val r = FabricCalculator.estimate(pairs, width!!, extra!!)
+                    Card(Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(16.dp)) {
+                            Text(fabric.label, style = MaterialTheme.typography.titleMedium)
+                            if (r.fits) Text("${fmt(r.lengthCm / 100)} m", style = MaterialTheme.typography.displaySmall)
+                            Text(r.note, style = MaterialTheme.typography.bodySmall)
                         }
-                        Text(r.note, style = MaterialTheme.typography.bodySmall)
-                        Text(
-                            "Es una estimación con acomodo simple. Si la tela tiene pelo, dirección o estampado que casar, compra más.",
-                            style = MaterialTheme.typography.bodySmall,
-                        )
                     }
                 }
+                Text(
+                    "Es una estimación con acomodo simple, con el mismo ancho para todos los materiales. Si la tela tiene pelo, dirección o rayas que casar, compra más.",
+                    style = MaterialTheme.typography.bodySmall,
+                )
             }
         }
     }

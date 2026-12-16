@@ -137,6 +137,21 @@ object Polyline {
         return Pt(e.y, -e.x) * sign
     }
 
+    /** Normal exterior del lado más cercano a [p]. Sirve para marcar piquetes a media costura. */
+    fun outwardNormalNear(poly: List<Pt>, p: Pt): Pt {
+        val sign = if (signedArea(poly) > 0) 1.0 else -1.0
+        var best = Pt(1.0, 0.0)
+        var bd = Double.MAX_VALUE
+        for (i in poly.indices) {
+            val a = poly[i]
+            val ab = poly[(i + 1) % poly.size] - a
+            val t = ((p - a).dot(ab) / ab.dot(ab)).coerceIn(0.0, 1.0)
+            val d = p.dist(a + ab * t)
+            if (d < bd - 1e-9) { bd = d; val e = ab.norm(); best = Pt(e.y, -e.x) * sign }
+        }
+        return best
+    }
+
     fun nearestIndex(poly: List<Pt>, p: Pt): Int {
         var best = 0
         var bd = Double.MAX_VALUE
@@ -152,7 +167,13 @@ object Polyline {
      * Uniones en inglete; si el inglete es muy largo (esquinas agudas) se corta en bisel.
      */
     fun offset(poly: List<Pt>, d: Double): List<Pt> {
-        if (d <= 0.0 || poly.size < 3) return poly
+        if (d <= 0.0) return poly
+        return offset(poly, List(poly.size) { d })
+    }
+
+    /** Igual que el anterior, con un margen distinto por lado: [d] en i es el del lado i → i+1. */
+    fun offset(poly: List<Pt>, d: List<Double>): List<Pt> {
+        if (poly.size < 3 || d.all { it <= 0.0 }) return poly
         val sign = if (signedArea(poly) > 0) 1.0 else -1.0
         val n = poly.size
         val out = ArrayList<Pt>()
@@ -164,14 +185,17 @@ object Polyline {
             val e2 = (p2 - p1).norm()
             val n1 = Pt(e1.y, -e1.x) * sign
             val n2 = Pt(e2.y, -e2.x) * sign
-            val a1 = p0 + n1 * d
-            val b1 = p1 + n1 * d
-            val a2 = p1 + n2 * d
-            val b2 = p2 + n2 * d
+            val d1 = d[(i - 1 + n) % n]
+            val d2 = d[i]
+            val a1 = p0 + n1 * d1
+            val b1 = p1 + n1 * d1
+            val a2 = p1 + n2 * d2
+            val b2 = p2 + n2 * d2
             val hit = intersect(a1, b1, a2, b2)
             if (hit == null) {
                 out.add(b1)
-            } else if (hit.dist(p1) > 3 * d) {
+                if (d1 != d2) out.add(a2)
+            } else if (hit.dist(p1) > 3 * max(d1, d2)) {
                 out.add(b1); out.add(a2)
             } else {
                 out.add(hit)

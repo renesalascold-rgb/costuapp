@@ -46,8 +46,23 @@ import com.rene.costup.data.ProfileEntity
 import com.rene.costup.pattern.MeasurementKey
 import com.rene.costup.pattern.MeasurementValidator
 import com.rene.costup.pattern.MeasurementValidator.FieldResult
-import com.rene.costup.ui.common.BodyDiagram
 import com.rene.costup.ui.common.CostupTopBar
+import com.rene.costup.ui.measure.GuideText
+import com.rene.costup.ui.measure.MeasureFigure
+import com.rene.costup.ui.measure.MeasureGuideScreen
+import com.rene.costup.ui.measure.MeasureRoute
+import com.rene.costup.pattern.MeasurementGroup
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.snapshots.SnapshotStateMap
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.input.ImeAction
 import kotlinx.coroutines.launch
 
 @Composable
@@ -109,19 +124,27 @@ fun ProfilesScreen(app: AppContainer, onOpen: (Long) -> Unit) {
     }
 }
 
+private val textsSaver = listSaver<SnapshotStateMap<MeasurementKey, String>, String>(
+    save = { m -> m.flatMap { listOf(it.key.name, it.value) } },
+    restore = { l -> mutableStateMapOf<MeasurementKey, String>().apply { l.chunked(2).forEach { (k, v) -> put(MeasurementKey.valueOf(k), v) } } },
+)
+
+/** Formulario del perfil. Desde aquí se abre la guía; [startGuide] la abre de entrada. */
 @Composable
-fun ProfileEditScreen(app: AppContainer, id: Long, onDone: () -> Unit) {
-    var name by remember { mutableStateOf("") }
-    val texts = remember { mutableStateMapOf<MeasurementKey, String>() }
+fun ProfileEditScreen(app: AppContainer, id: Long, startGuide: String? = null, onDone: () -> Unit) {
+    var name by rememberSaveable { mutableStateOf("") }
+    val texts = rememberSaveable(saver = textsSaver) { mutableStateMapOf() }
     val errors = remember { mutableStateMapOf<MeasurementKey, String>() }
     var nameError by remember { mutableStateOf<String?>(null) }
     var formError by remember { mutableStateOf<String?>(null) }
-    var openGuide by remember { mutableStateOf<MeasurementKey?>(null) }
-    var loaded by remember { mutableStateOf(id == 0L) }
+    var openGuide by rememberSaveable { mutableStateOf<MeasurementKey?>(null) }
+    var loaded by rememberSaveable { mutableStateOf(id == 0L) }
+    var guideId by rememberSaveable { mutableStateOf(startGuide) }
     val scope = rememberCoroutineScope()
+    val scroll = rememberScrollState()
 
     LaunchedEffect(id) {
-        if (id != 0L) {
+        if (!loaded) {
             app.db.profiles().get(id)?.let { p ->
                 name = p.name
                 p.measurements().forEach { (k, v) -> texts[k] = formatCm(v) }
@@ -130,9 +153,17 @@ fun ProfileEditScreen(app: AppContainer, id: Long, onDone: () -> Unit) {
         }
     }
 
+    /** Revisa un campo al salir de él. */
+    fun check(k: MeasurementKey) {
+        when (val r = MeasurementValidator.checkField(k, texts[k].orEmpty())) {
+            is FieldResult.Error -> errors[k] = r.message
+            else -> errors.remove(k)
+        }
+    }
+
     fun save() {
         errors.clear()
-        nameError = if (name.isBlank()) "Escribe un nombre" else null
+        nameError = if (name.isBlank()) "Escribe de quién son las medidas" else null
         val values = mutableMapOf<MeasurementKey, Double>()
         for (k in MeasurementKey.entries) {
             when (val r = MeasurementValidator.checkField(k, texts[k].orEmpty())) {
@@ -143,7 +174,9 @@ fun ProfileEditScreen(app: AppContainer, id: Long, onDone: () -> Unit) {
         }
         MeasurementValidator.crossCheck(values).forEach { (k, msg) -> errors[k] = msg }
         if (errors.isNotEmpty() || nameError != null) {
-            formError = "No se guardó: revisa los campos marcados en rojo."
+            formError = "Aún no se guarda. Falta corregir: " +
+                (listOfNotNull(nameError?.let { "Nombre" }) + errors.keys.map { it.label }).joinToString(", ") + "."
+            if (nameError != null) scope.launch { scroll.animateScrollTo(0) }
             return
         }
         formError = null
@@ -154,55 +187,91 @@ fun ProfileEditScreen(app: AppContainer, id: Long, onDone: () -> Unit) {
         }
     }
 
-    Column(Modifier.fillMaxSize()) {
+    if (!loaded) return
+    val route = MeasureRoute.byId(guideId)
+    if (route != null) {
+        MeasureGuideScreen(
+            route, app.content.measureGuides, texts,
+            onValue = { k, v -> texts[k] = v; errors.remove(k) },
+            onClose = { guideId = null },
+            onFinish = { guideId = null; save() },
+        )
+        return
+    }
+
+    Column(Modifier.fillMaxSize().imePadding()) {
         CostupTopBar(if (id == 0L) "Nuevo perfil" else "Editar perfil", onBack = onDone)
-        if (!loaded) return@Column
         Column(
-            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            Modifier.weight(1f).verticalScroll(scroll).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
+            formError?.let {
+                Text(
+                    it, Modifier.fillMaxWidth().clip(MaterialTheme.shapes.small)
+                        .background(MaterialTheme.colorScheme.surfaceContainer).padding(12.dp),
+                    color = MaterialTheme.colorScheme.error,
+                )
+            }
             val nErr = nameError
             OutlinedTextField(
                 value = name,
                 onValueChange = { name = it; nameError = null },
                 label = { Text("Nombre") },
-                isError = nameError != null,
+                isError = nErr != null,
                 supportingText = if (nErr != null) { { Text(nErr) } } else null,
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
-            Text("Medidas en centímetros. Toca ⓘ para ver cómo tomar cada una.", style = MaterialTheme.typography.bodySmall)
-            for (k in MeasurementKey.entries) {
-                val err = errors[k]
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    OutlinedTextField(
-                        value = texts[k].orEmpty(),
-                        onValueChange = { texts[k] = it; errors.remove(k) },
-                        label = { Text(k.label + " (cm)") },
-                        isError = err != null,
-                        supportingText = if (err != null) { { Text(err) } } else null,
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                        singleLine = true,
-                        modifier = Modifier.weight(1f),
-                    )
-                    IconButton(onClick = { openGuide = if (openGuide == k) null else k }) {
-                        Icon(Icons.Filled.Info, contentDescription = "Cómo medir ${k.label}")
+            Text("Medir paso a paso", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(top = 8.dp))
+            Text("La guía te enseña dónde va la cinta y anota cada medida.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                for (r in MeasureRoute.entries) {
+                    val done = r.keys.count { texts[it].orEmpty().isNotBlank() }
+                    Column(
+                        Modifier.weight(1f).clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.primaryContainer)
+                            .clickable(role = Role.Button) { guideId = r.id }.padding(12.dp),
+                    ) {
+                        Text(r.label, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                        Text("$done de ${r.keys.size}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onPrimaryContainer)
                     }
                 }
-                if (openGuide == k) {
-                    val guide = app.content.measureGuides[k.id]
-                    Card(Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(12.dp)) {
-                            BodyDiagram(guide?.diagram ?: k.id)
-                            Text(guide?.how ?: "Sin guía.", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp))
+            }
+            for (group in MeasurementGroup.entries) {
+                Text(group.label, style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(top = 12.dp))
+                for (k in MeasurementKey.entries.filter { it.group == group }) {
+                    val err = errors[k]
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        var touched by remember { mutableStateOf(false) }
+                        OutlinedTextField(
+                            value = texts[k].orEmpty(),
+                            onValueChange = { texts[k] = it; errors.remove(k); formError = null },
+                            label = { Text(k.label) },
+                            suffix = { Text("cm") },
+                            isError = err != null,
+                            supportingText = if (err != null) { { Text(err) } } else null,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Next),
+                            singleLine = true,
+                            modifier = Modifier.weight(1f).onFocusChanged {
+                                if (it.isFocused) touched = true else if (touched) { touched = false; check(k) }
+                            },
+                        )
+                        IconButton(onClick = { openGuide = if (openGuide == k) null else k }) {
+                            Icon(Icons.Filled.Info, contentDescription = "Cómo medir ${k.label}", tint = MaterialTheme.colorScheme.primary)
+                        }
+                    }
+                    if (openGuide == k) {
+                        app.content.measureGuides[k.id]?.let { g ->
+                            Column(Modifier.clip(MaterialTheme.shapes.medium)) {
+                                MeasureFigure(g.id, "${g.title}: dónde va la cinta", g.view, Modifier.fillMaxWidth().height(240.dp))
+                                Column(Modifier.padding(vertical = 12.dp)) { GuideText(g) }
+                            }
                         }
                     }
                 }
             }
-            formError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-            Button(onClick = { save() }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
-                Text("Guardar perfil")
-            }
+        }
+        Button(onClick = { save() }, modifier = Modifier.fillMaxWidth().padding(16.dp, 8.dp).heightIn(min = 52.dp)) {
+            Text("Guardar perfil")
         }
     }
 }

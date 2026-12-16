@@ -12,6 +12,8 @@ import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.Upsert
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import com.rene.costup.pattern.MeasurementKey
 import com.rene.costup.pattern.Measurements
 import kotlinx.coroutines.flow.Flow
@@ -30,6 +32,14 @@ data class ProfileEntity(
     val thigh: Double? = null,
     val knee: Double? = null,
     val hem: Double? = null,
+    val chest: Double? = null,
+    val backLength: Double? = null,
+    val shoulders: Double? = null,
+    val neck: Double? = null,
+    val sleeve: Double? = null,
+    val arm: Double? = null,
+    val shirtLength: Double? = null,
+    val height: Double? = null,
 ) {
     fun measurements(): Measurements = buildMap<MeasurementKey, Double> {
         waist?.let { put(MeasurementKey.WAIST, it) }
@@ -41,6 +51,14 @@ data class ProfileEntity(
         thigh?.let { put(MeasurementKey.THIGH, it) }
         knee?.let { put(MeasurementKey.KNEE, it) }
         hem?.let { put(MeasurementKey.HEM, it) }
+        chest?.let { put(MeasurementKey.CHEST, it) }
+        backLength?.let { put(MeasurementKey.BACK_LENGTH, it) }
+        shoulders?.let { put(MeasurementKey.SHOULDERS, it) }
+        neck?.let { put(MeasurementKey.NECK, it) }
+        sleeve?.let { put(MeasurementKey.SLEEVE, it) }
+        arm?.let { put(MeasurementKey.ARM, it) }
+        shirtLength?.let { put(MeasurementKey.SHIRT_LENGTH, it) }
+        height?.let { put(MeasurementKey.HEIGHT, it) }
     }
 
     companion object {
@@ -56,6 +74,14 @@ data class ProfileEntity(
             thigh = m[MeasurementKey.THIGH],
             knee = m[MeasurementKey.KNEE],
             hem = m[MeasurementKey.HEM],
+            chest = m[MeasurementKey.CHEST],
+            backLength = m[MeasurementKey.BACK_LENGTH],
+            shoulders = m[MeasurementKey.SHOULDERS],
+            neck = m[MeasurementKey.NECK],
+            sleeve = m[MeasurementKey.SLEEVE],
+            arm = m[MeasurementKey.ARM],
+            shirtLength = m[MeasurementKey.SHIRT_LENGTH],
+            height = m[MeasurementKey.HEIGHT],
         )
     }
 }
@@ -97,7 +123,7 @@ interface ProgressDao {
     suspend fun upsert(p: TutorialProgressEntity)
 }
 
-@Database(entities = [ProfileEntity::class, TutorialProgressEntity::class], version = 1, exportSchema = false)
+@Database(entities = [ProfileEntity::class, TutorialProgressEntity::class], version = 2, exportSchema = false)
 abstract class CostupDatabase : RoomDatabase() {
     abstract fun profiles(): ProfileDao
     abstract fun progress(): ProgressDao
@@ -105,8 +131,18 @@ abstract class CostupDatabase : RoomDatabase() {
     companion object {
         @Volatile private var instance: CostupDatabase? = null
 
+        /** v2: medidas de torso y brazos. Conserva los perfiles que ya existían. */
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                for (c in listOf("chest", "backLength", "shoulders", "neck", "sleeve", "arm", "shirtLength", "height")) {
+                    db.execSQL("ALTER TABLE profiles ADD COLUMN $c REAL")
+                }
+            }
+        }
+
         fun get(context: Context): CostupDatabase = instance ?: synchronized(this) {
             instance ?: Room.databaseBuilder(context.applicationContext, CostupDatabase::class.java, "costup.db")
+                .addMigrations(MIGRATION_1_2)
                 .build().also { instance = it }
         }
     }

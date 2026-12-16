@@ -1,49 +1,238 @@
 {
   "medidas": [
     {
+      "id": "preparacion",
+      "titulo": "Preparación",
+      "para_que": "Dos minutos de preparación evitan la mayoría de los errores.",
+      "vista": "Listón amarrado en la cintura",
+      "pasos": [
+        "Usa una cinta métrica flexible, de costura. La de metal no sirve para contornos.",
+        "Quédate en ropa interior o con ropa delgada y pegada.",
+        "Amárrate un listón o elástico donde quieres que quede la pretina. Desde ahí se miden los largos.",
+        "Párate derecho, con los pies juntos y respirando normal."
+      ],
+      "nota_titulo": "Ayuda",
+      "nota": "Si puedes, pide que alguien más te mida. Al agacharte a leer la cinta, el número cambia."
+    },
+    {
       "id": "cintura",
-      "diagrama": "cintura",
-      "como": "Rodea la parte más angosta del torso (o donde quieres que quede la pretina) con la cinta paralela al suelo, sin apretar. Truco: amarra un cordón en la cintura y deja que se acomode solo; te sirve de referencia para las demás medidas."
+      "titulo": "Cintura",
+      "para_que": "Define el largo de la pretina.",
+      "vista": "De frente",
+      "pasos": [
+        "Pasa la cinta sobre el listón que amarraste.",
+        "Revisa en un espejo que quede horizontal también por atrás.",
+        "Suelta el aire normal y lee el número."
+      ],
+      "nota_titulo": "Error común",
+      "nota": "Meter la panza o usar la talla del pantalón. La talla casi nunca coincide con tu medida real."
     },
     {
       "id": "cadera",
-      "diagrama": "cadera",
-      "como": "Con los pies juntos, rodea la parte más ancha de los glúteos con la cinta paralela al suelo. Mírate de lado en un espejo para comprobar que la cinta no esté inclinada."
+      "titulo": "Cadera",
+      "para_que": "Es la medida que más manda en un pantalón: si falla, no sube.",
+      "vista": "De frente",
+      "pasos": [
+        "Junta los pies.",
+        "Busca la parte más salida de los glúteos. Mírate de lado en el espejo.",
+        "Rodea a esa altura con la cinta horizontal, sin apretar."
+      ],
+      "nota_titulo": "Error común",
+      "nota": "Medir en los huesos de la cadera. Ahí es más arriba y sale un número menor."
     },
     {
       "id": "altura_cadera",
-      "diagrama": "altura_cadera",
-      "como": "Por el costado, mide en vertical desde el cordón de la cintura hasta la línea donde tomaste la cadera."
+      "titulo": "Altura de cadera",
+      "para_que": "Dice a qué distancia de la cintura va la parte más ancha.",
+      "vista": "De frente",
+      "pasos": [
+        "Deja el listón en la cintura.",
+        "Por el costado, baja la cinta en línea recta hasta la altura donde mediste la cadera."
+      ],
+      "nota_titulo": "Consejo",
+      "nota": "Marca la cadera con un pedazo de cinta adhesiva antes de medir."
     },
     {
       "id": "tiro",
-      "diagrama": "tiro",
-      "como": "Siéntate derecho en una silla firme y plana. Por el costado, mide en vertical desde el cordón de la cintura hasta el asiento de la silla."
+      "titulo": "Tiro",
+      "para_que": "Es la altura de la cintura al asiento. Da la comodidad al sentarte.",
+      "vista": "Sentado, de lado",
+      "pasos": [
+        "Siéntate en una silla dura y plana, con la espalda recta.",
+        "Pon los pies en el piso y las rodillas en ángulo recto.",
+        "Mide por el costado, del listón al asiento, en línea recta."
+      ],
+      "nota_titulo": "Error común",
+      "nota": "Hacerlo en un sillón o en la cama. Te hundes y la medida sale corta."
     },
     {
       "id": "largo_exterior",
-      "diagrama": "largo_exterior",
-      "como": "De pie, por el costado, mide desde el cordón de la cintura hasta donde quieres que llegue el bajo (o hasta el suelo). Si usarás zapatos con tacón o suela gruesa, mídete con ellos."
+      "titulo": "Largo exterior",
+      "para_que": "Va por fuera de la pierna, de la pretina al bajo.",
+      "vista": "De frente",
+      "pasos": [
+        "Ponte los zapatos que vas a usar con el pantalón.",
+        "Coloca el cero en el listón, a un costado.",
+        "Deja caer la cinta por fuera de la pierna hasta donde quieres que termine.",
+        "Mantén la vista al frente mientras alguien lee."
+      ],
+      "nota_titulo": "Pierna ancha",
+      "nota": "Este estilo se usa largo, casi tocando el piso."
     },
     {
       "id": "entrepierna",
-      "diagrama": "entrepierna",
-      "como": "De pie, mide por la cara interna de la pierna desde la entrepierna (pegando la cinta al cuerpo) hasta el mismo largo que usaste en el largo exterior. Si es posible, que alguien más te ayude."
+      "titulo": "Entrepierna",
+      "para_que": "Va por dentro de la pierna. Sirve para comprobar el tiro y el largo.",
+      "vista": "De frente, con un libro",
+      "pasos": [
+        "Con los mismos zapatos, recarga la espalda en una pared.",
+        "Sube un libro delgado entre las piernas hasta que tope, bien horizontal.",
+        "Mide desde el borde de arriba del libro hasta donde termina el pantalón."
+      ],
+      "nota_titulo": "Error común",
+      "nota": "Terminar en un punto distinto al del largo exterior. Los dos deben acabar a la misma altura."
     },
     {
       "id": "muslo",
-      "diagrama": "muslo",
-      "como": "Rodea la parte más ancha del muslo, cerca de la entrepierna, con la cinta horizontal y sin apretar."
+      "titulo": "Muslo",
+      "para_que": "Sirve para comprobar que la pierna tenga espacio.",
+      "vista": "De frente",
+      "pasos": [
+        "Separa un poco las piernas y reparte tu peso en ambas.",
+        "Rodea la parte más ancha, justo debajo de la entrepierna.",
+        "No tenses el músculo."
+      ],
+      "nota_titulo": "Consejo",
+      "nota": "Mide las dos piernas y anota la más grande."
     },
     {
       "id": "rodilla",
-      "diagrama": "rodilla",
-      "como": "Rodea la rodilla por la mitad, con la pierna recta y la cinta horizontal."
+      "titulo": "Rodilla",
+      "para_que": "Comprueba que puedas doblar la pierna con comodidad.",
+      "vista": "De frente",
+      "pasos": [
+        "Deja la pierna recta.",
+        "Rodea la rodilla a la mitad, con la cinta horizontal y sin apretar."
+      ],
+      "nota_titulo": "Consejo",
+      "nota": "Si vas a usar el pantalón muy ajustado, mídela también con la rodilla doblada."
     },
     {
       "id": "bajo",
-      "diagrama": "bajo",
-      "como": "No es una medida del cuerpo: es el contorno que quieres en el bajo del pantalón. Lo más fácil es medir un pantalón que te guste: mide el bajo extendido de lado a lado y multiplícalo por 2. Comprueba que sea mayor que el contorno de tu talón y empeine para que el pie pase."
+      "titulo": "Ancho de bajo",
+      "para_que": "Es la boca de la pierna. Se toma de un pantalón cuya caída te guste.",
+      "vista": "Pantalón extendido en una mesa",
+      "pasos": [
+        "Extiende el pantalón sobre una mesa y alísalo con la mano.",
+        "Mide la boca de una pierna, de orilla a orilla.",
+        "Anota ese ancho. La app lo multiplica por 2 para darte el contorno."
+      ],
+      "nota_titulo": "Referencia",
+      "nota": "Una pierna ancha suele medir de 24 a 28 cm extendida."
+    },
+    {
+      "id": "pecho",
+      "titulo": "Pecho",
+      "para_que": "Es la medida principal de chalecos y camisas.",
+      "vista": "De frente",
+      "pasos": [
+        "Levanta los brazos, pasa la cinta por debajo de las axilas y bájalos.",
+        "Que cruce la parte más ancha del pecho y quede horizontal en la espalda.",
+        "Respira normal y lee al soltar el aire."
+      ],
+      "nota_titulo": "Error común",
+      "nota": "Inflar el pecho o dejar que la cinta se caiga por atrás."
+    },
+    {
+      "id": "talle_espalda",
+      "titulo": "Talle de espalda",
+      "para_que": "Coloca la cintura del chaleco a tu altura.",
+      "vista": "De espaldas",
+      "pasos": [
+        "Amárrate el listón en la cintura.",
+        "Inclina la cabeza y busca el hueso que más sale en la base de la nuca.",
+        "Endereza la cabeza. Mide desde ese hueso, por el centro de la espalda, hasta el listón."
+      ],
+      "nota_titulo": "A solas",
+      "nota": "Es difícil sin ayuda. También puedes medirlo en un saco o camisa entallada que te quede bien."
+    },
+    {
+      "id": "hombros",
+      "titulo": "Espalda",
+      "para_que": "Marca dónde cae la costura del hombro.",
+      "vista": "De espaldas",
+      "pasos": [
+        "Pide ayuda: esta no se puede tomar a solas.",
+        "Ubica el hueso donde termina cada hombro.",
+        "Mide de un hueso al otro por la espalda, siguiendo su curva."
+      ],
+      "nota_titulo": "A solas",
+      "nota": "Mide de costura a costura en una camisa que te quede bien."
+    },
+    {
+      "id": "cuello",
+      "titulo": "Cuello",
+      "para_que": "Define el escote y el cuello.",
+      "vista": "De frente",
+      "pasos": [
+        "Rodea la base del cuello, donde iría el botón.",
+        "Mete un dedo entre la cinta y la piel.",
+        "Lee el número sin levantar la barbilla."
+      ],
+      "nota_titulo": "Para chaleco",
+      "nota": "Es opcional. Si no la tienes, la app la estima con tu pecho."
+    },
+    {
+      "id": "manga",
+      "titulo": "Largo de manga",
+      "para_que": "Va del hombro a la muñeca.",
+      "vista": "De frente",
+      "pasos": [
+        "Dobla un poco el codo, como si caminaras.",
+        "Pon el cero en el hueso del hombro.",
+        "Baja por fuera del brazo, pasa por el codo y termina en el hueso de la muñeca."
+      ],
+      "nota_titulo": "Manga corta",
+      "nota": "Termina donde quieres que acabe la manga."
+    },
+    {
+      "id": "brazo",
+      "titulo": "Brazo",
+      "para_que": "Evita que la manga apriete.",
+      "vista": "De frente",
+      "pasos": [
+        "Deja el brazo suelto a un lado.",
+        "Rodea la parte más ancha, entre el hombro y el codo.",
+        "Lee el número sin hacer fuerza."
+      ],
+      "nota_titulo": "Consejo",
+      "nota": "Mide el brazo con el que escribes. Suele ser más grueso."
+    },
+    {
+      "id": "largo_camisa",
+      "titulo": "Largo de camisa",
+      "para_que": "Va del hombro a donde termina la prenda.",
+      "vista": "De frente",
+      "pasos": [
+        "Pon el cero donde se juntan el cuello y el hombro.",
+        "Baja derecho por el pecho.",
+        "Termina donde quieres que acabe. Para usarla por fuera, cerca de la cadera."
+      ],
+      "nota_titulo": "Consejo",
+      "nota": "No sumes el dobladillo. Eso se agrega en el patrón."
+    },
+    {
+      "id": "estatura",
+      "titulo": "Estatura",
+      "para_que": "Ayuda a comprobar que los largos tengan sentido.",
+      "vista": "De frente, contra la pared",
+      "pasos": [
+        "Quítate los zapatos y recarga los talones y la espalda en la pared.",
+        "Apoya un libro sobre la cabeza, en escuadra con la pared.",
+        "Marca con lápiz y mide del piso a la marca."
+      ],
+      "nota_titulo": "Consejo",
+      "nota": "Usa aquí la cinta de metal, que no se dobla."
     }
   ]
 }
