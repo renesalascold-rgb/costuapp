@@ -102,7 +102,7 @@ fun ProfilesScreen(app: AppContainer, onOpen: (Long) -> Unit) {
         }
         ExtendedFloatingActionButton(
             onClick = { onOpen(0L) },
-            icon = { Icon(Icons.Filled.Add, contentDescription = null) },
+            icon = { Icon(Icons.Filled.Add, contentDescription = "Nuevo perfil") },
             text = { Text("Nuevo perfil") },
             modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
         )

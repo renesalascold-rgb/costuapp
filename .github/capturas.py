@@ -39,10 +39,7 @@ def up(d=1200): sh('shell', 'input', 'swipe', '500', '1700', '500', str(1700-d),
 def hide(): sh('shell', 'input', 'keyevent', '111'); time.sleep(.6)
 sh('install', '-r', '/tmp/old.apk')
 sh('shell', 'am', 'start', '-W', '-n', 'com.rene.costup/.MainActivity'); time.sleep(6)
-for _ in range(6):
-    tap('Medidas'); time.sleep(1)
-    if find('Nuevo perfil'): break
-tap('Nuevo perfil'); time.sleep(1); tap('Nombre'); typ('Viejo')
+tap('Medidas'); time.sleep(1); sh('shell','input','tap','816','1869'); time.sleep(2); shot('viejo_nuevo'); tap('Nombre'); typ('Viejo')
 for a, b in [('Cintura (cm)', '80'), ('Cadera (cm)', '98')]: tap(a); typ(b)
 sh('shell', 'input', 'keyevent', '4'); time.sleep(1); shot('viejo_form')
 for _ in range(3): up(1400)
