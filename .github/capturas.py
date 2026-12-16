@@ -63,7 +63,14 @@ shot('llenado'); tap('Guardar perfil'); tap('Moldes'); shot('moldes')
 def pdf(chip):
     for _ in range(4): up(1300)
     tap(chip); tap('Guardar PDF a tamaño real'); time.sleep(3); shot('guardar')
-    tap('SAVE', tries=2) or tap('Save', tries=2); time.sleep(6); shot('guardado')
+    for k in range(6):
+        b = find('SAVE')
+        if not b: break
+        x, y = str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2)
+        if k % 2 == 0: sh('shell', 'input', 'swipe', x, y, x, y, '120')
+        else: sh('shell', 'input', 'tap', '560', y); time.sleep(1); sh('shell', 'input', 'keyevent', '66')
+        time.sleep(4)
+    time.sleep(4); shot('guardado')
     for _ in range(5): sh('shell', 'input', 'swipe', '500', '600', '500', '1900', '200')
 pdf('Hojas carta'); pdf('Plóter, un pliego')
 sh('shell', 'input', 'swipe', '900', '600', '100', '600', '300'); time.sleep(1); tap('Chaleco clásico'); shot('chaleco'); pdf('Hojas carta'); pdf('Plóter, un pliego')
