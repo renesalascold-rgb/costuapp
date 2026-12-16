@@ -7,11 +7,21 @@ def nodes():
     try: return list(ET.fromstring(t[t.index('<?xml'):]).iter('node'))
     except Exception: return []
 def find(txt, exact=True):
-    for n in nodes():
+    root = None
+    sh('shell', 'uiautomator', 'dump', '/sdcard/u.xml')
+    t = sh('exec-out', 'cat', '/sdcard/u.xml').decode('utf8', 'ignore')
+    try: root = ET.fromstring(t[t.index('<?xml'):])
+    except Exception: return None
+    up_ = {c: p for p in root.iter() for c in p}
+    for n in root.iter('node'):
         for k in ('text', 'content-desc'):
             v = n.get(k) or ''
             if v == txt or (not exact and txt in v):
-                return list(map(int, re.findall(r'\d+', n.get('bounds'))))
+                while n is not None and n.get('bounds'):
+                    r = list(map(int, re.findall(r'\d+', n.get('bounds'))))
+                    if r[2] > r[0] and r[3] > r[1]: return r
+                    n = up_.get(n)
+    return None
 def tap(txt, exact=True, tries=3):
     for _ in range(tries):
         b = find(txt, exact)
@@ -31,12 +41,7 @@ sh('install', '-r', 'app/build/outputs/apk/debug/app-debug.apk')
 sh('logcat', '-c')
 sh('shell', 'am', 'start', '-W', '-n', 'com.rene.costup/.MainActivity'); time.sleep(6)
 shot('tutoriales'); open('out/arbol.xml','wb').write(sh('exec-out','cat','/sdcard/u.xml')) if nodes() else None
-tap('Moldes'); time.sleep(2)
-if not find('Tomar medidas'):
-    x, y = [(p + q) // 2 for p, q in zip(find('Moldes')[:2], find('Moldes')[2:])]
-    sh('shell', 'input', 'swipe', str(x), str(y - 60), str(x), str(y - 60), '90'); time.sleep(2)
-    open('out/arbol2.xml','wb').write(sh('exec-out','cat','/sdcard/u.xml') if nodes() else b'')
-    open('out/pantalla.txt','wb').write(sh('shell','wm','size') + sh('shell','dumpsys','window','displays')[:3000])
+tap('Moldes')
 shot('moldes_vacio')
 if not find('Tomar medidas'): open('out/log.txt','wb').write(sh('logcat','-d')[-60000:]); raise SystemExit(0)
 tap('Tomar medidas'); shot('guia_preparacion')
