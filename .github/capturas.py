@@ -12,10 +12,11 @@ def find(txt, exact=True):
             v = n.get(k) or ''
             if v == txt or (not exact and txt in v):
                 return list(map(int, re.findall(r'\d+', n.get('bounds'))))
-def tap(txt, exact=True, tries=6):
+def tap(txt, exact=True, tries=3):
     for _ in range(tries):
         b = find(txt, exact)
         if b:
+            open('out/toques.txt', 'a').write(f'{txt} {b}\n')
             sh('shell', 'input', 'tap', str((b[0]+b[2])//2), str((b[1]+b[3])//2)); time.sleep(1.2); return True
         time.sleep(1)
     print('NO ENCONTRADO', txt); open('out/faltantes.txt', 'a').write(txt + '\n'); return False
@@ -29,7 +30,15 @@ def hide(): sh('shell', 'input', 'keyevent', '111'); time.sleep(.6)
 sh('install', '-r', 'app/build/outputs/apk/debug/app-debug.apk')
 sh('logcat', '-c')
 sh('shell', 'am', 'start', '-W', '-n', 'com.rene.costup/.MainActivity'); time.sleep(6)
-shot('tutoriales'); tap('Moldes'); shot('moldes_vacio')
+shot('tutoriales'); open('out/arbol.xml','wb').write(sh('exec-out','cat','/sdcard/u.xml')) if nodes() else None
+tap('Moldes'); time.sleep(2)
+if not find('Tomar medidas'):
+    x, y = [(p + q) // 2 for p, q in zip(find('Moldes')[:2], find('Moldes')[2:])]
+    sh('shell', 'input', 'swipe', str(x), str(y - 60), str(x), str(y - 60), '90'); time.sleep(2)
+    open('out/arbol2.xml','wb').write(sh('exec-out','cat','/sdcard/u.xml') if nodes() else b'')
+    open('out/pantalla.txt','wb').write(sh('shell','wm','size') + sh('shell','dumpsys','window','displays')[:3000])
+shot('moldes_vacio')
+if not find('Tomar medidas'): open('out/log.txt','wb').write(sh('logcat','-d')[-60000:]); raise SystemExit(0)
 tap('Tomar medidas'); shot('guia_preparacion')
 tap('Empezar a medir')
 vals = [('80','80.5'),('98','98'),('20','20'),('56','58'),('38','38'),('106','106'),('79','79'),('27','27'),('26','26')]

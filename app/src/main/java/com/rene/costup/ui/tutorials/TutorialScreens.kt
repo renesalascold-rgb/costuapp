@@ -59,6 +59,8 @@ fun TutorialsScreen(app: AppContainer, onOpen: (String) -> Unit) {
                         LinearProgressIndicator(
                             progress = { if (list.isEmpty()) 0f else done / list.size.toFloat() },
                             modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                            trackColor = MaterialTheme.colorScheme.outlineVariant,
+                            drawStopIndicator = {},
                         )
                     }
                 }
@@ -66,14 +68,14 @@ fun TutorialsScreen(app: AppContainer, onOpen: (String) -> Unit) {
                     val p = byId[t.id]
                     Card(
                         Modifier.fillMaxWidth().clickable { onOpen(t.id) },
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
                     ) {
                         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                             Column(Modifier.weight(1f)) {
                                 Text(t.title, style = MaterialTheme.typography.titleMedium)
                                 val steps = p?.stepSet()?.size ?: 0
                                 Text(
-                                    "${t.level} · ${t.minutes} min · $steps/${t.steps.size} pasos",
+                                    "${t.level}, ${duration(t.minutes)}. $steps de ${t.steps.size} pasos",
                                     style = MaterialTheme.typography.bodySmall,
                                 )
                             }
@@ -114,7 +116,7 @@ fun TutorialDetailScreen(app: AppContainer, id: String, onBack: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item {
-                Text("Nivel: ${t.level} · Tiempo estimado: ${t.minutes} min", style = MaterialTheme.typography.bodyMedium)
+                Text("Nivel ${t.level.lowercase()}. Tiempo estimado: ${duration(t.minutes)}.", style = MaterialTheme.typography.bodyMedium)
                 if (t.materials.isNotEmpty()) {
                     Spacer(Modifier.height(8.dp))
                     Text("Materiales", style = MaterialTheme.typography.titleMedium)
@@ -151,4 +153,10 @@ fun TutorialDetailScreen(app: AppContainer, id: String, onBack: () -> Unit) {
             }
         }
     }
+}
+
+private fun duration(min: Int): String = when {
+    min < 90 -> "$min min"
+    min % 60 == 0 -> "${min / 60} h"
+    else -> "${min / 60} h ${min % 60} min"
 }
