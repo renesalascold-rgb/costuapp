@@ -83,7 +83,7 @@ private fun FabricTab(app: AppContainer) {
                 "(margen de costura de ${fmt(DEFAULT_SEAM_ALLOWANCE_CM, 1)} cm).",
             style = MaterialTheme.typography.bodyMedium,
         )
-        Picker("Prenda", PatternRegistry.all, block, { it.name }) { blockId = it.id }
+        Picker("Prenda", PatternRegistry.all, block, { "${it.name} (${it.gender.label.lowercase()})" }) { blockId = it.id }
         Picker("Perfil de medidas", profiles, profile, { it.name }) { profileId = it.id }
         OutlinedTextField(
             value = widthText, onValueChange = { widthText = it },

@@ -83,6 +83,29 @@ private val specs = mapOf(
     "largo_camisa" to Spec(box(70, 110, 260, 370), tape = "M226 158C230 200 228 260 226 330V442"),
 )
 
+/** Medidas que cambian de lugar o solo existen en la figura de mujer. */
+private val womenSpecs = mapOf(
+    "cintura" to ring(200, 335, 48, 10, box(70, 215, 260, 250)),
+    "cadera" to ring(200, 432, 80, 14, box(60, 300, 280, 260)),
+    "altura_cadera" to Spec(box(70, 265, 290, 250), tape = "M252 335C254 366 284 398 287 432", cord = true),
+    "largo_exterior" to Spec(box(40, 300, 330, 590), tape = "M252 335C254 366 284 398 287 432C290 560 280 700 274 860", cord = true),
+    "largo_falda" to Spec(box(40, 300, 330, 440), tape = "M252 335C254 366 284 398 287 432C289 500 284 580 278 660", cord = true),
+    "hombros" to Spec(box(70, 80, 260, 250), tape = "M124 180C156 162 244 162 276 180", scene = Scene.BACK),
+    "talle_delantero" to Spec(box(70, 110, 260, 290), tape = "M221 157C224 190 232 214 232 242C231 276 226 306 225 335", cord = true),
+    "altura_busto" to Spec(box(70, 100, 260, 240), tape = "M221 157C224 190 232 214 232 242"),
+    "separacion_busto" to Spec(box(90, 140, 220, 200), tape = "M168 242H232"),
+    "pecho" to ring(200, 240, 68, 14, box(60, 120, 280, 250)),
+    "cuello" to ring(200, 143, 18, 5, box(90, 30, 220, 210)),
+    "brazo" to ring(285, 258, 21, 7, box(190, 160, 180, 190)),
+)
+
+private val womenOnly = setOf("largo_falda", "talle_delantero", "altura_busto", "separacion_busto")
+
+private const val HALF_W = "M199 122H213C213 148 220 156 238 163C254 168 268 169 279 183L260 232C266 252 264 272 257 288C249 306 246 320 246 335C247 368 277 396 279 434C281 484 273 540 262 600C256 640 259 660 259 690C260 730 248 780 244 825L246 840C262 848 270 862 258 864H222C216 850 221 838 221 825C220 780 212 730 214 690C214 660 212 640 212 600C210 550 206 500 199 470Z"
+private const val ARM_W = "M262 170C286 172 295 192 299 225C305 270 314 310 320 350C327 390 333 420 337 446C342 462 340 486 332 491C324 493 318 476 318 452C311 420 298 390 292 350C285 310 277 270 262 232Z"
+private const val TOP_W = "M199 200C214 203 227 192 231 166L242 167C245 196 252 220 261 235C266 252 264 272 258 285H199Z"
+private const val SHORTS_W = "M199 345H247C253 372 277 398 279 434C281 466 280 495 277 520L207 520C206 503 204 488 199 470Z"
+
 private const val HALF = "M199 122H217C217 148 224 154 244 160C262 165 278 164 291 180L268 232C266 270 256 300 256 335C256 370 272 395 274 430C278 480 272 540 262 600C256 640 259 660 259 690C260 730 248 780 244 825L246 840C262 848 270 862 258 864H222C216 850 221 838 221 825C220 780 212 730 214 690C214 660 212 640 212 600C210 550 206 500 199 470Z"
 private const val ARM = "M270 166C298 168 308 190 312 225C318 270 326 310 332 350C339 390 344 420 348 446C353 462 351 488 342 493C333 495 328 476 328 452C320 420 308 390 302 350C294 310 284 270 268 232Z"
 private const val SHORTS = "M199 345H256C260 370 273 395 274 430C277 465 276 495 273 526L207 526C206 505 204 488 199 470Z"
@@ -103,8 +126,9 @@ private fun DrawScope.floor(y: Float) = drawRect(Color(0x29000000), Offset(-1500
 
 /** Figura que muestra dónde va la cinta para la medida [id]. La cinta se extiende al aparecer. */
 @Composable
-fun MeasureFigure(id: String, description: String, view: String, modifier: Modifier = Modifier) {
-    val spec = specs[id] ?: specs.getValue("preparacion")
+fun MeasureFigure(id: String, description: String, view: String, modifier: Modifier = Modifier, woman: Boolean = false) {
+    val female = woman || id in womenOnly
+    val spec = womenSpecs[id]?.takeIf { female } ?: specs[id] ?: specs.getValue("preparacion")
     val move = tween<Float>(450)
     val l by animateFloatAsState(spec.box.left, move, label = "x")
     val t by animateFloatAsState(spec.box.top, move, label = "y")
@@ -119,7 +143,7 @@ fun MeasureFigure(id: String, description: String, view: String, modifier: Modif
                 when (spec.scene) {
                     Scene.SEATED -> seated()
                     Scene.TROUSERS -> trousers()
-                    else -> standing(spec)
+                    else -> if (female) standingWoman(spec) else standing(spec)
                 }
                 spec.tape?.let { tape(it, drawn.value, pin = spec.behind == null && spec.scene != Scene.TROUSERS) }
             }
@@ -159,8 +183,13 @@ private fun DrawScope.standing(s: Spec) {
         stroke("M150 226C164 240 186 240 198 230C214 240 236 240 250 226", Crease.copy(alpha = .7f), 2.5f)
         drawOval(Color(0xFFC98E6C), Offset(197.5f, 330f), Size(5f, 8f))
     }
+    props(s, 56)
+}
+
+/** Listón de la cintura y libros, iguales en las dos figuras. */
+private fun DrawScope.props(s: Spec, waist: Int) {
     if (s.cord) {
-        stroke("M144 335A56 10 0 0 0 256 335", Color.White, 6f)
+        stroke("M${200 - waist} 335A$waist 10 0 0 0 ${200 + waist} 335", Color.White, 6f)
         if (s.scene == Scene.FRONT) stroke("M200 345L191 367M200 345L210 365", Color.White, 4f)
     }
     if (s.book) {
@@ -168,6 +197,39 @@ private fun DrawScope.standing(s: Spec) {
         stroke("M172 476.5H228", Taller.Ink, 1.5f)
     }
     if (s.headBook) fill("M170 17H362V28H170Z", Color.White)
+}
+
+private fun DrawScope.standingWoman(s: Spec) {
+    floor(858f)
+    val back = s.scene == Scene.BACK
+    if (!back) fill("M160 80C152 130 150 168 160 196H240C250 168 248 130 240 80Z", Hair)
+    s.behind?.let { drawPath(svgPath(it), Taller.Tape.copy(alpha = .75f), style = Stroke(9f)) }
+    val skin = Brush.linearGradient(listOf(Skin, SkinShade), Offset(200f, 0f), Offset(340f, 0f))
+    fun half() {
+        drawPath(svgPath(ARM_W), skin)
+        drawPath(svgPath(HALF_W), skin)
+        fill(TOP_W, Cloth)
+        fill("M199 276H261L258 285H199Z", Band)
+        fill(SHORTS_W, Cloth)
+        fill("M199 345H247L250 354H199Z", Band)
+    }
+    half()
+    scale(-1f, 1f, Offset(200f, 0f)) { half() }
+    fill("M186 124C192 133 208 133 214 124V135C206 143 194 143 186 135Z", Crease.copy(alpha = .6f))
+    drawOval(Skin, Offset(165f, 30f), Size(70f, 94f))
+    if (back) {
+        // Pelo recogido: deja ver la nuca, que es donde empieza el talle.
+        fill("M163 80C160 12 240 12 237 80C237 106 226 120 200 120C174 120 163 106 163 80Z", Hair)
+        drawCircle(Hair, 19f, Offset(200f, 24f))
+        if (!s.cord) stroke("M200 190V270", Band, 3f)
+    } else {
+        fill("M161 92C152 12 248 12 239 92C238 66 226 50 206 46C190 60 170 66 161 92Z", Hair)
+        drawCircle(Hair, 3f, Offset(187f, 82f)); drawCircle(Hair, 3f, Offset(213f, 82f))
+        stroke("M190 103C196 109 204 109 210 103", Color(0xFFB0664F), 3.5f)
+        stroke("M151 252C162 268 186 268 197 254C214 268 238 268 249 252", Band, 3f)
+        drawOval(Color(0xFFC98E6C), Offset(197.5f, 322f), Size(5f, 8f))
+    }
+    props(s, 46)
 }
 
 private fun DrawScope.seated() {

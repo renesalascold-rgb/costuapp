@@ -5,7 +5,8 @@ import kotlin.math.max
 import kotlin.math.min
 
 /**
- * PANTALONES DE HOMBRE: con pinzas (pliegues en la cintura), recto, de resorte y bermuda
+ * PANTALONES con pretina o resorte. Hombre: con pinzas (pliegues en la cintura), recto, de resorte,
+ * bermuda y short. Mujer: tiro alto, palazzo y short
  *
  * Trazado PROPIO de Costup. No reproduce ningún libro: usa las proporciones habituales de sastrería
  * (cuartos de cadera y de cintura, gancho delantero ≈ 1/16 de cadera, gancho trasero ≈ 1/8) y ajusta
@@ -33,10 +34,17 @@ sealed class TrouserBlock(
     /** Holgura del delantero en la cadera (por cuarto). */
     private val frontEase: Double = 2.0,
     private val cut: Cut = Cut.TAILORED,
+    /** Termina arriba de la rodilla: cm de entrepierna, o 0 para 4 cm arriba de la rodilla. */
+    private val shortLeg: Double? = null,
+    /** Boca de la pierna como proporción de la cadera. null = se usa la medida de bajo. */
+    private val hemOfHip: Double? = null,
+    final override val gender: Gender = Gender.MEN,
 ) : PatternBlock {
 
-    /** TAILORED: bragueta y pretina. SHORT: igual, arriba de la rodilla. ELASTIC: se jala, con resorte. */
-    enum class Cut { TAILORED, SHORT, ELASTIC }
+    /** TAILORED: bragueta y pretina. ELASTIC: se jala, con resorte. */
+    enum class Cut { TAILORED, ELASTIC }
+
+    private val short get() = shortLeg != null
 
 
     data object TwoPleats : TrouserBlock(
@@ -72,14 +80,41 @@ sealed class TrouserBlock(
     data object Bermuda : TrouserBlock(
         "bermuda_pinza", "Bermuda con pinza",
         "Una pinza por lado, termina arriba de la rodilla.", Garment.BERMUDA,
-        pleats = listOf(4.0), firstPleatAt = 0.0, kneeIn = 0.45, kneeOut = 0.45, cut = Cut.SHORT,
+        pleats = listOf(4.0), firstPleatAt = 0.0, kneeIn = 0.45, kneeOut = 0.45, shortLeg = 0.0, hemOfHip = 0.62,
+    )
+
+    data object ShortMen : TrouserBlock(
+        "short_resorte_hombre", "Short de resorte",
+        "Sin cierre, con cordón. Para casa o deporte.", Garment.SHORT_MEN,
+        pleats = emptyList(), firstPleatAt = 0.0, kneeIn = 0.5, kneeOut = 0.5, frontEase = 2.5,
+        cut = Cut.ELASTIC, shortLeg = 18.0, hemOfHip = 0.66,
+    )
+
+    data object HighWaist : TrouserBlock(
+        "pantalon_tiro_alto", "Pantalón de tiro alto",
+        "Una pinza por lado, pierna recta y cintura ceñida.", Garment.HIGH_WAIST,
+        pleats = listOf(3.5), firstPleatAt = 0.0, kneeIn = 0.3, kneeOut = 0.3, frontEase = 1.5, gender = Gender.WOMEN,
+    )
+
+    data object Palazzo : TrouserBlock(
+        "palazzo_resorte", "Palazzo de resorte",
+        "Pierna muy amplia, sin cierre.", Garment.PALAZZO,
+        pleats = emptyList(), firstPleatAt = 0.0, kneeIn = 0.5, kneeOut = 0.5, frontEase = 2.0,
+        cut = Cut.ELASTIC, hemOfHip = 0.82, gender = Gender.WOMEN,
+    )
+
+    data object ShortWomen : TrouserBlock(
+        "short_resorte_mujer", "Short de resorte",
+        "Corto y suelto, sin cierre. Buen primer proyecto.", Garment.SHORT_WOMEN,
+        pleats = emptyList(), firstPleatAt = 0.0, kneeIn = 0.5, kneeOut = 0.5, frontEase = 2.0,
+        cut = Cut.ELASTIC, shortLeg = 9.0, hemOfHip = 0.68, gender = Gender.WOMEN,
     )
 
     override val method = "Trazado propio de Costup con proporciones de sastrería. Cose primero una prueba en manta."
 
     override val required = listOfNotNull(
         MeasurementKey.WAIST, MeasurementKey.HIP, MeasurementKey.BODY_RISE,
-        MeasurementKey.OUTSIDE_LEG, MeasurementKey.HEM.takeIf { cut != Cut.SHORT },
+        MeasurementKey.OUTSIDE_LEG, MeasurementKey.HEM.takeIf { hemOfHip == null },
     )
     override val checks = listOf(
         MeasurementKey.WAIST_TO_HIP, MeasurementKey.INSIDE_LEG, MeasurementKey.THIGH, MeasurementKey.KNEE,
@@ -100,12 +135,16 @@ sealed class TrouserBlock(
         val yTop = BAND
         val yCrotch = rise + RISE_EASE
         val bodyKnee = yCrotch + (fullLength - yCrotch) / 2 - 5.0
-        // La bermuda termina 4 cm arriba de la rodilla y su boca sale de la cadera, no de la medida de bajo.
-        val length = if (cut == Cut.SHORT) bodyKnee - 4.0 else fullLength
-        val hem = if (cut == Cut.SHORT) hip * 0.62 else m.getValue(MeasurementKey.HEM)
+        // La bermuda termina 4 cm arriba de la rodilla; los shorts, a los cm de entrepierna que diga el modelo.
+        val length = when {
+            shortLeg == null -> fullLength
+            shortLeg == 0.0 -> bodyKnee - 4.0
+            else -> min(yCrotch + shortLeg, bodyKnee - 4.0)
+        }
+        val hem = hemOfHip?.let { hip * it } ?: m.getValue(MeasurementKey.HEM)
         // Sin la medida de altura de cadera se usa 3/4 del tiro.
         val yHip = (m[MeasurementKey.WAIST_TO_HIP] ?: (rise * 0.75)).coerceIn(yTop + 6.0, yCrotch - 4.0)
-        val yKnee = if (cut == Cut.SHORT) yCrotch + (length - yCrotch) * 0.5 else bodyKnee
+        val yKnee = if (short) yCrotch + (length - yCrotch) * 0.5 else bodyKnee
 
         // ---------- Delantero ----------
         val quarterWaist = waist / 4 + WAIST_EASE / 4
@@ -118,7 +157,8 @@ sealed class TrouserBlock(
             warnings += "Con tu cintura y cadera, los pliegues se redujeron a %.1f cm por lado para que no sobre tela en la cadera.".format(total)
         }
         // Sin pliegues, el delantero toma hasta 2 cm de la cintura del trasero: así el costado queda menos curvo.
-        val shift = if (pleats.isEmpty() && !elastic) (hip / 4 + frontEase - 3.5 - quarterWaist).coerceIn(0.0, 2.0) else 0.0
+        val shift = if ((pleats.isEmpty() || gender == Gender.WOMEN) && !elastic)
+            (hip / 4 + frontEase - 3.5 - quarterWaist - total).coerceIn(0.0, 2.0) else 0.0
         // Con resorte la cintura abierta tiene que pasar por la parte más ancha del cuerpo.
         val girth = if (elastic) max(hip, waist) else hip
         val frontHip = if (elastic) girth / 4 + frontEase else max(hip / 4 + frontEase, quarterWaist + shift + total + 1.0)
@@ -133,10 +173,14 @@ sealed class TrouserBlock(
 
         val hemF = hem / 4 - 0.5
         val thighF = (frontHip + frontFork) / 2
-        fun knee(half: Double, thigh: Double, k: Double) = max(half, half + (thigh - half) * k)
-        val kneeInF = Pt(-knee(hemF, thighF, kneeIn), yKnee)
+        // Si el bajo es más ancho que el muslo, la pierna abre poco a poco.
+        fun knee(half: Double, thigh: Double, k: Double) = if (half > thigh) thigh + (half - thigh) * 0.5 else half + (thigh - half) * k
+        // En un short la entrepierna es casi recta: baja desde la punta del gancho sin entallar.
+        val tiny = shortLeg != null && shortLeg > 0.0
+        val lean = (shortLeg ?: 0.0) * 0.04
+        val kneeInF = Pt(if (tiny) tip.x + 0.1 + lean / 2 else -knee(hemF, thighF, kneeIn), yKnee)
         val kneeOutF = Pt(knee(hemF, thighF, kneeOut), yKnee)
-        val hemInF = Pt(-hemF, length)
+        val hemInF = Pt(if (tiny) tip.x + 0.2 + lean else -hemF, length)
         val hemOutF = Pt(hemF, length)
         val cfFork = Pt(xCf, yCrotch - frontFork * 1.15)
 
@@ -178,12 +222,12 @@ sealed class TrouserBlock(
             cutInstruction = "Cortar 2 en espejo",
             outline = frontOutline,
             darts = emptyList(),
-            grainStart = Pt(-4.0, yCrotch + if (cut == Cut.SHORT) 4.0 else 12.0),
-            grainEnd = Pt(-4.0, if (cut == Cut.SHORT) length - 4.0 else yKnee + 12.0),
+            grainStart = Pt(-4.0, yCrotch + if (short) 2.0 else 12.0),
+            grainEnd = Pt(-4.0, if (short) length - 1.5 else yKnee + 12.0),
             notches = listOfNotNull(
                 Notch(pocketTop), Notch(pocketEnd), Notch(kneeOutF), Notch(kneeInF), if (elastic) null else Notch(flyEnd),
             ),
-            labelAt = Pt(1.5, yCrotch + 4.0),
+            labelAt = Pt(1.5, yCrotch + if (short) -3.0 else 4.0),
             points = mapOf(
                 "cfWaist" to cfWaist, "sideWaist" to sideWaist, "sideHip" to sideHip, "tip" to tip,
                 "cfHip" to Pt(xCf, yHip), "kneeIn" to kneeInF, "kneeOut" to kneeOutF, "hemIn" to hemInF, "hemOut" to hemOutF,
@@ -204,9 +248,9 @@ sealed class TrouserBlock(
         val sideHipB = Pt(cbHip.x + backHip, yHip)
 
         val hemB = hem / 4 + 0.5
-        val kneeInB = Pt(kneeInF.x - 1.0, yKnee)
+        val kneeInB = Pt(if (tiny) xSeat - backFork + 0.4 + lean else kneeInF.x - 1.0, yKnee)
         val kneeOutB = Pt(kneeOutF.x + 1.0, yKnee)
-        val hemInB = Pt(-hemB, length)
+        val hemInB = Pt(if (tiny) xSeat - backFork + 0.8 + 2 * lean else -hemB, length)
         val hemOutB = Pt(hemB, length)
 
         // Pinzas traseras: absorben lo que sobra entre cadera y cintura.
@@ -265,13 +309,13 @@ sealed class TrouserBlock(
             cutInstruction = "Cortar 2 en espejo",
             outline = backOutline,
             darts = darts,
-            grainStart = Pt(-4.0, yCrotch + if (cut == Cut.SHORT) 4.0 else 12.0),
-            grainEnd = Pt(-4.0, if (cut == Cut.SHORT) length - 4.0 else yKnee + 12.0),
+            grainStart = Pt(-4.0, yCrotch + if (short) 2.0 else 12.0),
+            grainEnd = Pt(-4.0, if (short) length - 1.5 else yKnee + 12.0),
             notches = listOf(
                 Notch(pointAlong(backSideSegs, 2.5)), Notch(pointAlong(backSideSegs, 2.5 + POCKET_OPENING)),
                 Notch(kneeOutB, 2), Notch(kneeInB, 2),
             ),
-            labelAt = Pt(1.5, yCrotch + 4.0),
+            labelAt = Pt(1.5, yCrotch + if (short) -3.0 else 4.0),
             points = mapOf(
                 "cbWaist" to cbWaist, "sideWaist" to sideWaistB, "cbHip" to cbHip, "sideHip" to sideHipB,
                 "tip" to tipB, "kneeIn" to kneeInB, "kneeOut" to kneeOutB, "hemIn" to hemInB, "hemOut" to hemOutB,
@@ -413,11 +457,11 @@ sealed class TrouserBlock(
             val c = around(min(rise + RISE_EASE + 4.0, hemY - 1.0))
             if (c < it + 5.0) out += "En el muslo el molde mide %.1f cm y tu muslo %.1f cm. Va a quedar justo.".format(c, it)
         }
-        if (cut != Cut.SHORT) m[MeasurementKey.KNEE]?.let {
+        if (!short) m[MeasurementKey.KNEE]?.let {
             val c = around(front.points.getValue("kneeIn").y)
             if (c < it + 5.0) out += "En la rodilla el molde mide %.1f cm y tu rodilla %.1f cm. Usa un bajo más ancho.".format(c, it)
         }
-        if (pleats.isNotEmpty() && cut == Cut.TAILORED && m.getValue(MeasurementKey.HEM) < 40.0) out += "El bajo es angosto para este estilo. Las piernas anchas suelen llevar de 48 a 56 cm de contorno."
+        if (gender == Gender.MEN && pleats.isNotEmpty() && hemOfHip == null && m.getValue(MeasurementKey.HEM) < 40.0) out += "El bajo es angosto para este estilo. Las piernas anchas suelen llevar de 48 a 56 cm de contorno."
         if (cut != Cut.ELASTIC && m.getValue(MeasurementKey.WAIST) > m.getValue(MeasurementKey.HIP)) out += "Tu cintura es mayor que tu cadera. Prueba primero en manta: puede hacer falta abrir el centro delantero."
         return out
     }

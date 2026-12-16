@@ -86,7 +86,7 @@ sealed class ShirtBlock(
         val midB = Pt(min(tipB.x - 0.8, backW - 2.0), yScye * 0.6)
         val sideHemB = Pt(backW + flare, yHem - tail)
         val nape = Pt(0.0, 0.0)
-        val backNeck = CubicSeg(nape, Pt(neckW * 0.55, 0.0), Pt(neckW * 0.95, -0.7), snpB)
+        val backNeck = CubicSeg(nape, Pt(neckW * 0.5, 0.0), Pt(neckW * 0.82, -1.0), snpB)
         val armB = armhole(tipB, slopeB, midB, sideB, 0.6)
 
         // ---------- Delantero ----------
