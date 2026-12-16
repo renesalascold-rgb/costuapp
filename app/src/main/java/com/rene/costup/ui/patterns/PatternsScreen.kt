@@ -6,6 +6,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -194,7 +195,7 @@ fun PatternsScreen(app: AppContainer, onMeasure: (Long, String) -> Unit) {
                         "Medir lo que falta",
                     ) { onMeasure(profile!!.id, guideId) }
                     is DraftState.Ready -> {
-                        PatternPreview(state.pieces, Modifier.fillMaxWidth().height(440.dp))
+                        PatternPreview(state.pieces, Modifier.fillMaxWidth())
                         Text(
                             "Pellizca para acercar. Cada cuadro mide 10 cm. Línea continua: corte; punteada: costura.",
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -308,6 +309,8 @@ fun PatternPreview(pieces: List<RenderPiece>, modifier: Modifier = Modifier) {
 
     Box(
         modifier
+            // La altura sigue la proporción de las piezas, sin dejar huecos.
+            .aspectRatio((bounds.width / bounds.height).toFloat().coerceIn(0.7f, 1.3f))
             .clip(MaterialTheme.shapes.medium)
             .border(1.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.medium)
             .background(Taller.Paper)
