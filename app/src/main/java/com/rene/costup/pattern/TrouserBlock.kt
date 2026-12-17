@@ -5,8 +5,8 @@ import kotlin.math.max
 import kotlin.math.min
 
 /**
- * PANTALONES con pretina o resorte. Hombre: con pinzas (pliegues en la cintura), recto, de resorte,
- * bermuda y short. Mujer: tiro alto, palazzo y short
+ * PANTALONES con pretina o resorte. Hombre: con pinzas (pliegues en la cintura), recto, cargo, de
+ * resorte, jogger, bermuda, short y bóxer. Mujer: tiro alto, acampanado, culotte, palazzo y short.
  *
  * Trazado PROPIO de Costup. No reproduce ningún libro: usa las proporciones habituales de sastrería
  * (cuartos de cadera y de cintura, gancho delantero ≈ 1/16 de cadera, gancho trasero ≈ 1/8) y ajusta
@@ -21,7 +21,6 @@ sealed class TrouserBlock(
     final override val id: String,
     final override val name: String,
     final override val summary: String,
-    final override val garment: Garment,
     /** Profundidad de cada pliegue, del centro hacia el costado. */
     private val pleats: List<Double>,
     /** Distancia de la raya al primer pliegue. */
@@ -38,8 +37,16 @@ sealed class TrouserBlock(
     private val shortLeg: Double? = null,
     /** Boca de la pierna como proporción de la cadera. null = se usa la medida de bajo. */
     private val hemOfHip: Double? = null,
+    /** Rodilla como proporción de la cadera, para piernas que cierran ahí y luego abren. */
+    private val kneeOfHip: Double? = null,
+    /** Termina entre la rodilla y el tobillo: 0 = rodilla, 1 = largo completo. */
+    private val crop: Double? = null,
+    /** Los pliegues del delantero se cosen como pinza. */
+    private val sewn: Boolean = false,
     final override val gender: Gender = Gender.MEN,
 ) : PatternBlock {
+
+    final override val type = GarmentType.TROUSERS
 
     /** TAILORED: bragueta y pretina. ELASTIC: se jala, con resorte. */
     enum class Cut { TAILORED, ELASTIC }
@@ -49,63 +56,96 @@ sealed class TrouserBlock(
 
     data object TwoPleats : TrouserBlock(
         "pantalon_dos_pinzas", "Pantalón de dos pinzas",
-        "Pierna ancha y recta, dos pinzas por lado.", Garment.PLEATED_TWO,
+        "Pierna ancha y recta, dos pinzas por lado.",
         pleats = listOf(4.0, 3.0), firstPleatAt = 0.0, kneeIn = 0.15, kneeOut = 0.15, barrel = false,
     )
 
     data object OnePleat : TrouserBlock(
         "pantalon_una_pinza", "Pantalón de una pinza",
-        "Raya marcada y pierna que cierra un poco.", Garment.PLEATED_ONE,
+        "Raya marcada y pierna que cierra un poco.",
         pleats = listOf(4.5), firstPleatAt = 0.0, kneeIn = 0.4, kneeOut = 0.4, barrel = false,
     )
 
     data object Barrel : TrouserBlock(
         "pantalon_barril", "Pantalón barril",
-        "Pliegue profundo al costado y pierna curva.", Garment.BARREL,
+        "Pliegue profundo al costado y pierna curva.",
         pleats = listOf(8.0), firstPleatAt = 3.5, kneeIn = 0.4, kneeOut = 1.3, barrel = true,
     )
 
     data object Straight : TrouserBlock(
         "pantalon_recto", "Pantalón recto",
-        "Frente liso, sin pinzas. Para vestir o diario.", Garment.STRAIGHT,
+        "Frente liso, sin pinzas. Para vestir o diario.",
         pleats = emptyList(), firstPleatAt = 0.0, kneeIn = 0.25, kneeOut = 0.25, frontEase = 1.0,
     )
 
     data object Elastic : TrouserBlock(
         "pantalon_resorte", "Pantalón de resorte",
-        "Sin cierre, con resorte y cordón. El más fácil.", Garment.ELASTIC,
+        "Sin cierre, con resorte y cordón. El más fácil.",
         pleats = emptyList(), firstPleatAt = 0.0, kneeIn = 0.35, kneeOut = 0.35, frontEase = 2.5, cut = Cut.ELASTIC,
     )
 
     data object Bermuda : TrouserBlock(
         "bermuda_pinza", "Bermuda con pinza",
-        "Una pinza por lado, termina arriba de la rodilla.", Garment.BERMUDA,
+        "Una pinza por lado, termina arriba de la rodilla.",
         pleats = listOf(4.0), firstPleatAt = 0.0, kneeIn = 0.45, kneeOut = 0.45, shortLeg = 0.0, hemOfHip = 0.62,
     )
 
     data object ShortMen : TrouserBlock(
         "short_resorte_hombre", "Short de resorte",
-        "Sin cierre, con cordón. Para casa o deporte.", Garment.SHORT_MEN,
+        "Sin cierre, con cordón. Para casa o deporte.",
         pleats = emptyList(), firstPleatAt = 0.0, kneeIn = 0.5, kneeOut = 0.5, frontEase = 2.5,
         cut = Cut.ELASTIC, shortLeg = 18.0, hemOfHip = 0.66,
     )
 
+    data object Cargo : TrouserBlock(
+        "pantalon_cargo", "Pantalón cargo",
+        "Holgado, con bolsillos de tapa en las piernas.",
+        pleats = emptyList(), firstPleatAt = 0.0, kneeIn = 0.35, kneeOut = 0.35, frontEase = 2.5,
+    )
+
+    data object Jogger : TrouserBlock(
+        "jogger", "Jogger",
+        "De resorte, cierra en el tobillo con puño de rib.",
+        pleats = emptyList(), firstPleatAt = 0.0, kneeIn = 0.5, kneeOut = 0.5, frontEase = 2.5, cut = Cut.ELASTIC, hemOfHip = 0.36,
+    )
+
+    data object Boxer : TrouserBlock(
+        "boxer_tela", "Bóxer de tela",
+        "Corto, suelto y con resorte. Sale con poca tela.",
+        pleats = emptyList(), firstPleatAt = 0.0, kneeIn = 0.5, kneeOut = 0.5, frontEase = 2.0,
+        cut = Cut.ELASTIC, shortLeg = 6.0, hemOfHip = 0.64,
+    )
+
+    data object Flared : TrouserBlock(
+        "pantalon_acampanado", "Pantalón acampanado",
+        "Ceñido hasta la rodilla y abierto abajo.",
+        pleats = listOf(2.5), firstPleatAt = 1.0, kneeIn = 0.0, kneeOut = 0.0, frontEase = 0.5,
+        hemOfHip = 0.64, kneeOfHip = 0.44, sewn = true, gender = Gender.WOMEN,
+    )
+
+    data object Culotte : TrouserBlock(
+        "pantalon_culotte", "Pantalón culotte",
+        "Pierna amplia a media pantorrilla, con una pinza por lado.",
+        pleats = listOf(4.0), firstPleatAt = 0.0, kneeIn = 0.5, kneeOut = 0.5, frontEase = 2.0,
+        hemOfHip = 0.8, crop = 0.45, gender = Gender.WOMEN,
+    )
+
     data object HighWaist : TrouserBlock(
         "pantalon_tiro_alto", "Pantalón de tiro alto",
-        "Una pinza por lado, pierna recta y cintura ceñida.", Garment.HIGH_WAIST,
+        "Una pinza por lado, pierna recta y cintura ceñida.",
         pleats = listOf(3.5), firstPleatAt = 0.0, kneeIn = 0.3, kneeOut = 0.3, frontEase = 1.5, gender = Gender.WOMEN,
     )
 
     data object Palazzo : TrouserBlock(
         "palazzo_resorte", "Palazzo de resorte",
-        "Pierna muy amplia, sin cierre.", Garment.PALAZZO,
+        "Pierna muy amplia, sin cierre.",
         pleats = emptyList(), firstPleatAt = 0.0, kneeIn = 0.5, kneeOut = 0.5, frontEase = 2.0,
         cut = Cut.ELASTIC, hemOfHip = 0.82, gender = Gender.WOMEN,
     )
 
     data object ShortWomen : TrouserBlock(
         "short_resorte_mujer", "Short de resorte",
-        "Corto y suelto, sin cierre. Buen primer proyecto.", Garment.SHORT_WOMEN,
+        "Corto y suelto, sin cierre. Buen primer proyecto.",
         pleats = emptyList(), firstPleatAt = 0.0, kneeIn = 0.5, kneeOut = 0.5, frontEase = 2.0,
         cut = Cut.ELASTIC, shortLeg = 9.0, hemOfHip = 0.68, gender = Gender.WOMEN,
     )
@@ -121,8 +161,7 @@ sealed class TrouserBlock(
     )
 
     override fun draft(m: Measurements): DraftResult {
-        val missing = required.filter { m[it] == null }
-        if (missing.isNotEmpty()) throw MissingMeasurementException(missing)
+        require(m)
         val warnings = mutableListOf<String>()
 
         val waist = m.getValue(MeasurementKey.WAIST)
@@ -137,6 +176,8 @@ sealed class TrouserBlock(
         val bodyKnee = yCrotch + (fullLength - yCrotch) / 2 - 5.0
         // La bermuda termina 4 cm arriba de la rodilla; los shorts, a los cm de entrepierna que diga el modelo.
         val length = when {
+            crop != null -> bodyKnee + (fullLength - bodyKnee) * crop
+            this == Jogger -> fullLength - ANKLE_RIB + 3.0        // el puño de rib completa el largo y ablusa un poco
             shortLeg == null -> fullLength
             shortLeg == 0.0 -> bodyKnee - 4.0
             else -> min(yCrotch + shortLeg, bodyKnee - 4.0)
@@ -144,7 +185,7 @@ sealed class TrouserBlock(
         val hem = hemOfHip?.let { hip * it } ?: m.getValue(MeasurementKey.HEM)
         // Sin la medida de altura de cadera se usa 3/4 del tiro.
         val yHip = (m[MeasurementKey.WAIST_TO_HIP] ?: (rise * 0.75)).coerceIn(yTop + 6.0, yCrotch - 4.0)
-        val yKnee = if (short) yCrotch + (length - yCrotch) * 0.5 else bodyKnee
+        val yKnee = if (short) yCrotch + (length - yCrotch) * 0.5 else if (kneeOfHip != null) bodyKnee - 3.0 else bodyKnee
 
         // ---------- Delantero ----------
         val quarterWaist = waist / 4 + WAIST_EASE / 4
@@ -178,8 +219,10 @@ sealed class TrouserBlock(
         // En un short la entrepierna es casi recta: baja desde la punta del gancho sin entallar.
         val tiny = shortLeg != null && shortLeg > 0.0
         val lean = (shortLeg ?: 0.0) * 0.04
-        val kneeInF = Pt(if (tiny) tip.x + 0.1 + lean / 2 else -knee(hemF, thighF, kneeIn), yKnee)
-        val kneeOutF = Pt(knee(hemF, thighF, kneeOut), yKnee)
+        // Rodilla fija: la trasera mide 2 cm más que la delantera.
+        val fixed = kneeOfHip?.let { (max(hip * it, (m[MeasurementKey.KNEE] ?: 0.0) + 5.5) - 2.0) / 4 }
+        val kneeInF = Pt(if (tiny) tip.x + 0.1 + lean / 2 else -(fixed ?: knee(hemF, thighF, kneeIn)), yKnee)
+        val kneeOutF = Pt(fixed ?: knee(hemF, thighF, kneeOut), yKnee)
         val hemInF = Pt(if (tiny) tip.x + 0.2 + lean else -hemF, length)
         val hemOutF = Pt(hemF, length)
         val cfFork = Pt(xCf, yCrotch - frontFork * 1.15)
@@ -221,7 +264,7 @@ sealed class TrouserBlock(
             name = "Delantero",
             cutInstruction = "Cortar 2 en espejo",
             outline = frontOutline,
-            darts = emptyList(),
+            darts = if (sewn) pleatMarks.map { Dart(it.from, lerp(it.from, it.to, 0.5) + Pt(0.0, 9.0), it.to) } else emptyList(),
             grainStart = Pt(-4.0, yCrotch + if (short) 2.0 else 12.0),
             grainEnd = Pt(-4.0, if (short) length - 1.5 else yKnee + 12.0),
             notches = listOfNotNull(
@@ -232,9 +275,9 @@ sealed class TrouserBlock(
                 "cfWaist" to cfWaist, "sideWaist" to sideWaist, "sideHip" to sideHip, "tip" to tip,
                 "cfHip" to Pt(xCf, yHip), "kneeIn" to kneeInF, "kneeOut" to kneeOutF, "hemIn" to hemInF, "hemOut" to hemOutF,
             ),
-            pleats = pleatMarks,
-            guides = if (elastic) emptyList() else listOf(Guide(listOf(Pt(0.0, yTop + 9.0), Pt(0.0, length)), "Raya")),
-            allowances = mapOf(4 to HEM_ALLOWANCE),
+            pleats = if (sewn) emptyList() else pleatMarks,
+            guides = (if (elastic) emptyList() else listOf(Guide(listOf(Pt(0.0, yTop + 9.0), Pt(0.0, length)), "Raya"))) + cargoGuide(frontSide, yCrotch),
+            allowances = mapOf(4 to hemAllowance),
         )
 
         // ---------- Trasero ----------
@@ -320,16 +363,32 @@ sealed class TrouserBlock(
                 "cbWaist" to cbWaist, "sideWaist" to sideWaistB, "cbHip" to cbHip, "sideHip" to sideHipB,
                 "tip" to tipB, "kneeIn" to kneeInB, "kneeOut" to kneeOutB, "hemIn" to hemInB, "hemOut" to hemOutB,
             ),
-            guides = if (elastic) emptyList() else listOf(Guide(listOf(Pt(0.0, yCrotch + 4.0), Pt(0.0, length)), "Raya")),
-            allowances = mapOf(4 to HEM_ALLOWANCE),
+            guides = (if (elastic) emptyList() else listOf(Guide(listOf(Pt(0.0, yCrotch + 4.0), Pt(0.0, length)), "Raya"))) + cargoGuide(backSideSegs, yCrotch),
+            allowances = mapOf(4 to hemAllowance),
         )
 
         val flyLen = cfFork.y - yTop
         val band = waistband(frontWaist - total, backFinished, elastic)
-        val pieces = if (elastic) listOf(front, back, band, pocketBag())
-        else listOf(front, back, band, flyFacing(flyLen), flyShield(flyLen), pocketBag())
+        val pieces = mutableListOf(front, back, band)
+        if (!elastic) { pieces += flyFacing(flyLen); pieces += flyShield(flyLen) }
+        if (this != Boxer) pieces += pocketBag()
+        if (this == Cargo) {
+            pieces += Parts.pocket(2, CARGO_W, 21.0, "Bolsillo cargo")
+            pieces += Parts.flap(2, CARGO_W + 0.6, 7.0)
+            warnings += "Pega cada bolsillo cargo cuando ya esté cosido el costado: va centrado sobre esa costura, desde la línea marcada."
+        }
+        if (this == Jogger) pieces += Parts.strip("Puño de rib", "Cortar 2 en rib. Doblar a lo largo", 2 * ANKLE_RIB, hem * 0.7, mapOf(Fabric.RIB to 2), fold = true)
         if (elastic) warnings += "Corta el resorte de %.0f cm (tu cintura menos 10 %%) y pruébatelo antes de cerrarlo.".format(waist * 0.9)
         return DraftResult(pieces, warnings + checks(m, front, back, length))
+    }
+
+    private val hemAllowance get() = when (this) { Jogger -> 1.0; Boxer -> 2.5; else -> HEM_ALLOWANCE }
+
+    /** Dónde va la orilla de arriba del bolsillo cargo. */
+    private fun cargoGuide(side: List<Seg>, yCrotch: Double): List<Guide> {
+        if (this != Cargo) return emptyList()
+        val p = pointAlong(side, yCrotch + 13.0 - BAND)
+        return listOf(Guide(listOf(Pt(p.x - CARGO_W / 2, p.y), p), "Bolsillo cargo"))
     }
 
     // ---------- Curvas ----------
@@ -363,11 +422,6 @@ sealed class TrouserBlock(
 
     // ---------- Piezas chicas ----------
 
-    private fun rect(w: Double, h: Double): List<Seg> {
-        val a = Pt(0.0, 0.0); val b = Pt(w, 0.0); val c = Pt(w, h); val d = Pt(0.0, h)
-        return listOf(LineSeg(a, b), LineSeg(b, c), LineSeg(c, d), LineSeg(d, a))
-    }
-
     /** Media pretina: [front] + [back] es media cintura terminada. Con resorte no lleva cruce. */
     private fun waistband(front: Double, back: Double, elastic: Boolean): Piece {
         val half = front + back
@@ -377,7 +431,7 @@ sealed class TrouserBlock(
         return Piece(
             name = "Pretina",
             cutInstruction = if (elastic) "Cortar 2. Se unen adelante y atrás" else "Cortar 2. Se une atrás",
-            outline = rect(w, len),
+            outline = Parts.rect(w, len),
             darts = emptyList(),
             grainStart = Pt(w * 0.25, 12.0), grainEnd = Pt(w * 0.25, len - 12.0),
             notches = listOfNotNull(if (elastic) null else Notch(Pt(0.0, lap)), Notch(Pt(0.0, lap + front))),
@@ -387,7 +441,7 @@ sealed class TrouserBlock(
                 Guide(listOf(Pt(w / 2, 0.0), Pt(w / 2, len)), "Doblez"),
                 if (elastic) null else Guide(listOf(Pt(0.0, lap), Pt(w, lap)), "Centro"),
             ),
-            marks = if (elastic) listOf(Mark(Pt(w * 0.75, 2.5), "Ojal del cordón")) else emptyList(),
+            marks = if (elastic && this != Boxer) listOf(Mark(Pt(w * 0.75, 2.5), "Ojal del cordón")) else emptyList(),
             cuts = if (elastic) mapOf(Fabric.MAIN to 2) else mapOf(Fabric.MAIN to 2, Fabric.INTERFACING to 2),
             allowances = if (elastic) emptyMap() else mapOf(2 to 3.0), // margen extra atrás para poder ajustar la cintura
         )
@@ -412,7 +466,7 @@ sealed class TrouserBlock(
         return Piece(
             name = "Aletilla",
             cutInstruction = "Cortar 1. Doblar a lo largo",
-            outline = rect(w, len + 1.0),
+            outline = Parts.rect(w, len + 1.0),
             darts = emptyList(),
             grainStart = Pt(1.2, 2.0), grainEnd = Pt(1.2, len - 2.0),
             notches = emptyList(), labelAt = Pt(1.8, 5.0), points = emptyMap(),
@@ -475,6 +529,8 @@ sealed class TrouserBlock(
         const val UNDERLAP = 4.0
         const val POCKET_OPENING = 16.0
         const val HEM_ALLOWANCE = 4.0
+        private const val CARGO_W = 18.0
+        private const val ANKLE_RIB = 7.0
 
         /** Ancho de un contorno a la altura [y]. */
         fun widthAtY(poly: List<Pt>, y: Double): Double = AldrichTrouserBlock.widthAtY(poly, y)

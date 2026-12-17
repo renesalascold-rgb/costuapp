@@ -11,6 +11,7 @@ import com.rene.costup.pattern.PdfLayout
 import com.rene.costup.pattern.Pt
 import com.rene.costup.pattern.RenderPiece
 import com.rene.costup.pattern.RenderPrep
+import com.rene.costup.ui.measure.oneDecimal
 import kotlin.math.ceil
 import kotlin.math.hypot
 import kotlin.math.min
@@ -33,8 +34,15 @@ object PdfExporter {
         return PdfLayout.withoutBlankPages(PdfLayout.plan(b.maxX + 1.0, b.maxY + 1.0), arranged)
     }
 
-    /** Cuántas hojas Carta ocupa. */
-    fun letterPages(pieces: List<RenderPiece>): Int = plan(arranged(pieces)).pages.size
+    /** Cuántas hojas Carta ocupan las piezas de papel. */
+    fun letterPages(pieces: List<RenderPiece>): Int = if (pieces.isEmpty()) 0 else plan(arranged(pieces)).pages.size
+
+    /** Las tiras no se imprimen: van en el encabezado con su medida, para trazarlas con regla. */
+    fun stripLines(strips: List<RenderPiece>): List<String> =
+        if (strips.isEmpty()) emptyList()
+        else listOf("", "Con regla, directo en la tela (cm):") + strips.map { "${it.name}: ${sizeOf(it)} (${it.cuts.values.max()})" }
+
+    fun sizeOf(p: RenderPiece): String = p.stripSize.let { (w, h) -> "${oneDecimal(w)} × ${oneDecimal(h)}" }
 
     fun export(context: Context, uri: Uri, pieces: List<RenderPiece>, title: String, subtitle: String, mode: PaperMode) {
         val arranged = arranged(pieces)

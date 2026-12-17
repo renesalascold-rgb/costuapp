@@ -97,6 +97,7 @@ private val womenSpecs = mapOf(
     "pecho" to ring(200, 240, 68, 14, box(60, 120, 280, 250)),
     "cuello" to ring(200, 143, 18, 5, box(90, 30, 220, 210)),
     "brazo" to ring(285, 258, 21, 7, box(190, 160, 180, 190)),
+    "manga" to Spec(box(160, 140, 240, 340), tape = "M279 180C299 205 308 300 322 360C330 395 335 425 338 448"),
 )
 
 private val womenOnly = setOf("largo_falda", "talle_delantero", "altura_busto", "separacion_busto")

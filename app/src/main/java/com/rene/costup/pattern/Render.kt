@@ -22,7 +22,12 @@ data class RenderPiece(
     val marks: List<Mark> = emptyList(),
     val cuts: Map<Fabric, Int> = mapOf(Fabric.MAIN to 2),
     val onFold: Boolean = false,
+    val strip: Boolean = false,
+    val bias: Boolean = false,
 ) {
+    /** Medida de corte de una tira, con margen y ya abierta si va al doblez: ancho × largo en cm. */
+    val stripSize: Pair<Double, Double> get() = bounds.width * (if (onFold) 2 else 1) to bounds.height
+
     fun translate(dx: Double, dy: Double): RenderPiece {
         val d = Pt(dx, dy)
         fun List<Pt>.t() = map { it + d }
@@ -79,8 +84,13 @@ object RenderPrep {
             marks = piece.marks,
             cuts = piece.cuts,
             onFold = piece.onFold,
+            strip = piece.strip,
+            bias = piece.bias,
         )
     }
+
+    /** Lo que sí se imprime. Si el diseño es puro rectángulo, no hay nada que imprimir. */
+    fun printable(pieces: List<RenderPiece>) = pieces.filter { !it.strip }
 
     /**
      * Coloca las piezas una al lado de otra (en horizontal) separadas [gapCm], empezando en (left, top).
@@ -226,6 +236,7 @@ object FabricCalculator {
      */
     fun estimate(pieces: List<Pair<RenderPiece, Int>>, fabricWidthCm: Double, extraPercent: Double): Result {
         val usable = fabricWidthCm - 2.0 // se descuenta 1 cm por cada orillo
+        if (pieces.any { it.first.bias }) return bias(pieces, usable, extraPercent)
         val maxW = pieces.maxOf { it.first.bounds.width }
         // Opción A: tela doblada a lo largo (se cortan 2 piezas a la vez en espejo).
         val foldedW = usable / 2.0
@@ -247,10 +258,30 @@ object FabricCalculator {
         return Result(total, folded, true, "Calculado $how, con las piezas a hilo y ${extraPercent.toInt()} % extra.")
     }
 
+    /** Molde al sesgo: la tela va en una sola capa y cada pieza, ya abierta, se gira 45°. */
+    private fun bias(pieces: List<Pair<RenderPiece, Int>>, usable: Double, extraPercent: Double): Result {
+        val rects = pieces.flatMap { (p, n) ->
+            if (!p.bias) List(n) { p.bounds.width to p.bounds.height }
+            else {
+                val whole = if (p.onFold) p.cutLine + p.cutLine.map { Pt(-it.x, it.y) } else p.cutLine
+                val b = Bounds.of(whole.map { Pt((it.x - it.y) * DIAGONAL, (it.x + it.y) * DIAGONAL) })
+                List(if (p.onFold) (n + 1) / 2 else n) { b.width to b.height }
+            }
+        }
+        if (rects.any { it.first > usable }) return Result(0.0, false, false, "Al sesgo no cabe en este ancho. Usa una tela más ancha o corta al hilo.")
+        val total = shelfLength(rects, usable) * (1 + extraPercent / 100.0)
+        return Result(total, false, true, "Calculado en una sola capa, con las piezas al sesgo y ${extraPercent.toInt()} % extra.")
+    }
+
+    private const val DIAGONAL = 0.70710678118
+
+    private fun shelfLength(items: List<Pair<RenderPiece, Int>>, width: Double): Double =
+        shelfLength(items.flatMap { (p, n) -> List(n) { p.bounds.width to p.bounds.height } }, width)
+
     /** Acomoda rectángulos en "repisas": de izquierda a derecha y, si no caben, una fila nueva. */
-    private fun shelfLength(items: List<Pair<RenderPiece, Int>>, width: Double): Double {
-        val rects = items.flatMap { (p, n) -> List(n) { p.bounds.width to p.bounds.height } }
-            .sortedByDescending { it.second }
+    @JvmName("shelfOfRects")
+    private fun shelfLength(items: List<Pair<Double, Double>>, width: Double): Double {
+        val rects = items.sortedByDescending { it.second }
         var total = 0.0
         var rowW = 0.0
         var rowH = 0.0

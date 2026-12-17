@@ -18,12 +18,8 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -58,7 +54,11 @@ import com.rene.costup.pattern.MeasurementReview
 import com.rene.costup.pattern.MeasurementValidator
 import com.rene.costup.pattern.MeasurementValidator.FieldResult
 import com.rene.costup.pattern.Measurements
+import com.rene.costup.ui.common.ActionBar
+import com.rene.costup.ui.common.BigButton
 import com.rene.costup.ui.common.CostupTopBar
+import com.rene.costup.ui.common.QuietButton
+import com.rene.costup.ui.common.StitchProgress
 import com.rene.costup.ui.theme.Taller
 import kotlin.math.abs
 
@@ -67,7 +67,7 @@ enum class MeasureRoute(val id: String, val label: String, val gender: Gender, v
     TROUSERS("pantalon", "Pantalón", Gender.MEN, listOf(WAIST, HIP, WAIST_TO_HIP, THIGH, KNEE, OUTSIDE_LEG, INSIDE_LEG, BODY_RISE, HEM)),
     VEST("chaleco", "Chaleco", Gender.MEN, listOf(CHEST, WAIST, BACK_LENGTH, SHOULDERS, NECK)),
     SHIRT("camisa", "Camisa", Gender.MEN, listOf(NECK, SHOULDERS, CHEST, WAIST, HIP, SLEEVE, ARM, SHIRT_LENGTH)),
-    DRESS("vestido", "Vestido y blusa", Gender.WOMEN, listOf(CHEST, WAIST, HIP, WAIST_TO_HIP, SHOULDERS, BACK_LENGTH, FRONT_LENGTH, BUST_HEIGHT, BUST_SPAN, NECK, ARM, SKIRT_LENGTH)),
+    DRESS("vestido", "Vestido y blusa", Gender.WOMEN, listOf(CHEST, WAIST, HIP, WAIST_TO_HIP, SHOULDERS, BACK_LENGTH, FRONT_LENGTH, BUST_HEIGHT, BUST_SPAN, NECK, ARM, SLEEVE, SKIRT_LENGTH)),
     SKIRT("falda", "Falda", Gender.WOMEN, listOf(WAIST, HIP, WAIST_TO_HIP, SKIRT_LENGTH)),
     TROUSERS_W("pantalon_mujer", "Pantalón", Gender.WOMEN, listOf(WAIST, HIP, WAIST_TO_HIP, THIGH, KNEE, OUTSIDE_LEG, INSIDE_LEG, BODY_RISE, HEM));
 
@@ -97,8 +97,12 @@ fun MeasureGuideScreen(
     onClose: () -> Unit,
     onFinish: () -> Unit,
 ) {
-    var step by rememberSaveable { mutableIntStateOf(0) }
     val last = route.keys.size + 1
+    // Si ya hay medidas de esta prenda, la guía abre en la primera que falta.
+    var step by rememberSaveable {
+        val missing = route.keys.indexOfFirst { texts[it].isNullOrBlank() }
+        mutableIntStateOf(if (route.keys.all { texts[it].isNullOrBlank() }) 0 else if (missing < 0) last else missing + 1)
+    }
     val scroll = rememberScrollState()
     val focus = LocalFocusManager.current
     // Al cambiar de medida se cierra el teclado para que se vea la figura.
@@ -108,12 +112,7 @@ fun MeasureGuideScreen(
 
     Column(Modifier.fillMaxSize().imePadding()) {
         CostupTopBar("Medidas para ${route.label.lowercase()}", onBack = onClose)
-        LinearProgressIndicator(
-            progress = { step / last.toFloat() },
-            modifier = Modifier.fillMaxWidth().height(6.dp).semantics { contentDescription = "Paso ${step + 1} de ${last + 1}" },
-            color = Taller.Tape, trackColor = MaterialTheme.colorScheme.surfaceContainer,
-            gapSize = 0.dp, drawStopIndicator = {},
-        )
+        StitchProgress(step, last, Modifier.padding(horizontal = 16.dp, vertical = 6.dp), height = 5.dp)
         Column(Modifier.weight(1f).verticalScroll(scroll)) {
             if (step == last) {
                 Summary(route, texts) { step = route.keys.indexOf(it) + 1 }
@@ -131,20 +130,17 @@ fun MeasureGuideScreen(
                 }
             }
         }
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         // Los campos quedan fijos aquí abajo: siempre a la vista, también con el teclado abierto.
-        if (key != null) Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 10.dp)) {
-            androidx.compose.runtime.key(key) { Takes(key, texts[key].orEmpty(), onNext = { step++ }) { onValue(key, it) } }
-        }
-        Row(Modifier.fillMaxWidth().padding(16.dp, 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            if (step > 0) OutlinedButton(onClick = { step-- }, Modifier.weight(1f).heightIn(min = 52.dp)) { Text("Anterior") }
-            Button(
-                onClick = { if (step == last) onFinish() else step++ },
-                Modifier.weight(2f).heightIn(min = 52.dp),
-                colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.onSurface, MaterialTheme.colorScheme.surface),
-            ) {
-                Text(when (step) { 0 -> "Empezar a medir"; last -> "Guardar medidas"; last - 1 -> "Ver resumen"; else -> "Siguiente" })
+        ActionBar(above = {
+            if (key != null) Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 10.dp)) {
+                androidx.compose.runtime.key(key) { Takes(key, texts[key].orEmpty(), onNext = { step++ }) { onValue(key, it) } }
             }
+        }) {
+            if (step > 0) QuietButton("Anterior", { step-- }, Modifier.weight(1f))
+            BigButton(
+                when (step) { 0 -> "Empezar a medir"; last -> "Guardar medidas"; last - 1 -> "Ver resumen"; else -> "Siguiente" },
+                { if (step == last) onFinish() else step++ }, Modifier.weight(1.7f),
+            )
         }
     }
 }

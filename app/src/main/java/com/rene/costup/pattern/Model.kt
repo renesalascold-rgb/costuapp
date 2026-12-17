@@ -87,6 +87,10 @@ data class Piece(
     val allowances: Map<Int, Double> = emptyMap(),
     /** La pieza es media prenda: se corta poniendo su orilla sobre el doblez de la tela. */
     val onFold: Boolean = false,
+    /** Tira o rectángulo que se traza con regla directo en la tela: no gasta hojas al imprimir. */
+    val strip: Boolean = false,
+    /** Se corta al sesgo: la flecha del hilo va a 45° y la pieza se abre completa, sin doblar la tela. */
+    val bias: Boolean = false,
 )
 
 data class DraftResult(
@@ -105,8 +109,8 @@ interface PatternBlock {
     val name: String
     /** Una línea que describe la prenda en la galería de moldes. */
     val summary: String
-    /** Dibujo de la prenda en la galería. */
-    val garment: Garment
+    /** Grupo de la galería en el que aparece. */
+    val type: GarmentType
     /** Método de trazado y fuente. */
     val method: String
     /** En qué sección de la galería aparece. */
@@ -120,22 +124,12 @@ interface PatternBlock {
 
 enum class Gender(val label: String) { WOMEN("Mujer"), MEN("Hombre") }
 
-enum class GarmentType(val label: String) {
-    DRESSES("Vestidos"), TOPS("Camisas"), SKIRTS("Faldas"), TROUSERS("Pantalones"), VESTS("Chalecos");
+/** Grupos de la galería. La etiqueta cambia entre mujer y hombre cuando la ropa se llama distinto. */
+enum class GarmentType(private val women: String, private val men: String = women) {
+    DRESSES("Vestidos"), TOPS("Blusas", "Camisas y playeras"), SKIRTS("Faldas"), TROUSERS("Pantalones"),
+    VESTS("Chalecos y kimonos", "Chalecos"), OUTER("Abrigo", "Sudaderas y chamarras");
 
-    fun labelFor(g: Gender) = if (this == TOPS && g == Gender.WOMEN) "Blusas" else label
-}
-
-enum class Garment(val type: GarmentType) {
-    BASIC(GarmentType.TROUSERS), PLEATED_TWO(GarmentType.TROUSERS), PLEATED_ONE(GarmentType.TROUSERS),
-    BARREL(GarmentType.TROUSERS), STRAIGHT(GarmentType.TROUSERS), ELASTIC(GarmentType.TROUSERS), BERMUDA(GarmentType.TROUSERS),
-    SHORT_MEN(GarmentType.TROUSERS),
-    VEST(GarmentType.VESTS), VEST_DOUBLE(GarmentType.VESTS), VEST_WORK(GarmentType.VESTS),
-    TEE(GarmentType.TOPS), CUBAN(GarmentType.TOPS), SHIRT(GarmentType.TOPS),
-    HIGH_WAIST(GarmentType.TROUSERS), PALAZZO(GarmentType.TROUSERS), SHORT_WOMEN(GarmentType.TROUSERS),
-    PENCIL(GarmentType.SKIRTS), A_LINE(GarmentType.SKIRTS), CIRCLE(GarmentType.SKIRTS), TIERED(GarmentType.SKIRTS),
-    SHELL(GarmentType.TOPS), BLOUSE(GarmentType.TOPS), KIMONO(GarmentType.TOPS),
-    DRESS_A(GarmentType.DRESSES), DRESS_FITTED(GarmentType.DRESSES),
+    fun labelFor(g: Gender) = if (g == Gender.WOMEN) women else men
 }
 
 class MissingMeasurementException(val missing: List<MeasurementKey>) :
@@ -143,17 +137,25 @@ class MissingMeasurementException(val missing: List<MeasurementKey>) :
 
 object PatternRegistry {
     val all: List<PatternBlock> = listOf(
-        TrouserBlock.TwoPleats, TrouserBlock.OnePleat, TrouserBlock.Barrel, TrouserBlock.Straight,
-        TrouserBlock.Elastic, TrouserBlock.Bermuda, TrouserBlock.ShortMen,
-        VestBlock.Classic, VestBlock.DoubleBreasted, VestBlock.Work,
-        ShirtBlock.Tee, ShirtBlock.Cuban, ShirtBlock.LongSleeve,
-        BodiceBlock.DressA, BodiceBlock.DressFitted,
+        // Mujer
+        WaistBlock.Wrap, WaistBlock.Flare, BodiceBlock.DressA, WaistBlock.Puff, ButtonBlock.ShirtDress, TierBlock,
+        SlipBlock.Dress, PeasantBlock.Dress, BodiceBlock.DressFitted,
+        BodiceBlock.PuffSleeve, WaistBlock.WrapTop, PeasantBlock.Blouse, ButtonBlock.Shirt, SlipBlock.Top, WaistBlock.Peplum,
         BodiceBlock.Shell, BodiceBlock.ShortSleeve, KimonoBlock,
-        SkirtBlock.ALine, SkirtBlock.Pencil, SkirtBlock.Circle, SkirtBlock.Tiered,
-        TrouserBlock.HighWaist, TrouserBlock.Palazzo, TrouserBlock.ShortWomen, AldrichTrouserBlock,
+        SkirtBlock.ALine, SkirtBlock.Wrap, SkirtBlock.Circle, SkirtBlock.FullCircle, SkirtBlock.Pleated, SkirtBlock.Bias,
+        SkirtBlock.Gored, SkirtBlock.Tiered, SkirtBlock.Pencil,
+        TrouserBlock.Palazzo, TrouserBlock.Flared, TrouserBlock.Culotte, TrouserBlock.HighWaist, TrouserBlock.ShortWomen, AldrichTrouserBlock,
+        WomenVestBlock, RobeBlock,
+        // Hombre
+        ShirtBlock.Guayabera, ShirtBlock.Cuban, ShirtBlock.Band, ShirtBlock.LongSleeve, ShirtBlock.Overshirt,
+        ShirtBlock.Tee, ShirtBlock.Polo, ShirtBlock.Tank,
+        TrouserBlock.TwoPleats, TrouserBlock.OnePleat, TrouserBlock.Cargo, TrouserBlock.Barrel, TrouserBlock.Straight,
+        TrouserBlock.Jogger, TrouserBlock.Elastic, TrouserBlock.Bermuda, TrouserBlock.ShortMen, TrouserBlock.Boxer,
+        VestBlock.Classic, VestBlock.DoubleBreasted, VestBlock.Work,
+        ShirtBlock.Sweatshirt, ShirtBlock.Hoodie, ShirtBlock.Bomber,
     )
     fun byId(id: String): PatternBlock? = all.firstOrNull { it.id == id }
     fun of(g: Gender) = all.filter { it.gender == g }
-    fun of(g: Gender, t: GarmentType) = of(g).filter { it.garment.type == t }
+    fun of(g: Gender, t: GarmentType) = of(g).filter { it.type == t }
     fun types(g: Gender) = GarmentType.entries.filter { of(g, it).isNotEmpty() }
 }
