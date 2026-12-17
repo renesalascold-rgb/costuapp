@@ -61,6 +61,7 @@ import com.rene.costup.ui.patterns.PatternPreview
 import com.rene.costup.ui.patterns.PdfExporter
 import com.rene.costup.ui.theme.Taller
 import kotlin.math.ceil
+import kotlin.math.roundToInt
 
 /** Renglón de la lista de compras. */
 class ShopItem(val id: String, val title: String, val detail: String? = null, val problem: Boolean = false)
@@ -150,7 +151,7 @@ fun LazyListScope.buy(items: List<ShopItem>, sheet: DesignSheet, width: Int, bou
 
 fun LazyListScope.cut(
     block: PatternBlock, shown: DraftState.Ready, sample: Boolean, margin: String, marginError: Boolean, paper: PaperMode,
-    onMargin: (String) -> Unit, onPaper: (PaperMode) -> Unit,
+    roll: Pair<Double, Double>?, onMargin: (String) -> Unit, onPaper: (PaperMode) -> Unit,
 ) {
     if (shown.paper.isNotEmpty()) item(key = "vista") {
         PatternPreview(shown.paper, Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 6.dp))
@@ -183,7 +184,8 @@ fun LazyListScope.cut(
         }
         Muted(
             if (paper == PaperMode.LETTER) "En tu impresora, para pegar. Cada hoja dice con cuál se une."
-            else "Un solo archivo a tamaño real, para una copistería con plóter.",
+            else "Un solo archivo a tamaño real, para una copistería con plóter" +
+                (roll?.let { (w, l) -> ". Pídelo en rollo de ${w.roundToInt()} cm: salen ${metres(l)} de largo." } ?: "."),
         )
         OutlinedTextField(
             margin, onMargin, Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),

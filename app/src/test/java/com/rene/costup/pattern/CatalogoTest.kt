@@ -275,6 +275,34 @@ class CatalogoTest {
         }
     }
 
+    @Test
+    fun papel_sinEncimarYConMenosHojas() {
+        var before = 0; var after = 0
+        for (b in PatternRegistry.all) {
+            val paper = RenderPrep.printable(b.draft(SampleBody.of(b.gender)).pieces.map { RenderPrep.prepare(it, 1.5) })
+            if (paper.isEmpty()) continue
+            val letter = PrintPacking.forLetter(paper)
+            val (onRoll, roll) = PrintPacking.forRoll(paper)
+            for (out in listOf(letter, onRoll)) {
+                assertEquals(paper.map { it.name }.sorted(), out.map { it.name }.sorted())
+                for (i in out.indices) {
+                    val p = out[i].bounds
+                    assertTrue("${b.name}: ${out[i].name} no tapa el encabezado", p.minX >= PdfLayout.printableWcm || p.minY >= PdfLayout.PIECES_TOP_CM - 1e-6)
+                    for (j in 0 until i) {
+                        val q = out[j].bounds
+                        assertTrue("${b.name}: ${out[i].name} y ${out[j].name}", p.maxX < q.minX || q.maxX < p.minX || p.maxY < q.minY || q.maxY < p.minY)
+                    }
+                }
+            }
+            assertTrue("${b.name}: cabe en el rollo", RenderPrep.boundsOf(onRoll).maxX <= roll - 2)
+            val old = PrintPacking.pages(RenderPrep.arrangeColumns(paper, 1.0, 1.0, PdfLayout.PIECES_TOP_CM)).pages.size
+            val new = PrintPacking.pages(letter).pages.size
+            assertTrue("${b.name}: $old → $new hojas", new <= old)
+            before += old; after += new
+        }
+        assertTrue("$before → $after hojas", after < before * 0.88)
+    }
+
     private val trouserExtras = mapOf(
         MeasurementKey.WAIST to 74.0, MeasurementKey.HIP to 98.0, MeasurementKey.BODY_RISE to 27.0, MeasurementKey.OUTSIDE_LEG to 104.0,
         MeasurementKey.HEM to 46.0, MeasurementKey.WAIST_TO_HIP to 20.0, MeasurementKey.BACK_LENGTH to 42.0,

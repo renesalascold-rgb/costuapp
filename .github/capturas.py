@@ -80,18 +80,21 @@ try:
     if not find('Cortar'): back()
     tap('Coser'); shot('cruzado_coser'); up(1200); shot('cruzado_coser_2')
     tap('Empezar a coser', wait=1.6); shot('tutorial_intro'); tap('Empezar', wait=1.4); shot('paso_1'); tap('Listo, siguiente', wait=1.4); shot('paso_2'); tap('Listo, siguiente', wait=1.4); tap('Listo, siguiente', wait=1.4); shot('paso_4')
-    back(); shot('cruzado_avance'); tap('Cambiar'); shot('cambiar'); back(); back(); shot('catalogo_ana')
+    back(); shot('cruzado_avance'); tap('Cortar'); up(500); tap('Plóter, un pliego'); reach('Plóter, un pliego', 5); tap('Plóter, un pliego'); shot('ploter'); back(); shot('catalogo_ana'); tap('Cambiar'); shot('cambiar'); back()
     tap('Tutoriales'); shot('tutoriales'); up(1300); shot('tutoriales_2'); chips(); tap('Hombre', last=True, wait=1.8); shot('tutoriales_hombre')
     tap('Medidas'); shot('medidas'); tap('Ana'); shot('persona'); up(1300); shot('persona_2'); back()
+    tap('Medir a alguien más'); tap('¿De quién son las medidas?'); typ('Rene'); back(); tap('Camisa'); tap('Empezar a medir') or (up(900), tap('Empezar a medir'))
+    measure(['38', '45', '98', '84', '100', '62', '32', '72'], (1, 7)); shot('resumen_rene'); tap('Guardar medidas', wait=2); shot('medidas_dos')
     tap('Trucos'); shot('trucos_tela'); up(900); shot('trucos_tela_2'); tap('Convertir'); shot('convertir'); sh('shell', 'input', 'swipe', '800', '760', '300', '760', '500'); shot('convertir_2')
     tap('Glosario'); shot('glosario'); tap('Consejos'); shot('consejos')
     tap('Diseños'); tap('Todos')
+    tap('Cambiar'); tap('Ana')
     for d, g in (('Falda de olanes', 'Faldas'), ('Pantalón acampanado', 'Pantalones'), ('Camisa de mujer', 'Blusas')):
         tap(g) or (chips(), tap(g)); reach(d, 4); tap(d); shot(d.split()[0].lower() + '_' + d.split()[-1]); 
         if d == 'Falda de olanes': tap('Cortar'); shot('olanes_cortar')
         back()
     tap('Hombre'); tap('Todos') or (sh('shell', 'input', 'swipe', '200', '330', '900', '330', '300'), tap('Todos'))
-    tap('Guayabera'); shot('guayabera'); back()
+    tap('Guayabera'); shot('guayabera'); tap('Cortar'); up(500); shot('guayabera_cortar'); back()
     for d in ('Sudadera con capucha',):
         tap('Sudaderas y chamarras') or (chips(), tap('Sudaderas y chamarras')); tap(d); shot('capucha'); back()
     # icono en el cajón de apps

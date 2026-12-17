@@ -36,6 +36,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -128,6 +129,11 @@ fun DesignScreen(
     val shown = ready ?: remember(block) {
         DraftState.Ready(block.draft(SampleBody.of(block.gender)).pieces.map { RenderPrep.prepare(it, DEFAULT_SEAM_ALLOWANCE_CM) }, emptyList())
     }
+    // Acomodar las piezas en el papel prueba muchas opciones: se hace aparte para no trabar la pantalla.
+    val sheets by produceState<Int?>(null, ready) { value = ready?.let { withContext(Dispatchers.Default) { PdfExporter.letterPages(it.paper) } } }
+    val roll by produceState<Pair<Double, Double>?>(null, ready) {
+        value = ready?.takeIf { it.paper.isNotEmpty() }?.let { withContext(Dispatchers.Default) { PdfExporter.rollSize(it.paper) } }
+    }
     val width = app.prefs.fabricWidth
     val amounts = remember(shown, width) { fabricFor(shown.pieces, width.toDouble()) }
     val main = amounts[Fabric.MAIN]?.takeIf { it.fits }?.let { metres(it.lengthCm) }
@@ -163,7 +169,7 @@ fun DesignScreen(
 
     fun open(uri: Uri) {
         val view = Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/pdf").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        runCatching { context.startActivity(view) }.onFailure { message = "Este teléfono no tiene con qué abrir un PDF. El archivo quedó en la carpeta que elegiste." }
+        runCatching { context.startActivity(view) }.onFailure { saved = null; message = "Este teléfono no tiene con qué abrir un PDF. El archivo quedó en la carpeta que elegiste." }
     }
 
     val field = fieldOf(id)
@@ -226,7 +232,7 @@ fun DesignScreen(
                     app.prefs.setBought(id, bought)
                 }
                 Stage.CUT -> cut(
-                    block, shown, sample = ready == null, marginText, margin == null, paper,
+                    block, shown, sample = ready == null, marginText, margin == null, paper, roll,
                     onMargin = { marginText = it }, onPaper = { paper = it },
                 )
                 Stage.SEW -> sew(app, sheet, tutorial, steps?.stepSet().orEmpty()) { onTutorial(it, null) }
@@ -246,9 +252,8 @@ fun DesignScreen(
                     ready == null -> BigButton(if (person == null) "Tomar medidas" else "Medir lo que falta", { onMeasure(person?.id ?: 0L, guide) }, all)
                     ready.paper.isEmpty() -> BigButton("Pasar a coser", { stage = Stage.SEW }, all)
                     else -> {
-                        val pages = remember(ready) { PdfExporter.letterPages(ready.paper) }
                         BigButton(
-                            if (saving) "Guardando…" else if (paper == PaperMode.LETTER) "Guardar PDF de $pages hojas" else "Guardar PDF para plóter",
+                            if (saving) "Guardando…" else if (paper == PaperMode.LETTER) "Guardar PDF" + (sheets?.let { " de $it hojas" } ?: "") else "Guardar PDF para plóter",
                             { exporter.launch("${block.id}_${person?.name ?: "perfil"}.pdf".replace(' ', '_')) }, all, enabled = !saving && margin != null,
                         )
                     }

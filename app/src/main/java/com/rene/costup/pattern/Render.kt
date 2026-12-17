@@ -105,8 +105,8 @@ object RenderPrep {
     }
 
     /**
-     * Acomodo para imprimir: pone las piezas en columnas y apila las chicas mientras no rebasen la
-     * altura de la más alta. Gasta menos hojas que [arrange].
+     * Pone las piezas en columnas y apila las chicas mientras no rebasen la altura de la más alta.
+     * Es uno de los acomodos que prueba [PrintPacking].
      */
     fun arrangeColumns(pieces: List<RenderPiece>, gapCm: Double = 2.0, left: Double = 0.0, top: Double = 0.0): List<RenderPiece> {
         val maxH = pieces.maxOf { it.bounds.height }
@@ -226,6 +226,7 @@ object PdfLayout {
             val x0 = page.originXcm; val x1 = x0 + printableWcm
             val y0 = page.originYcm; val y1 = y0 + printableHcm
             return pieces.any { p ->
+                if (p.bounds.maxX < x0 || p.bounds.minX > x1 || p.bounds.maxY < y0 || p.bounds.minY > y1) return@any false
                 val poly = p.cutLine
                 // Basta con que el contorno cruce la hoja, o que la hoja quede por completo dentro de la pieza.
                 poly.indices.any { i ->

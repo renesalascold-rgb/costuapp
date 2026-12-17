@@ -8,6 +8,7 @@ import android.graphics.Path
 import android.graphics.pdf.PdfDocument
 import android.net.Uri
 import com.rene.costup.pattern.PdfLayout
+import com.rene.costup.pattern.PrintPacking
 import com.rene.costup.pattern.Pt
 import com.rene.costup.pattern.RenderPiece
 import com.rene.costup.pattern.RenderPrep
@@ -26,16 +27,11 @@ enum class PaperMode(val label: String) { LETTER("Hojas carta"), PLOTTER("Plóte
  */
 object PdfExporter {
 
-    private fun arranged(pieces: List<RenderPiece>) =
-        RenderPrep.arrangeColumns(pieces, gapCm = 2.0, left = 1.0, top = PdfLayout.PIECES_TOP_CM)
+    /** Cuántas hojas Carta ocupan las piezas de papel. Prueba varios acomodos: mejor fuera del hilo principal. */
+    fun letterPages(pieces: List<RenderPiece>): Int = if (pieces.isEmpty()) 0 else PrintPacking.pages(PrintPacking.forLetter(pieces)).pages.size
 
-    private fun plan(arranged: List<RenderPiece>): PdfLayout.Plan {
-        val b = RenderPrep.boundsOf(arranged)
-        return PdfLayout.withoutBlankPages(PdfLayout.plan(b.maxX + 1.0, b.maxY + 1.0), arranged)
-    }
-
-    /** Cuántas hojas Carta ocupan las piezas de papel. */
-    fun letterPages(pieces: List<RenderPiece>): Int = if (pieces.isEmpty()) 0 else plan(arranged(pieces)).pages.size
+    /** Ancho del rollo y largo que se imprime en plóter, en cm. */
+    fun rollSize(pieces: List<RenderPiece>): Pair<Double, Double> = PrintPacking.forRoll(pieces).let { (a, roll) -> roll to RenderPrep.boundsOf(a).maxY + 1.0 }
 
     /** Las tiras no se imprimen: van en el encabezado con su medida, para trazarlas con regla. */
     fun stripLines(strips: List<RenderPiece>): List<String> =
@@ -45,11 +41,11 @@ object PdfExporter {
     fun sizeOf(p: RenderPiece): String = p.stripSize.let { (w, h) -> "${oneDecimal(w)} × ${oneDecimal(h)}" }
 
     fun export(context: Context, uri: Uri, pieces: List<RenderPiece>, title: String, subtitle: String, mode: PaperMode) {
-        val arranged = arranged(pieces)
+        val arranged = if (mode == PaperMode.LETTER) PrintPacking.forLetter(pieces) else PrintPacking.forRoll(pieces).first
         val doc = PdfDocument()
         try {
             if (mode == PaperMode.LETTER) {
-                val plan = plan(arranged)
+                val plan = PrintPacking.pages(arranged)
                 for (page in plan.pages) {
                     val info = PdfDocument.PageInfo.Builder(PdfLayout.PAGE_W_PT.toInt(), PdfLayout.PAGE_H_PT.toInt(), page.index + 1).create()
                     val p = doc.startPage(info)
