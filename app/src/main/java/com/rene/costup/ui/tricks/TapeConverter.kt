@@ -126,7 +126,11 @@ private fun Tape(cm: Double, onChange: (Double) -> Unit) {
             drawLine(Taller.Ink, Offset(x, size.height), Offset(x, size.height - h.dp.toPx()), w)
             if (i % 8 == 0) measurer.measure("${i / 8}", style).let { drawText(it, topLeft = Offset(x - it.size.width / 2f, size.height - 22.dp.toPx() - it.size.height)) }
         }
-        drawLine(Taller.Red, Offset(c, 0f), Offset(c, size.height), 3.dp.toPx())
+        // La marca roja deja libres las dos franjas de números.
+        val free = 46.dp.toPx()
+        for ((a, b) in listOf(0f to 20.dp.toPx(), free to size.height - free, size.height - 20.dp.toPx() to size.height)) {
+            drawLine(Taller.Red, Offset(c, a), Offset(c, b), 3.dp.toPx())
+        }
     }
 }
 

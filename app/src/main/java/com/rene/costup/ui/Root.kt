@@ -19,6 +19,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
@@ -61,6 +62,9 @@ fun CostupRoot(app: AppContainer) {
                 // Al ver un diseño, medir o coser se aprovecha toda la pantalla.
                 if (current == null || tabs.any { it.route == current }) Column {
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    // Con letra muy grande los nombres se partirían: aquí crecen solo hasta donde caben.
+                    val scale = LocalDensity.current.fontScale
+                    val label = MaterialTheme.typography.labelMedium.let { if (scale > 1.15f) it.copy(fontSize = it.fontSize * (1.15f / scale)) else it }
                     NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
                         tabs.forEach { tab ->
                             NavigationBarItem(
@@ -73,7 +77,7 @@ fun CostupRoot(app: AppContainer) {
                                     }
                                 },
                                 icon = { Icon(painterResource(tab.icon), contentDescription = null) },
-                                label = { Text(tab.label) },
+                                label = { Text(tab.label, style = label, maxLines = 1, softWrap = false) },
                                 colors = NavigationBarItemDefaults.colors(selectedTextColor = MaterialTheme.colorScheme.onSurface),
                             )
                         }

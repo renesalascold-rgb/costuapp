@@ -53,9 +53,14 @@ def measure(vals, snaps=()):
 sh('install', '-r', 'app/build/outputs/apk/debug/app-debug.apk'); sh('logcat', '-c')
 # primer arranque para que el sistema compile, y luego el inicio en ráfaga
 start(8); stop(); sh('shell', 'input', 'keyevent', '3'); time.sleep(2)
-p = subprocess.Popen(['adb', 'shell', 'am start -n com.rene.costup/.MainActivity; for i in 1 2 3 4 5 6; do screencap -p /sdcard/i$i.png; done'])
+p = subprocess.Popen(['adb', 'shell', 'am start -n com.rene.costup/.MainActivity; for i in 1 2 3 4 5 6 7 8; do screencap /sdcard/i$i.raw; done; for i in 1 2 3 4 5 6 7 8; do screencap -p /dev/null; done'])
 p.wait(); time.sleep(3)
-for i in range(1, 7): subprocess.run(['adb', 'pull', f'/sdcard/i{i}.png', f'out/00_inicio_{i}.png'], capture_output=True)
+from PIL import Image
+for i in range(1, 9):
+    raw = sh('exec-out', 'cat', f'/sdcard/i{i}.raw')
+    if len(raw) > 16:
+        w, h = int.from_bytes(raw[:4], 'little'), int.from_bytes(raw[4:8], 'little')
+        Image.frombytes('RGBA', (w, h), raw[len(raw) - w * h * 4:]).convert('RGB').resize((w // 3, h // 3)).save(f'out/00_inicio_{i}.png')
 try:
     shot('mujer'); up(1300); shot('mujer_2'); up(1300); up(1300); shot('mujer_3')
     tap('Fáciles'); shot('faciles')
@@ -67,10 +72,15 @@ try:
     shot('resumen'); tap('Guardar medidas', wait=2)
     shot('cruzado'); tap('Comprar'); shot('cruzado_comprar'); tap('1 broche de presión'); up(900); shot('cruzado_comprar_2')
     tap('Cortar'); shot('cruzado_cortar'); up(1200); shot('cruzado_cortar_2'); up(1300); shot('cruzado_cortar_3'); up(1300); up(1300); shot('cruzado_cortar_4')
-    tap('Guardar PDF', exact=False, wait=3); shot('pdf_sistema'); tap('SAVE', wait=8) or tap('Save', wait=8) or tap('GUARDAR', wait=8); shot('pdf_guardado')
+    tap('Guardar PDF', exact=False, wait=4)
+    for _ in range(3):
+        if not find('SAVE'): break
+        sh('shell', 'input', 'tap', '919', '2140'); time.sleep(5)
+    shot('pdf_guardado'); tap('Abrir', wait=2.5); shot('pdf_abrir')
+    if not find('Cortar'): back()
     tap('Coser'); shot('cruzado_coser'); up(1200); shot('cruzado_coser_2')
     tap('Empezar a coser', wait=1.6); shot('tutorial_intro'); tap('Empezar', wait=1.4); shot('paso_1'); tap('Listo, siguiente', wait=1.4); shot('paso_2'); tap('Listo, siguiente', wait=1.4); tap('Listo, siguiente', wait=1.4); shot('paso_4')
-    back(); shot('cruzado_avance'); back(); shot('catalogo_ana')
+    back(); shot('cruzado_avance'); tap('Cambiar'); shot('cambiar'); back(); back(); shot('catalogo_ana')
     tap('Tutoriales'); shot('tutoriales'); up(1300); shot('tutoriales_2'); chips(); tap('Hombre', last=True, wait=1.8); shot('tutoriales_hombre')
     tap('Medidas'); shot('medidas'); tap('Ana'); shot('persona'); up(1300); shot('persona_2'); back()
     tap('Trucos'); shot('trucos_tela'); up(900); shot('trucos_tela_2'); tap('Convertir'); shot('convertir'); sh('shell', 'input', 'swipe', '800', '760', '300', '760', '500'); shot('convertir_2')

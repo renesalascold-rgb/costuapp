@@ -36,7 +36,7 @@ jobs:
           arch: x86_64
           profile: pixel_5
           disable-animations: false
-          script: python3 .github/capturas.py
+          script: pip install -q pillow && python3 .github/capturas.py
       - name: Subir a rama de capturas
         if: always()
         run: |

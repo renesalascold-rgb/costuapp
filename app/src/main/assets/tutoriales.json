@@ -26,21 +26,21 @@
     },
     {
       "id": "pantalon",
-      "nombre": "Armado de un pantalón",
-      "corto": "Pantalón",
-      "descripcion": "Todo junto: del molde impreso al pantalón terminado."
+      "nombre": "Pantalones y shorts",
+      "corto": "Pantalones",
+      "descripcion": "Para mujer y hombre, con resorte o con bragueta."
     },
     {
       "id": "sastreria",
       "nombre": "Arma ropa de hombre",
       "corto": "Hombre",
-      "descripcion": "El orden de armado de cada diseño de hombre."
+      "descripcion": "El orden de armado de camisas, playeras, chalecos, sudaderas y la chamarra."
     },
     {
       "id": "mujer",
       "nombre": "Arma ropa de mujer",
       "corto": "Mujer",
-      "descripcion": "El orden de armado de cada diseño de mujer."
+      "descripcion": "El orden de armado de vestidos, blusas, faldas, chaleco y kimono."
     }
   ],
   "tutoriales": [
@@ -759,6 +759,129 @@
       ]
     },
     {
+      "id": "pantalon-resorte",
+      "ruta": "pantalon",
+      "titulo": "Armar un pantalón, short, jogger o palazzo de resorte",
+      "nivel": "Básico",
+      "tiempo_min": 180,
+      "materiales": [
+        "Molde impreso de la sección Diseños",
+        "Tela ligera: lino, popelina gruesa o gabardina suave",
+        "Resorte de 3 a 3.5 cm de ancho",
+        "Cordón de 1.4 m (opcional)",
+        "Popelina para bolsillos",
+        "Hilo del color de la tela"
+      ],
+      "pasos": [
+        {
+          "texto": "Corta las piezas con el hilo paralelo al orillo y pasa los piquetes. Sobrehíla las orillas de las piernas.",
+          "ilustracion": "corte"
+        },
+        {
+          "texto": "Cose una bolsa de bolsillo a cada delantero y a cada trasero, entre los dos piquetes del costado. El bóxer no lleva.",
+          "ilustracion": "bolsillo_parche"
+        },
+        {
+          "texto": "Une los costados y sigue por el contorno de la bolsa, en una sola costura.",
+          "ilustracion": "costura_recta"
+        },
+        {
+          "texto": "Une la entrepierna de cada pierna. El trasero es medio centímetro más corto: estíralo un poco.",
+          "ilustracion": "pantalon_entrepierna"
+        },
+        {
+          "texto": "Mete una pierna dentro de la otra, derecho con derecho, y cose el tiro completo. Pasa dos costuras.",
+          "ilustracion": "punto_atras"
+        },
+        {
+          "texto": "Si vas a usar cordón, haz los dos ojales marcados al frente de la pretina antes de armarla.",
+          "ilustracion": "ojal"
+        },
+        {
+          "texto": "Une las dos mitades de la pretina para formar un aro, dóblala a lo largo y cósela a la cintura. Deja 5 cm sin coser atrás.",
+          "ilustracion": "pretina"
+        },
+        {
+          "texto": "Mete el resorte con un seguro, pruébate el pantalón, ajusta el largo del resorte y cose sus puntas. Cierra la abertura.",
+          "ilustracion": "alfileres"
+        },
+        {
+          "texto": "Haz el dobladillo. El molde trae 4 cm para eso. En el jogger, en su lugar, cierra los puños de rib en aro y cóselos estirándolos.",
+          "ilustracion": "dobladillo"
+        }
+      ]
+    },
+    {
+      "id": "pantalon-pinzas",
+      "ruta": "pantalon",
+      "titulo": "Armar un pantalón con pinzas",
+      "nivel": "Intermedio",
+      "tiempo_min": 480,
+      "materiales": [
+        "Molde impreso de la sección Diseños",
+        "Manta para la prueba",
+        "Tela con caída: lana fría, gabardina ligera o mezcla de viscosa",
+        "Popelina para bolsillos",
+        "Entretela para pretina y bragueta",
+        "Cierre de 18 cm, botón o gancho",
+        "Hilo del color de la tela"
+      ],
+      "pasos": [
+        {
+          "texto": "Corta y cose primero una prueba en manta, sin bolsillos. Pruébatela sentado y de pie, y corrige el molde antes de tocar la tela buena.",
+          "ilustracion": "molde_tela"
+        },
+        {
+          "texto": "Acomoda el hilo del molde paralelo al orillo. Si la tela tiene rayas, haz coincidir una raya con la línea marcada «Raya» en las cuatro piernas.",
+          "ilustracion": "corte"
+        },
+        {
+          "texto": "Marca pliegues, pinzas y piquetes con gis. Sobrehíla las orillas de las piernas, menos la cintura.",
+          "ilustracion": "marcar"
+        },
+        {
+          "texto": "Dobla cada pliegue del delantero: lleva la línea de adentro sobre la de afuera, hacia el costado. Hilvana dentro del margen. No lo cosas hacia abajo, debe abrir. En el acampanado es una pinza: esa sí se cose hasta la punta.",
+          "ilustracion": "pinza"
+        },
+        {
+          "texto": "Plancha la raya del delantero desde el primer pliegue hasta el bajo. En el modelo barril la raya es opcional.",
+          "ilustracion": "planchar"
+        },
+        {
+          "texto": "Cose las pinzas del trasero y plánchalas hacia el centro.",
+          "ilustracion": "pinza"
+        },
+        {
+          "texto": "Cose una bolsa de bolsillo a cada delantero y a cada trasero, entre los dos piquetes del costado.",
+          "ilustracion": "bolsillo_parche"
+        },
+        {
+          "texto": "Une los costados por arriba y por abajo del bolsillo, y sigue por el contorno de la bolsa. En el cargo, pega ahora los bolsillos de las piernas.",
+          "ilustracion": "costura_recta"
+        },
+        {
+          "texto": "Arma la bragueta: entretela la vista, cósela al delantero izquierdo y coloca el cierre. En el derecho va la aletilla doblada.",
+          "ilustracion": "cierre"
+        },
+        {
+          "texto": "Une la entrepierna de cada pierna. El trasero es medio centímetro más corto: estíralo un poco arriba de la rodilla.",
+          "ilustracion": "pantalon_entrepierna"
+        },
+        {
+          "texto": "Mete una pierna dentro de la otra, derecho con derecho, y cose el tiro desde la bragueta hasta atrás. Pasa dos costuras: es la zona que más trabaja.",
+          "ilustracion": "punto_atras"
+        },
+        {
+          "texto": "Entretela las dos mitades de la pretina y cóselas a la cintura. Une el centro trasero al final, para poder ajustar la cintura.",
+          "ilustracion": "pretina"
+        },
+        {
+          "texto": "Pruébate el pantalón con los zapatos que vas a usar, marca el largo y haz el dobladillo con puntada escondida. El molde trae 4 cm para eso.",
+          "ilustracion": "dobladillo"
+        }
+      ]
+    },
+    {
       "id": "pantalon-completo",
       "ruta": "pantalon",
       "titulo": "Armado completo de un pantalón básico",
@@ -831,76 +954,6 @@
       ]
     },
     {
-      "id": "pantalon-pinzas",
-      "ruta": "sastreria",
-      "titulo": "Armar un pantalón con pinzas",
-      "nivel": "Intermedio",
-      "tiempo_min": 480,
-      "materiales": [
-        "Molde impreso de la sección Diseños",
-        "Manta para la prueba",
-        "Tela con caída: lana fría, gabardina ligera o mezcla de viscosa",
-        "Popelina para bolsillos",
-        "Entretela para pretina y bragueta",
-        "Cierre de 18 cm, botón o gancho",
-        "Hilo del color de la tela"
-      ],
-      "pasos": [
-        {
-          "texto": "Corta y cose primero una prueba en manta, sin bolsillos. Pruébatela sentado y de pie, y corrige el molde antes de tocar la tela buena.",
-          "ilustracion": "molde_tela"
-        },
-        {
-          "texto": "Acomoda el hilo del molde paralelo al orillo. Si la tela tiene rayas, haz coincidir una raya con la línea marcada «Raya» en las cuatro piernas.",
-          "ilustracion": "corte"
-        },
-        {
-          "texto": "Marca pliegues, pinzas y piquetes con gis. Sobrehíla las orillas de las piernas, menos la cintura.",
-          "ilustracion": "marcar"
-        },
-        {
-          "texto": "Dobla cada pliegue del delantero: lleva la línea de adentro sobre la de afuera, hacia el costado. Hilvana dentro del margen. No lo cosas hacia abajo, debe abrir. En el acampanado es una pinza: esa sí se cose hasta la punta.",
-          "ilustracion": "pinza"
-        },
-        {
-          "texto": "Plancha la raya del delantero desde el primer pliegue hasta el bajo. En el modelo barril la raya es opcional.",
-          "ilustracion": "planchar"
-        },
-        {
-          "texto": "Cose las pinzas del trasero y plánchalas hacia el centro.",
-          "ilustracion": "pinza"
-        },
-        {
-          "texto": "Cose una bolsa de bolsillo a cada delantero y a cada trasero, entre los dos piquetes del costado.",
-          "ilustracion": "bolsillo_parche"
-        },
-        {
-          "texto": "Une los costados por arriba y por abajo del bolsillo, y sigue por el contorno de la bolsa. En el cargo, pega ahora los bolsillos de las piernas.",
-          "ilustracion": "costura_recta"
-        },
-        {
-          "texto": "Arma la bragueta: entretela la vista, cósela al delantero izquierdo y coloca el cierre. En el derecho va la aletilla doblada.",
-          "ilustracion": "cierre"
-        },
-        {
-          "texto": "Une la entrepierna de cada pierna. El trasero es medio centímetro más corto: estíralo un poco arriba de la rodilla.",
-          "ilustracion": "pantalon_entrepierna"
-        },
-        {
-          "texto": "Mete una pierna dentro de la otra, derecho con derecho, y cose el tiro desde la bragueta hasta atrás. Pasa dos costuras: es la zona que más trabaja.",
-          "ilustracion": "punto_atras"
-        },
-        {
-          "texto": "Entretela las dos mitades de la pretina y cóselas a la cintura. Une el centro trasero al final, para poder ajustar la cintura.",
-          "ilustracion": "pretina"
-        },
-        {
-          "texto": "Pruébate el pantalón con los zapatos que vas a usar, marca el largo y haz el dobladillo con puntada escondida. El molde trae 4 cm para eso.",
-          "ilustracion": "dobladillo"
-        }
-      ]
-    },
-    {
       "id": "chaleco-clasico",
       "ruta": "sastreria",
       "titulo": "Armar un chaleco clásico",
@@ -963,59 +1016,6 @@
         {
           "texto": "Haz los ojales en el delantero izquierdo y pega los botones en el derecho, en las cinco marcas. El último botón se lleva desabrochado.",
           "ilustracion": "ojal"
-        }
-      ]
-    },
-    {
-      "id": "pantalon-resorte",
-      "ruta": "sastreria",
-      "titulo": "Armar un pantalón, short, jogger o palazzo de resorte",
-      "nivel": "Básico",
-      "tiempo_min": 180,
-      "materiales": [
-        "Molde impreso de la sección Diseños",
-        "Tela ligera: lino, popelina gruesa o gabardina suave",
-        "Resorte de 3 a 3.5 cm de ancho",
-        "Cordón de 1.4 m (opcional)",
-        "Popelina para bolsillos",
-        "Hilo del color de la tela"
-      ],
-      "pasos": [
-        {
-          "texto": "Corta las piezas con el hilo paralelo al orillo y pasa los piquetes. Sobrehíla las orillas de las piernas.",
-          "ilustracion": "corte"
-        },
-        {
-          "texto": "Cose una bolsa de bolsillo a cada delantero y a cada trasero, entre los dos piquetes del costado. El bóxer no lleva.",
-          "ilustracion": "bolsillo_parche"
-        },
-        {
-          "texto": "Une los costados y sigue por el contorno de la bolsa, en una sola costura.",
-          "ilustracion": "costura_recta"
-        },
-        {
-          "texto": "Une la entrepierna de cada pierna. El trasero es medio centímetro más corto: estíralo un poco.",
-          "ilustracion": "pantalon_entrepierna"
-        },
-        {
-          "texto": "Mete una pierna dentro de la otra, derecho con derecho, y cose el tiro completo. Pasa dos costuras.",
-          "ilustracion": "punto_atras"
-        },
-        {
-          "texto": "Si vas a usar cordón, haz los dos ojales marcados al frente de la pretina antes de armarla.",
-          "ilustracion": "ojal"
-        },
-        {
-          "texto": "Une las dos mitades de la pretina para formar un aro, dóblala a lo largo y cósela a la cintura. Deja 5 cm sin coser atrás.",
-          "ilustracion": "pretina"
-        },
-        {
-          "texto": "Mete el resorte con un seguro, pruébate el pantalón, ajusta el largo del resorte y cose sus puntas. Cierra la abertura.",
-          "ilustracion": "alfileres"
-        },
-        {
-          "texto": "Haz el dobladillo. El molde trae 4 cm para eso. En el jogger, en su lugar, cierra los puños de rib en aro y cóselos estirándolos.",
-          "ilustracion": "dobladillo"
         }
       ]
     },

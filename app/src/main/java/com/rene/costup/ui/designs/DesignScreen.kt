@@ -197,10 +197,11 @@ fun DesignScreen(
                         TextButton(onClick = { picking = true }) { Text("Cambiar") }
                     }
                     when (state) {
-                        DraftState.NoProfile -> TapeNote("Mientras no haya medidas, esto es un ejemplo en talla mediana.", "Tomar medidas") { onMeasure(0L, guide) }
+                        // En «Cortar» la acción ya está abajo, en el botón principal.
+                        DraftState.NoProfile -> TapeNote("Mientras no haya medidas, esto es un ejemplo en talla mediana.", "Tomar medidas".takeIf { stage != Stage.CUT }) { onMeasure(0L, guide) }
                         is DraftState.Missing -> TapeNote(
                             "A ${person?.name} le falta: ${listed(state.labels.map { it.substringBefore(" (").lowercase() })}. Mientras, ves un ejemplo en talla mediana.",
-                            "Medir lo que falta",
+                            "Medir lo que falta".takeIf { stage != Stage.CUT },
                         ) { onMeasure(person?.id ?: 0L, guide) }
                         is DraftState.Ready -> {}
                     }
@@ -242,8 +243,8 @@ fun DesignScreen(
             when (stage) {
                 Stage.BUY -> BigButton("Compartir lista", { share(shopping) }, all)
                 Stage.CUT -> when {
-                    shown.paper.isEmpty() -> BigButton("Pasar a coser", { stage = Stage.SEW }, all)
                     ready == null -> BigButton(if (person == null) "Tomar medidas" else "Medir lo que falta", { onMeasure(person?.id ?: 0L, guide) }, all)
+                    ready.paper.isEmpty() -> BigButton("Pasar a coser", { stage = Stage.SEW }, all)
                     else -> {
                         val pages = remember(ready) { PdfExporter.letterPages(ready.paper) }
                         BigButton(
@@ -310,13 +311,13 @@ private fun Cover(block: PatternBlock, sheet: DesignSheet, fabric: String?, fiel
 
 /** Aviso sobre cinta métrica: falta medir algo. */
 @Composable
-fun TapeNote(text: String, action: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+fun TapeNote(text: String, action: String?, modifier: Modifier = Modifier, onClick: () -> Unit) {
     Column(
         modifier.fillMaxWidth().background(Taller.Tape).tapeTicks().padding(start = 20.dp, end = 20.dp, top = 24.dp, bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(text, color = Taller.Ink, style = MaterialTheme.typography.bodyLarge)
-        Button(
+        if (action != null) Button(
             onClick, Modifier.heightIn(min = 48.dp), shape = MaterialTheme.shapes.medium,
             colors = ButtonDefaults.buttonColors(Taller.Ink, Color.White),
         ) { Text(action) }

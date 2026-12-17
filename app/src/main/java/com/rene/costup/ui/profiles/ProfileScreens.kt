@@ -98,7 +98,7 @@ fun ProfilesScreen(app: AppContainer, onOpen: (Long) -> Unit) {
                     )
                 }
             }
-            items(list, key = { it.id }) { p -> PersonRow(p) { onOpen(p.id) } }
+            items(list, key = { it.id }) { p -> PersonRow(p, app.prefs.gender) { onOpen(p.id) } }
         }
         Box(Modifier.padding(16.dp, 10.dp)) {
             BigButton(if (list.isEmpty()) "Empezar a medir" else "Medir a alguien más", { onOpen(0L) }, Modifier.fillMaxWidth())
@@ -107,13 +107,15 @@ fun ProfilesScreen(app: AppContainer, onOpen: (Long) -> Unit) {
 }
 
 @Composable
-private fun PersonRow(p: ProfileEntity, onClick: () -> Unit) {
+private fun PersonRow(p: ProfileEntity, section: Gender, onClick: () -> Unit) {
     val m = remember(p) { p.measurements() }
-    /** Tipos de prenda que ya se pueden trazar completos, por sección. */
-    val able = remember(p) {
-        Gender.entries.flatMap { g ->
-            PatternRegistry.types(g).filter { t -> PatternRegistry.of(g, t).all { b -> b.required.all { it in m } } }.map { it.labelFor(g).lowercase() }
-        }.distinct()
+    // No se pregunta para quién es: se habla de la sección que más avanzada tiene con sus medidas.
+    val (ready, pending) = remember(p, section) {
+        val score = Gender.entries.associateWith { g -> PatternRegistry.of(g).count { b -> b.required.all { it in m } } }
+        val g = if (score.values.distinct().size == 1) section else score.maxBy { it.value }.key
+        val types = PatternRegistry.types(g).associateWith { t -> PatternRegistry.of(g, t).flatMap { it.required }.distinct().filter { it !in m } }
+        types.filter { it.value.isEmpty() }.keys.flatMap { it.labelFor(g).lowercase().split(" y ") } to
+            types.filter { it.value.isNotEmpty() }.map { (t, keys) -> "Para ${t.labelFor(g).lowercase()} falta medir: ${listed(keys.map { it.label.substringBefore(" (").lowercase() })}." }
     }
     Column(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick).padding(horizontal = 16.dp, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(verticalAlignment = Alignment.Bottom) {
@@ -121,10 +123,8 @@ private fun PersonRow(p: ProfileEntity, onClick: () -> Unit) {
             Text("${m.size} de ${MeasurementKey.entries.size}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         StitchProgress(m.size, MeasurementKey.entries.size, Modifier.padding(vertical = 4.dp))
-        Text(
-            if (able.isEmpty()) "Todavía faltan medidas para trazar un molde." else "Ya se le puede hacer: ${listed(able)}.",
-            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        if (ready.isNotEmpty()) Text("Ya se le puede hacer: ${listed(ready)}.", style = MaterialTheme.typography.bodyLarge)
+        pending.take(2).forEach { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
     }
     HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = MaterialTheme.colorScheme.outlineVariant)
 }
@@ -301,7 +301,7 @@ private fun MeasureRow(k: MeasurementKey, value: String, error: String?, open: B
                 }
             }
             IconButton(onClick = onInfo) {
-                Icon(Icons.Filled.Info, contentDescription = (if (open) "Cerrar ayuda de " else "Cómo medir ") + k.label.substringBefore(" (").lowercase(), tint = MaterialTheme.colorScheme.primary)
+                Icon(Icons.Filled.Info, contentDescription = (if (open) "Cerrar ayuda de " else "Cómo medir ") + k.label.substringBefore(" (").lowercase(), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             OutlinedTextField(
                 value = value, onValueChange = onValue, suffix = { Text("cm") }, isError = error != null, singleLine = true,

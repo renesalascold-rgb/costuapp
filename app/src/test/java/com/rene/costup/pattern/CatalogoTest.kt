@@ -259,6 +259,22 @@ class CatalogoTest {
         }
     }
 
+    @Test
+    fun vistaPrevia_todasLasPiezasSinEncimarse() {
+        for (b in PatternRegistry.all) {
+            val paper = RenderPrep.printable(b.draft(SampleBody.of(b.gender)).pieces.map { RenderPrep.prepare(it, 1.5) })
+            if (paper.isEmpty()) continue
+            val out = RenderPrep.arrangeFor(paper, 1.0)
+            assertEquals(paper.map { it.name }.sorted(), out.map { it.name }.sorted())
+            for (i in out.indices) for (j in 0 until i) {
+                val p = out[i].bounds; val q = out[j].bounds
+                assertTrue("${b.name}: ${out[i].name} y ${out[j].name}", p.maxX <= q.minX + 0.01 || q.maxX <= p.minX + 0.01 || p.maxY <= q.minY + 0.01 || q.maxY <= p.minY + 0.01)
+            }
+            val all = RenderPrep.boundsOf(out)
+            assertTrue("${b.name}: ${all.width} × ${all.height}", all.width / all.height in 0.4..2.4)
+        }
+    }
+
     private val trouserExtras = mapOf(
         MeasurementKey.WAIST to 74.0, MeasurementKey.HIP to 98.0, MeasurementKey.BODY_RISE to 27.0, MeasurementKey.OUTSIDE_LEG to 104.0,
         MeasurementKey.HEM to 46.0, MeasurementKey.WAIST_TO_HIP to 20.0, MeasurementKey.BACK_LENGTH to 42.0,

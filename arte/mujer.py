@@ -53,7 +53,7 @@ def _(L):
     return F.atras() + F.cuerpo() + F.sombra(g) + prenda(L, g, T, 7, extra=ex) + F.brazo(g, 300) + F.cabeza()
 
 
-@diseno("vestido_entallado", "#ffd32e")
+@diseno("vestido_entallado", "#bfe3d3")
 def _(L):
     F = Figura("morena", "negro", "largo", TINTA); T = Tela("#c8282f")
     half = escote("redondo", 100, 15) + hombro_linea(15, 27) + sisa(27) + lados([134, 146, 158, 172, 186, 202, 218, 234], lambda y: 1.2) + [(CX + 32.8, 262), (CX + 29.8, 300), (CX + 28, 332, 1), (CX, 334)]
@@ -240,7 +240,7 @@ def _(L):
     return F.atras() + F.cuerpo(False) + p + prenda(L, g, T, 6, extra=ex) + F.brazo(g, 176) + F.cabeza()
 
 
-@diseno("blusa_manga_corta", "#ffd32e", ARRIBA_BOX)
+@diseno("blusa_manga_corta", "#2f7d6b", ARRIBA_BOX)
 def _(L):
     F = Figura("morena", "negro", "chongo"); T = Tela("#fbf3e6", "puntos", "#c8282f")
     _, p = pantalon_neutro(L, MEZCLILLA)
@@ -295,7 +295,7 @@ def _(L):
     return F.atras() + F.cuerpo(False) + F.brazo() + manga_globo(L, T, "i") + manga_globo(L, T, "d") + prenda(L, g, T, 5, extra=ex) + p + F.cabeza()
 
 
-@diseno("camisa_mujer", "#ffcfb3", ARRIBA_BOX)
+@diseno("camisa_mujer", "#2f7d6b", ARRIBA_BOX)
 def _(L):
     F = Figura("clara", "cafe", "bob"); T = Tela("#f7fafc", "rayitas", "#6f9bd1")
     _, p = pantalon_neutro(L, MARINO)
@@ -377,7 +377,7 @@ def _(L):
 
 # ==================== CHALECO ====================
 
-@diseno("chaleco_mujer", "#d6c8f5", ARRIBA_BOX)
+@diseno("chaleco_mujer", "#2f7d6b", ARRIBA_BOX)
 def _(L):
     F = Figura("morena", "cafe", "coleta"); T = Tela("#c08a4e")
     g0, p = pantalon_neutro(L, BLANCO, 172)
@@ -444,7 +444,7 @@ def _(L):
     return F.atras() + F.cuerpo() + F.sombra(base) + top_liso(L, BLANCO) + out + cin + F.brazo(TOP[0]) + F.cabeza()
 
 
-@diseno("falda_cruzada", "#ffd32e", ABAJO_BOX)
+@diseno("falda_cruzada", "#bfe3d3", ABAJO_BOX)
 def _(L):
     F = Figura("morena", "negro", "largo", "#8a5a34", "sandalia"); T = Tela("#23745e")
     y1 = 350
@@ -533,7 +533,7 @@ def _(L):
     return F.atras() + F.cuerpo(False) + F.calzado() + top_liso(L, BLANCO) + pantalon_dibujo(L, T, g, extra=ex) + pretina(L, T) + botones(CX, [172.6], T.dk2, 1.4) + F.brazo(TOP[0]) + F.cabeza()
 
 
-@diseno("palazzo_resorte", "#ffd32e", ABAJO_BOX)
+@diseno("palazzo_resorte", "#d6c8f5", ABAJO_BOX)
 def _(L):
     F = Figura("canela", "negro", "coleta", "#8a5a34", "sandalia"); T = Tela("#a3243a")
     g = pantalon(172, 22, 240, 47, 2.6, 432, (326, 38, 2.0), cad=2.4, curva=1.6)

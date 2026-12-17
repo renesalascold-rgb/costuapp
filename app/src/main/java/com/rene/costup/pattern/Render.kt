@@ -132,6 +132,49 @@ object RenderPrep {
         return out
     }
 
+    /**
+     * Acomodo para la vista previa: filas que llenan lo mejor posible un cuadro de proporción [aspect]
+     * (ancho entre alto). Las piezas chicas se apilan donde sobra altura.
+     */
+    fun arrangeFor(pieces: List<RenderPiece>, aspect: Double, gapCm: Double = 4.0): List<RenderPiece> {
+        class Col(val w: Double) {
+            val items = mutableListOf<RenderPiece>()
+            val h get() = items.sumOf { it.bounds.height } + gapCm * (items.size - 1)
+        }
+        class Row(val h: Double) {
+            val cols = mutableListOf<Col>()
+            val w get() = cols.sumOf { it.w } + gapCm * (cols.size - 1)
+        }
+        val sorted = pieces.sortedByDescending { it.bounds.height }
+        fun rows(max: Double): List<Row> {
+            val rows = mutableListOf<Row>()
+            for (p in sorted) {
+                val w = p.bounds.width; val h = p.bounds.height
+                val col = rows.firstNotNullOfOrNull { r -> r.cols.firstOrNull { c -> w <= c.w + 0.01 && c.h + gapCm + h <= r.h + 0.01 } }
+                if (col != null) { col.items += p; continue }
+                val row = rows.firstOrNull { r -> r.w + gapCm + w <= max + 0.01 } ?: Row(h).also { rows += it }
+                row.cols += Col(w).also { it.items += p }
+            }
+            return rows
+        }
+        val widest = sorted.maxOf { it.bounds.width }
+        var sum = -gapCm
+        val best = sorted.map { p -> sum += p.bounds.width + gapCm; rows(max(sum, widest)) }
+            .maxBy { r -> minOf(aspect / r.maxOf { it.w }, 1 / (r.sumOf { it.h } + gapCm * (r.size - 1))) }
+        val out = ArrayList<RenderPiece>()
+        var top = 0.0
+        for (r in best) {
+            var x = 0.0
+            for (c in r.cols) {
+                var y = top
+                for (p in c.items) { out += p.translate(x - p.bounds.minX, y - p.bounds.minY); y += p.bounds.height + gapCm }
+                x += c.w + gapCm
+            }
+            top += r.h + gapCm
+        }
+        return out
+    }
+
     fun boundsOf(pieces: List<RenderPiece>): Bounds =
         Bounds.of(pieces.flatMap { listOf(Pt(it.bounds.minX, it.bounds.minY), Pt(it.bounds.maxX, it.bounds.maxY)) })
 }

@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.dp
 import com.rene.costup.AppContainer
 import com.rene.costup.content.Tutorial
 import com.rene.costup.data.TutorialProgressEntity
+import com.rene.costup.pattern.Gender
 import com.rene.costup.pattern.PatternBlock
 import com.rene.costup.pattern.PatternRegistry
 import com.rene.costup.ui.common.ActionBar
@@ -86,7 +87,12 @@ fun TutorialsScreen(app: AppContainer, onOpen: (String, String?) -> Unit) {
     }
     val routes = content.routes
     /** Cada tutorial de armado se reconoce por el primer diseño que lo usa. */
-    val garment = remember { PatternRegistry.all.reversed().associateBy { content.designs[it.id]?.tutorial } }
+    val garment = remember {
+        content.tutorials.associate { t ->
+            val uses = PatternRegistry.all.filter { content.designs[it.id]?.tutorial == t.id }
+            t.id to (uses.firstOrNull { t.route != "mujer" && it.gender == Gender.MEN } ?: uses.firstOrNull())
+        }
+    }
     val lists = remember { routes.map { r -> r to content.tutorials.filter { it.route == r.id } } }
     val scroll = rememberLazyListState()
     val scope = rememberCoroutineScope()

@@ -49,7 +49,7 @@ import com.rene.costup.ui.theme.Taller
 /** Vista previa con zoom (pellizcar) y desplazamiento (arrastrar). */
 @Composable
 fun PatternPreview(pieces: List<RenderPiece>, modifier: Modifier = Modifier) {
-    val arranged = remember(pieces) { RenderPrep.arrangeColumns(pieces, gapCm = 4.0) }
+    val arranged = remember(pieces) { RenderPrep.arrangeFor(pieces, aspect = 1.0) }
     val bounds = remember(arranged) { RenderPrep.boundsOf(arranged) }
     var zoom by remember(pieces) { mutableFloatStateOf(1f) }
     var pan by remember(pieces) { mutableStateOf(Offset.Zero) }
@@ -61,7 +61,7 @@ fun PatternPreview(pieces: List<RenderPiece>, modifier: Modifier = Modifier) {
     Box(
         modifier
             // La altura sigue la proporción de las piezas, sin dejar huecos.
-            .aspectRatio((bounds.width / bounds.height).toFloat().coerceIn(0.7f, 1.8f))
+            .aspectRatio((bounds.width / bounds.height).toFloat().coerceIn(0.75f, 1.7f))
             .clip(MaterialTheme.shapes.medium)
             .border(1.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.medium)
             .background(Taller.Paper)

@@ -155,7 +155,7 @@ def contorno(fuera, dentro, y1, rod=None, cad=1.4, yc=240):
     return r + [(CX + 1, yc + 14), (CX, yc, 1)]
 
 
-@diseno("pantalon_dos_pinzas", "#ffd32e", ABAJO_BOX)
+@diseno("pantalon_dos_pinzas", "#ffcfb3", ABAJO_BOX)
 def _(L):
     F = Figura("canela", "negro", "lado", "#4a2a20"); T = Tela("#3a3944")
     ex = "".join(doblez([(CX + m * x, 173), (CX + m * (x + 1.4), 186), (CX + m * (x + 3), 204)], T, 2.4, 1) for m in (1, -1) for x in (11, 18)) + "".join(linea([(CX + m * 12, 176), (CX + m * 19, 250), (CX + m * 21, 330), (CX + m * 20, 432)], T.lt, .8, .5) + doblez([(CX + m * 28, 220), (CX + m * 31, 320), (CX + m * 30, 430)], T, 4.6, .6) for m in (1, -1)) + doblez([(CX - 30, 212), (CX - 31, 300), (CX - 33, 420)], T, 4, .4, .5, True)
@@ -248,7 +248,7 @@ def _(L):
     return F.atras() + F.cuerpo(False) + pantalon_liso(L, Tela("#8d8f99")) + F.brazo() + cam + cu + prenda(L, g, T, 6, extra=ex) + botones_h(CX + 2.8, [144, 156, 168, 180, 191], "#e8d9b8", 1.7) + F.cabeza()
 
 
-@diseno("chaleco_cruzado", "#ffd32e", ARRIBA_BOX)
+@diseno("chaleco_cruzado", "#f2635a", ARRIBA_BOX)
 def _(L):
     F = Figura("oscura", "negro", "rizo", barba="sombra"); T = Tela("#5a5f6e", "rayitas", "#868c9c")
     cam, cu = camisa_abajo(L, Tela("#d7e4f2"))
@@ -259,7 +259,7 @@ def _(L):
     return F.atras() + F.cuerpo(False) + pantalon_liso(L, Tela("#5a5f6e")) + F.brazo() + cam + cu + prenda(L, g, T, 6, extra=ex) + b + F.cabeza()
 
 
-@diseno("chaleco_trabajo", "#ffcfb3", ARRIBA_BOX)
+@diseno("chaleco_trabajo", "#f5a524", ARRIBA_BOX)
 def _(L):
     F = Figura("clara", "cobre", "chongo", barba="barba"); T = Tela("#446a94"); hilo = "#f0b46a"
     g = base([(CX, 116, 1), (CX + 10, 98), (CX + 15, hombro(15) - 1.4, 1)] + hombro_linea(16, 37) + [(CX + 38, hombro(38) - 1.6, 1), (CX + 35.4, 108), (CX + 36, 122), (CX + 39, 134, 1), (CX + 37, 170), (CX + 37.4, 214, 1), (CX, 217)])
@@ -292,7 +292,7 @@ def _(L):
     return F.atras() + F.cuerpo(False) + pantalon_liso(L, Tela("#efe3d0")) + F.brazo() + mg + prenda(L, g, T, 6, extra=ex) + botones_h(CX, [124, 144, 164, 184, 204]) + cu + F.cabeza()
 
 
-@diseno("camisa_manga_larga", "#d6c8f5", ARRIBA_BOX)
+@diseno("camisa_manga_larga", "#2f7d6b", ARRIBA_BOX)
 def _(L):
     F = Figura("clara", "cafe", "corto", barba="sombra"); T = Tela("#b9d0ea")
     g = base([(CX, 98, 1), (CX + 10.6, 80, 1)] + hombro_linea(11, 41) + sisa_manga() + [(CX + 36.6, 152), (CX + 34.6, 182), (CX + 35.6, 206), (CX + 27, 218), (CX + 12, 224), (CX, 224)])
@@ -333,7 +333,7 @@ def sudadera_base(L, T, Tr=None, cuello=True, y1=206):
     return s
 
 
-@diseno("sudadera", "#ffd32e", ARRIBA_BOX)
+@diseno("sudadera", "#33407a", ARRIBA_BOX)
 def _(L):
     F = Figura("clara", "miel", "lado", barba="barba"); T = Tela("#4b7f6a")
     return F.atras() + F.cuerpo(False) + pantalon_liso(L, Tela("#efe3d0")) + F.brazo() + sudadera_base(L, T) + F.cabeza()
@@ -382,7 +382,7 @@ def _(L):
     return F.atras() + F.cuerpo(False) + pantalon_liso(L, Tela("#6b4a34")) + F.brazo() + mg + prenda(L, g, T, 6, extra=ex) + botones_h(CX, [114, 134, 154, 174, 194, 212], "#e6d6ba", 1.6) + cu + F.cabeza()
 
 
-@diseno("camisa_cuello_mao", "#ffcfb3", ARRIBA_BOX)
+@diseno("camisa_cuello_mao", "#33407a", ARRIBA_BOX)
 def _(L):
     F = Figura("clara", "cobre", "rizo", barba="sombra"); T = Tela("#8fb3a5")
     g = base([(CX, 100, 1), (CX + 10.4, 81, 1)] + hombro_linea(11, 41) + sisa_manga() + [(CX + 37.6, 152), (CX + 36, 184), (CX + 37, 208), (CX + 28, 219), (CX + 12, 225), (CX, 225)])
@@ -396,7 +396,7 @@ def _(L):
     return F.atras() + F.cuerpo(False) + pantalon_liso(L, Tela("#efe3d0")) + F.brazo() + mi + mg + vu + prenda(L, g, T, 6, extra=ex) + botones_h(CX, [108, 128, 148, 168, 188, 208], "#f8f0e0") + cu + F.cabeza()
 
 
-@diseno("sobrecamisa", "#d6c8f5", ARRIBA_BOX)
+@diseno("sobrecamisa", "#bcd3f2", ARRIBA_BOX)
 def _(L):
     F = Figura("oscura", "negro", "chongo", barba="barba"); T = Tela("#b5713f", "cuadros", "#5a2f1c")
     s = playera(L, BLANCO, 214)

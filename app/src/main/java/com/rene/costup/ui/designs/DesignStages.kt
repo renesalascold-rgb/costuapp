@@ -108,9 +108,9 @@ private fun Line() = HorizontalDivider(Modifier.padding(horizontal = 20.dp), col
 
 fun LazyListScope.buy(items: List<ShopItem>, sheet: DesignSheet, width: Int, bought: Set<String>, onWidth: (Int) -> Unit, onToggle: (String) -> Unit) {
     item(key = "ancho") {
-        SectionTitle("Ancho de tu tela")
+        SectionTitle("Ancho de tu tela, en centímetros")
         Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            listOf(90, 115, 140, 150, 180).forEach { w -> Choice("$w cm", w == width, { onWidth(w) }) }
+            listOf(90, 115, 140, 150, 180).forEach { w -> Choice("$w", w == width, { onWidth(w) }) }
         }
     }
     items(items, key = { "compra_" + it.id }) { i ->
