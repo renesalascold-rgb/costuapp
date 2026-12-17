@@ -29,12 +29,17 @@ class TailoringTest {
         body(104.0, 120.0, 31.0, 104.0, 118.0, 43.0, 42.0),
         body(62.0, 86.0, 25.0, 98.0, 80.0, 38.5, 35.0),
     )
-    private val womenTrousers = listOf(TrouserBlock.HighWaist, TrouserBlock.Palazzo, TrouserBlock.ShortWomen)
-    private val bodices = listOf(BodiceBlock.Shell, BodiceBlock.ShortSleeve, BodiceBlock.DressA, BodiceBlock.DressFitted)
+    private val womenTrousers = listOf(TrouserBlock.HighWaist, TrouserBlock.Palazzo, TrouserBlock.ShortWomen, TrouserBlock.Flared, TrouserBlock.Culotte)
+    private val bodices = listOf(BodiceBlock.Shell, BodiceBlock.ShortSleeve, BodiceBlock.PuffSleeve, BodiceBlock.DressA, BodiceBlock.DressFitted)
 
-    private val allTrousers = trousers + listOf(TrouserBlock.Straight, TrouserBlock.Elastic, TrouserBlock.Bermuda, TrouserBlock.ShortMen)
+    private val allTrousers = trousers + listOf(
+        TrouserBlock.Straight, TrouserBlock.Elastic, TrouserBlock.Bermuda, TrouserBlock.ShortMen, TrouserBlock.Cargo, TrouserBlock.Jogger, TrouserBlock.Boxer,
+    )
     private val vests = listOf(VestBlock.Classic, VestBlock.DoubleBreasted, VestBlock.Work)
-    private val shirts = listOf(ShirtBlock.Tee, ShirtBlock.Cuban, ShirtBlock.LongSleeve)
+    private val shirts = listOf(
+        ShirtBlock.Tee, ShirtBlock.Polo, ShirtBlock.Cuban, ShirtBlock.Guayabera, ShirtBlock.Band, ShirtBlock.LongSleeve, ShirtBlock.Overshirt,
+        ShirtBlock.Sweatshirt, ShirtBlock.Hoodie, ShirtBlock.Bomber,
+    )
 
     private fun Piece.len(r: IntRange) = r.sumOf { outline[it].length() }
 
@@ -49,7 +54,7 @@ class TailoringTest {
 
     @Test
     fun pantalon_cinturaCerradaMideCinturaMasHolgura() {
-        for (m in bodies) for (b in trousers + TrouserBlock.Straight + TrouserBlock.Bermuda) {
+        for (m in bodies) for (b in trousers + TrouserBlock.Straight + TrouserBlock.Bermuda + TrouserBlock.Cargo) {
             val (f, t, band) = b.draft(m).pieces
             val front = f.len(0..0) - f.pleats.sumOf { it.from.dist(it.to) }
             val back = t.len(0..0) - t.darts.sumOf { it.legA.dist(it.legB) }
@@ -238,9 +243,9 @@ class TailoringTest {
             val (f, t, band) = b.draft(m).pieces
             assertEquals("${b.name}: costado", f.len(1..3), t.len(1..3), 0.05)
             assertEquals("${b.name}: entrepierna", f.len(5..6) - 0.5, t.len(5..6), 0.05)
-            val open = f.len(0..0) - f.pleats.sumOf { it.from.dist(it.to) } + t.len(0..0) - t.darts.sumOf { it.legA.dist(it.legB) }
+            val open = f.len(0..0) - f.pleats.sumOf { it.from.dist(it.to) } + t.len(0..0) - (f.darts + t.darts).sumOf { it.legA.dist(it.legB) }
             assertEquals("${b.name}: pretina", open, band.points.getValue("cb").y - band.points.getValue("cf").y, 0.05)
-            if (b == TrouserBlock.HighWaist) assertEquals(m.getValue(MeasurementKey.WAIST) + 2.0, 2 * open, 0.05)
+            if (b in listOf(TrouserBlock.HighWaist, TrouserBlock.Flared, TrouserBlock.Culotte)) assertEquals(m.getValue(MeasurementKey.WAIST) + 2.0, 2 * open, 0.05)
         }
     }
 
@@ -286,7 +291,7 @@ class TailoringTest {
             assertEquals("${b.name}: costado", e.len(3..k - 4), f.len(3..3) + f.len(5..n - 4), 0.1)
             assertEquals("${b.name}: busto", m.getValue(MeasurementKey.CHEST) + b.ease, 2 * (f.points.getValue("side").x + e.points.getValue("side").x), 0.01)
             assertTrue("${b.name}: cadera", 2 * (f.points.getValue("hip").x + e.points.getValue("hip").x) >= m.getValue(MeasurementKey.HIP) + 4.99)
-            p.firstOrNull { it.name == "Manga" }?.let { s ->
+            p.firstOrNull { it.name == "Manga" }?.takeIf { b.arm == BodiceBlock.Arm.SHORT }?.let { s ->
                 assertEquals("${b.name}: copa", f.len(1..2) + e.len(1..2) + b.capEase, s.len(0..1), 0.1)
             }
         }

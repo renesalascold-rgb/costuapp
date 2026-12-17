@@ -5,13 +5,31 @@
       "definicion": "Pieza de metal con ojo por donde pasa el hilo. Las de máquina se eligen por número (grosor) y tipo según la tela."
     },
     {
+      "termino": "Aletilla",
+      "definicion": "Tira doblada en la orilla del frente donde van los botones y los ojales."
+    },
+    {
       "termino": "Alfiler",
       "definicion": "Sujeta temporalmente las telas antes de coser. Se colocan perpendiculares al borde."
+    },
+    {
+      "termino": "Alforza",
+      "mexico": "alforza o pespunte de adorno",
+      "definicion": "Doblez angosto cosido a lo largo, pegado a su orilla. Las guayaberas llevan varias juntas al frente."
     },
     {
       "termino": "Bies",
       "mexico": "bies o sesgo",
       "definicion": "Dirección diagonal a 45° respecto al hilo de la tela; en esa dirección la tela estira. También se llama así a la tira cortada en esa dirección."
+    },
+    {
+      "termino": "Bragueta",
+      "definicion": "Abertura delantera del pantalón, normalmente con cierre."
+    },
+    {
+      "termino": "Canesú",
+      "mexico": "canesú o bata",
+      "definicion": "Pieza de los hombros, arriba de la espalda. En las camisas va doble."
     },
     {
       "termino": "Canilla",
@@ -28,6 +46,10 @@
       "definicion": "Cinta con dientes y jalador para abrir y cerrar una abertura."
     },
     {
+      "termino": "Copa de la manga",
+      "definicion": "La curva de arriba de la manga, la que se cose a la sisa."
+    },
+    {
       "termino": "Costura",
       "definicion": "Línea de puntadas que une dos o más piezas de tela."
     },
@@ -36,17 +58,21 @@
       "definicion": "La cara bonita de la tela, la que queda por fuera de la prenda."
     },
     {
-      "termino": "Revés de la tela",
-      "definicion": "La cara interior de la tela."
-    },
-    {
       "termino": "Descosedor",
       "definicion": "Herramienta con punta y cuchilla pequeña para cortar puntadas y abrir ojales."
+    },
+    {
+      "termino": "Dientes de arrastre",
+      "definicion": "Dientes metálicos bajo el prensatelas que avanzan la tela en cada puntada."
     },
     {
       "termino": "Dobladillo",
       "mexico": "bastilla",
       "definicion": "Doblez cosido en el borde de una prenda (por ejemplo, el bajo del pantalón) para terminarlo."
+    },
+    {
+      "termino": "Entrepierna",
+      "definicion": "Costura interior de la pierna del pantalón; también la medida desde la entrepierna hasta el bajo."
     },
     {
       "termino": "Entretela",
@@ -55,6 +81,14 @@
     {
       "termino": "Escuadrar",
       "definicion": "En el trazo de moldes, trazar una línea a 90° de otra."
+    },
+    {
+      "termino": "Forro",
+      "definicion": "Tela ligera que va por dentro para que la prenda resbale y no se vean las costuras."
+    },
+    {
+      "termino": "Fruncir",
+      "definicion": "Recoger una orilla larga con hilos hasta que mida lo mismo que otra más corta."
     },
     {
       "termino": "Gis de sastre",
@@ -75,6 +109,11 @@
       "definicion": "En el pantalón, la línea vertical del centro de cada pierna; coincide con el hilo de la tela y es donde se plancha la raya."
     },
     {
+      "termino": "Manta",
+      "mexico": "manta (prueba en manta)",
+      "definicion": "Tela de algodón económica que se usa para hacer una prueba de la prenda antes de cortar la tela definitiva."
+    },
+    {
       "termino": "Margen de costura",
       "definicion": "Distancia entre la línea de costura y el borde cortado. En la app es de 1.5 cm por defecto."
     },
@@ -84,25 +123,29 @@
       "definicion": "Plantilla de papel con la forma de cada pieza de la prenda."
     },
     {
-      "termino": "Manta",
-      "mexico": "manta (prueba en manta)",
-      "definicion": "Tela de algodón económica que se usa para hacer una prueba de la prenda antes de cortar la tela definitiva."
-    },
-    {
       "termino": "Ojal",
       "definicion": "Abertura reforzada con puntadas por donde pasa el botón."
+    },
+    {
+      "termino": "Olán",
+      "mexico": "olán (en España: volante)",
+      "definicion": "Tira de tela fruncida o cortada en curva que se cose como adorno o para dar vuelo."
     },
     {
       "termino": "Orillo",
       "definicion": "Borde de fábrica a lo largo de la tela, que no se deshilacha."
     },
     {
-      "termino": "Piquete",
-      "definicion": "Pequeña marca en el borde del molde y la tela para hacer coincidir las piezas al coserlas. Por convención, uno en el delantero y dos en el trasero."
+      "termino": "Peplum",
+      "definicion": "Olán corto que sale de la cintura de una blusa o un saco."
     },
     {
       "termino": "Pinza",
-      "definicion": "Doblez cosido en forma de triángulo que da forma a la prenda, por ejemplo en la cintura del pantalón."
+      "definicion": "Doblez cosido en forma de triángulo que da forma a la prenda, por ejemplo en la cintura o en el busto."
+    },
+    {
+      "termino": "Piquete",
+      "definicion": "Pequeña marca en el borde del molde y la tela para hacer coincidir las piezas al coserlas. Por convención, uno en el delantero y dos en el trasero."
     },
     {
       "termino": "Planchar abierto",
@@ -114,29 +157,64 @@
       "definicion": "Pieza de la máquina que presiona la tela contra los dientes de arrastre. Hay prensatelas para cierre, ojal, sobrehilado, etc."
     },
     {
-      "termino": "Dientes de arrastre",
-      "definicion": "Dientes metálicos bajo el prensatelas que avanzan la tela en cada puntada."
+      "termino": "Presilla",
+      "definicion": "Aro pequeño de hilo o tela que hace de ojal."
     },
     {
       "termino": "Pretina",
       "definicion": "Tira que termina la cintura del pantalón o la falda."
     },
     {
-      "termino": "Bragueta",
-      "definicion": "Abertura delantera del pantalón, normalmente con cierre."
-    },
-    {
       "termino": "Puntada",
       "definicion": "Cada vuelta del hilo que entra y sale de la tela."
+    },
+    {
+      "termino": "Puño",
+      "definicion": "Tira que cierra la boca de la manga o de la pierna."
+    },
+    {
+      "termino": "Raglán",
+      "definicion": "Manga que se une al cuerpo con una costura diagonal, del cuello a la axila."
     },
     {
       "termino": "Remate",
       "definicion": "Puntadas en reversa al inicio y al final de una costura para que no se deshaga."
     },
     {
+      "termino": "Revés de la tela",
+      "definicion": "La cara interior de la tela."
+    },
+    {
+      "termino": "Rib",
+      "mexico": "rib o cárdigan",
+      "definicion": "Tejido elástico acanalado para cuellos, puños y cinturas."
+    },
+    {
+      "termino": "Sisa",
+      "definicion": "Abertura del cuerpo de la prenda donde va la manga."
+    },
+    {
       "termino": "Sobrehilado",
       "mexico": "sobrehilado; a la máquina especial se le dice overlock",
       "definicion": "Puntada que envuelve el borde cortado para que no se deshilache."
+    },
+    {
+      "termino": "Tabla",
+      "mexico": "tabla o tablón",
+      "definicion": "Doblez ancho y parejo, planchado, que da amplitud a una falda o a la espalda de una camisa."
+    },
+    {
+      "termino": "Talle",
+      "definicion": "Distancia de la nuca o del hombro a la cintura."
+    },
+    {
+      "termino": "Tela de punto",
+      "mexico": "jersey, felpa o piqué",
+      "definicion": "Tela tejida con lazadas, que estira. Se cose con aguja de punta de bola."
+    },
+    {
+      "termino": "Tela plana",
+      "definicion": "Tela de hilos cruzados que casi no estira: popelina, lino, gabardina, mezclilla."
     },
     {
       "termino": "Tensión",
@@ -147,17 +225,25 @@
       "definicion": "Palanca de la máquina que sube y baja jalando el hilo superior en cada puntada."
     },
     {
+      "termino": "Tirilla",
+      "definicion": "Tira entretelada que levanta el cuello de una camisa. Sola, es un cuello mao."
+    },
+    {
       "termino": "Tiro",
       "definicion": "Costura curva que va de la cintura delantera a la trasera pasando por la entrepierna. También la medida de altura de asiento."
     },
     {
-      "termino": "Entrepierna",
-      "definicion": "Costura interior de la pierna del pantalón; también la medida desde la entrepierna hasta el bajo."
+      "termino": "Trabilla",
+      "mexico": "presilla o trabilla",
+      "definicion": "Tira pequeña cosida a la pretina por donde pasa el cinturón."
     },
     {
-      "termino": "Trabilla",
-      "mexico": "presilla o trabilla [verificar]",
-      "definicion": "Tira pequeña cosida a la pretina por donde pasa el cinturón."
+      "termino": "Túnel",
+      "definicion": "Doblez cosido por donde pasa un resorte o un cordón."
+    },
+    {
+      "termino": "Vista",
+      "definicion": "Pieza que se cose a una orilla y se voltea hacia adentro para que quede limpia."
     },
     {
       "termino": "Volante",

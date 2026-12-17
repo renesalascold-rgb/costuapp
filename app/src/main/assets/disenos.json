@@ -1,0 +1,1229 @@
+{
+  "disenos": {
+    "vestido_cruzado": {
+      "nivel": "Intermedio",
+      "tiempo_min": 540,
+      "telas": [
+        "Viscosa",
+        "Crepé",
+        "Popelina suave"
+      ],
+      "evita": "Telas tiesas: el cruce se abre y la falda no cae.",
+      "aguja": "70/10",
+      "merceria": [
+        "1 broche de presión",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "armar-cruzado",
+      "tecnicas": [
+        "pinza",
+        "bies",
+        "dobladillo"
+      ]
+    },
+    "vestido_vuelo": {
+      "nivel": "Intermedio",
+      "tiempo_min": 540,
+      "telas": [
+        "Popelina",
+        "Algodón estampado",
+        "Jacquard ligero"
+      ],
+      "evita": "Telas pesadas: el vuelo jala la cintura hacia abajo.",
+      "aguja": "80/12",
+      "merceria": [
+        "Cierre invisible de 55 cm",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "armar-corte-cintura",
+      "tecnicas": [
+        "pinza",
+        "cierre-centrado",
+        "dobladillo"
+      ]
+    },
+    "vestido_linea_a": {
+      "nivel": "Intermedio",
+      "tiempo_min": 360,
+      "telas": [
+        "Popelina gruesa",
+        "Lino",
+        "Gabardina ligera"
+      ],
+      "evita": "Telas muy delgadas: pierde la forma.",
+      "aguja": "80/12",
+      "merceria": [
+        "1 botón pequeño",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "blusa-vestido",
+      "tecnicas": [
+        "pinza",
+        "bies"
+      ]
+    },
+    "vestido_globo": {
+      "nivel": "Intermedio",
+      "tiempo_min": 600,
+      "telas": [
+        "Popelina",
+        "Lino",
+        "Cuadrillé de algodón"
+      ],
+      "evita": "Telas con mucha caída: la manga se desinfla.",
+      "aguja": "80/12",
+      "merceria": [
+        "Cierre invisible de 55 cm",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "armar-corte-cintura",
+      "tecnicas": [
+        "fruncir",
+        "pinza",
+        "cierre-centrado"
+      ]
+    },
+    "vestido_camisero": {
+      "nivel": "Avanzado",
+      "tiempo_min": 780,
+      "telas": [
+        "Popelina",
+        "Chambray",
+        "Lino"
+      ],
+      "evita": "Telas que se deshilachan mucho: lleva muchas orillas.",
+      "aguja": "80/12",
+      "merceria": [
+        "Unos 14 botones de 11 mm. El molde marca cuántos",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "armar-camisera",
+      "tecnicas": [
+        "ojal",
+        "boton",
+        "bolsillo-parche"
+      ]
+    },
+    "vestido_olanes": {
+      "nivel": "Intermedio",
+      "tiempo_min": 540,
+      "telas": [
+        "Viscosa",
+        "Plumeti",
+        "Popelina ligera"
+      ],
+      "evita": "Telas gruesas: el fruncido hace bulto.",
+      "aguja": "70/10",
+      "merceria": [
+        "1 botón pequeño",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "armar-olanes",
+      "tecnicas": [
+        "fruncir",
+        "bies",
+        "pinza"
+      ]
+    },
+    "vestido_lencero": {
+      "nivel": "Intermedio",
+      "tiempo_min": 360,
+      "telas": [
+        "Satín",
+        "Crepé satinado",
+        "Viscosa"
+      ],
+      "evita": "Telas sin caída, como la popelina: al sesgo se ven tiesas.",
+      "aguja": "70/10",
+      "merceria": [
+        "Hilo de poliéster",
+        "Papel delgado para cortar sin que resbale"
+      ],
+      "tutorial": "armar-tirantes",
+      "tecnicas": [
+        "bies",
+        "costura-francesa",
+        "dobladillo"
+      ]
+    },
+    "vestido_campesino": {
+      "nivel": "Básico",
+      "tiempo_min": 300,
+      "telas": [
+        "Manta de cielo",
+        "Popelina",
+        "Lino"
+      ],
+      "evita": "Telas gruesas: el resorte no las recoge bien.",
+      "aguja": "80/12",
+      "merceria": [
+        "Resorte de 1 cm",
+        "Resorte de 2 cm",
+        "Hilos de bordar (opcional)",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "armar-campesina",
+      "tecnicas": [
+        "resorte-tunel",
+        "dobladillo"
+      ]
+    },
+    "vestido_entallado": {
+      "nivel": "Avanzado",
+      "tiempo_min": 600,
+      "telas": [
+        "Crepé con cuerpo",
+        "Gabardina ligera",
+        "Casimir"
+      ],
+      "evita": "Telas muy delgadas: marcan todas las costuras.",
+      "aguja": "80/12",
+      "merceria": [
+        "Cierre invisible de 55 cm",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "blusa-vestido",
+      "tecnicas": [
+        "pinza",
+        "cierre-centrado",
+        "punto-escondido"
+      ]
+    },
+    "blusa_manga_globo": {
+      "nivel": "Intermedio",
+      "tiempo_min": 360,
+      "telas": [
+        "Popelina",
+        "Viscosa",
+        "Plumeti"
+      ],
+      "evita": "Telas pesadas: la manga se cae.",
+      "aguja": "70/10",
+      "merceria": [
+        "1 botón pequeño",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "armar-manga-globo",
+      "tecnicas": [
+        "fruncir",
+        "bies",
+        "pinza"
+      ]
+    },
+    "blusa_cruzada": {
+      "nivel": "Intermedio",
+      "tiempo_min": 420,
+      "telas": [
+        "Viscosa",
+        "Crepé",
+        "Popelina suave"
+      ],
+      "evita": "Telas tiesas: el cruce se abre.",
+      "aguja": "70/10",
+      "merceria": [
+        "1 broche de presión",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "armar-cruzado",
+      "tecnicas": [
+        "bies",
+        "pinza"
+      ]
+    },
+    "blusa_campesina": {
+      "nivel": "Básico",
+      "tiempo_min": 240,
+      "telas": [
+        "Manta de cielo",
+        "Popelina",
+        "Lino"
+      ],
+      "evita": "Telas gruesas: el resorte no las recoge bien.",
+      "aguja": "80/12",
+      "merceria": [
+        "Resorte de 1 cm",
+        "Hilos de bordar (opcional)",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "armar-campesina",
+      "tecnicas": [
+        "resorte-tunel",
+        "dobladillo"
+      ]
+    },
+    "camisa_mujer": {
+      "nivel": "Avanzado",
+      "tiempo_min": 660,
+      "telas": [
+        "Popelina",
+        "Oxford",
+        "Chambray"
+      ],
+      "evita": "Satín, si es tu primera camisa: resbala al coser el cuello.",
+      "aguja": "80/12",
+      "merceria": [
+        "Unos 11 botones de 11 mm. El molde marca cuántos",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "armar-camisera",
+      "tecnicas": [
+        "ojal",
+        "boton",
+        "pinza"
+      ]
+    },
+    "top_tirantes": {
+      "nivel": "Intermedio",
+      "tiempo_min": 180,
+      "telas": [
+        "Crepé satinado",
+        "Viscosa",
+        "Popelina suave"
+      ],
+      "evita": "Telas gruesas: el bies hace bulto en el escote.",
+      "aguja": "70/10",
+      "merceria": [
+        "Hilo de poliéster"
+      ],
+      "tutorial": "armar-tirantes",
+      "tecnicas": [
+        "bies",
+        "pinza",
+        "costura-francesa"
+      ]
+    },
+    "blusa_peplum": {
+      "nivel": "Intermedio",
+      "tiempo_min": 480,
+      "telas": [
+        "Popelina",
+        "Crepé con cuerpo",
+        "Jacquard ligero"
+      ],
+      "evita": "Telas muy suaves: el olán se pega al cuerpo.",
+      "aguja": "80/12",
+      "merceria": [
+        "Cierre invisible de 50 cm",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "armar-corte-cintura",
+      "tecnicas": [
+        "pinza",
+        "cierre-centrado"
+      ]
+    },
+    "blusa_sin_manga": {
+      "nivel": "Intermedio",
+      "tiempo_min": 240,
+      "telas": [
+        "Viscosa",
+        "Popelina",
+        "Lino"
+      ],
+      "evita": "Telas tiesas: no asientan en el escote.",
+      "aguja": "80/12",
+      "merceria": [
+        "1 botón pequeño",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "blusa-vestido",
+      "tecnicas": [
+        "pinza",
+        "bies"
+      ]
+    },
+    "blusa_manga_corta": {
+      "nivel": "Intermedio",
+      "tiempo_min": 300,
+      "telas": [
+        "Viscosa",
+        "Popelina",
+        "Lino"
+      ],
+      "evita": "Telas tiesas: la manga queda parada.",
+      "aguja": "80/12",
+      "merceria": [
+        "1 botón pequeño",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "blusa-vestido",
+      "tecnicas": [
+        "pinza",
+        "bies"
+      ]
+    },
+    "blusa_kimono": {
+      "nivel": "Básico",
+      "tiempo_min": 120,
+      "telas": [
+        "Viscosa",
+        "Popelina delgada",
+        "Gasa"
+      ],
+      "evita": "Telas tiesas: jalan en la axila.",
+      "aguja": "70/10",
+      "merceria": [
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "blusa-kimono",
+      "tecnicas": [
+        "costura-recta",
+        "bies",
+        "dobladillo"
+      ]
+    },
+    "falda_linea_a": {
+      "nivel": "Básico",
+      "tiempo_min": 300,
+      "telas": [
+        "Gabardina",
+        "Mezclilla",
+        "Lino"
+      ],
+      "evita": "Telas muy delgadas: pierde la forma.",
+      "aguja": "80/12",
+      "merceria": [
+        "Cierre de 20 cm",
+        "1 broche o botón",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "falda-cierre",
+      "tecnicas": [
+        "pinza",
+        "cierre-centrado",
+        "dobladillo"
+      ]
+    },
+    "falda_cruzada": {
+      "nivel": "Básico",
+      "tiempo_min": 270,
+      "telas": [
+        "Popelina",
+        "Lino",
+        "Viscosa"
+      ],
+      "evita": "Telas muy ligeras: el viento la abre.",
+      "aguja": "80/12",
+      "merceria": [
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "armar-falda-cruzada",
+      "tecnicas": [
+        "pinza",
+        "ojal",
+        "dobladillo"
+      ]
+    },
+    "falda_media_campana": {
+      "nivel": "Intermedio",
+      "tiempo_min": 270,
+      "telas": [
+        "Popelina",
+        "Crepé",
+        "Gabardina ligera"
+      ],
+      "evita": "Rayas y cuadros: no casan en los costados.",
+      "aguja": "80/12",
+      "merceria": [
+        "Cierre de 20 cm",
+        "1 broche o botón",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "falda-cierre",
+      "tecnicas": [
+        "cierre-centrado",
+        "dobladillo"
+      ]
+    },
+    "falda_campana": {
+      "nivel": "Intermedio",
+      "tiempo_min": 300,
+      "telas": [
+        "Viscosa",
+        "Crepé",
+        "Popelina"
+      ],
+      "evita": "Telas pesadas: cuelgan y jalan la pretina.",
+      "aguja": "80/12",
+      "merceria": [
+        "Cierre de 20 cm",
+        "1 broche o botón",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "falda-cierre",
+      "tecnicas": [
+        "cierre-centrado",
+        "dobladillo"
+      ]
+    },
+    "falda_tableada": {
+      "nivel": "Intermedio",
+      "tiempo_min": 420,
+      "telas": [
+        "Gabardina ligera",
+        "Casimir",
+        "Tela escocesa"
+      ],
+      "evita": "Telas que no guardan el planchado: las tablas se abren.",
+      "aguja": "80/12",
+      "merceria": [
+        "Cierre invisible de 20 cm",
+        "1 broche o botón",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "armar-falda-tableada",
+      "tecnicas": [
+        "cierre-centrado",
+        "dobladillo"
+      ]
+    },
+    "falda_satinada": {
+      "nivel": "Básico",
+      "tiempo_min": 180,
+      "telas": [
+        "Satín",
+        "Crepé satinado",
+        "Viscosa"
+      ],
+      "evita": "Telas sin caída: al sesgo se ven tiesas.",
+      "aguja": "70/10",
+      "merceria": [
+        "Resorte de 3 cm",
+        "Hilo de poliéster"
+      ],
+      "tutorial": "armar-falda-satinada",
+      "tecnicas": [
+        "resorte-tunel",
+        "dobladillo"
+      ]
+    },
+    "falda_sirena": {
+      "nivel": "Intermedio",
+      "tiempo_min": 420,
+      "telas": [
+        "Crepé con cuerpo",
+        "Gabardina ligera",
+        "Casimir"
+      ],
+      "evita": "Telas muy delgadas: no sostienen el vuelo de abajo.",
+      "aguja": "80/12",
+      "merceria": [
+        "Cierre invisible de 20 cm",
+        "1 broche o botón",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "armar-falda-sirena",
+      "tecnicas": [
+        "cierre-centrado",
+        "dobladillo"
+      ]
+    },
+    "falda_olanes": {
+      "nivel": "Básico",
+      "tiempo_min": 180,
+      "telas": [
+        "Popelina",
+        "Viscosa",
+        "Manta de cielo"
+      ],
+      "evita": "Telas gruesas: el fruncido hace bulto.",
+      "aguja": "80/12",
+      "merceria": [
+        "Resorte de 3 cm",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "falda-olanes",
+      "tecnicas": [
+        "fruncir",
+        "resorte-tunel"
+      ]
+    },
+    "falda_recta": {
+      "nivel": "Intermedio",
+      "tiempo_min": 360,
+      "telas": [
+        "Casimir",
+        "Gabardina con licra",
+        "Crepé con cuerpo"
+      ],
+      "evita": "Telas flojas: se deforman al sentarte.",
+      "aguja": "80/12",
+      "merceria": [
+        "Cierre invisible de 20 cm",
+        "1 broche o botón",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "falda-cierre",
+      "tecnicas": [
+        "pinza",
+        "cierre-centrado",
+        "punto-escondido"
+      ]
+    },
+    "palazzo_resorte": {
+      "nivel": "Básico",
+      "tiempo_min": 180,
+      "telas": [
+        "Viscosa",
+        "Crepé",
+        "Lino suave"
+      ],
+      "evita": "Telas tiesas: la pierna se ve cuadrada.",
+      "aguja": "80/12",
+      "merceria": [
+        "Resorte de 3 a 3.5 cm",
+        "Cordón de 1.4 m (opcional)",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "pantalon-resorte",
+      "tecnicas": [
+        "resorte-tunel",
+        "dobladillo"
+      ]
+    },
+    "pantalon_acampanado": {
+      "nivel": "Intermedio",
+      "tiempo_min": 480,
+      "telas": [
+        "Gabardina con licra",
+        "Mezclilla con licra",
+        "Casimir"
+      ],
+      "evita": "Telas sin cuerpo: la campana no abre.",
+      "aguja": "90/14",
+      "merceria": [
+        "Cierre de 18 cm",
+        "Botón o gancho",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "pantalon-pinzas",
+      "tecnicas": [
+        "cierre-centrado",
+        "pinza",
+        "dobladillo"
+      ]
+    },
+    "pantalon_culotte": {
+      "nivel": "Intermedio",
+      "tiempo_min": 480,
+      "telas": [
+        "Lino",
+        "Crepé grueso",
+        "Gabardina ligera"
+      ],
+      "evita": "Telas muy rígidas: la pierna queda parada.",
+      "aguja": "80/12",
+      "merceria": [
+        "Cierre de 18 cm",
+        "Botón o gancho",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "pantalon-pinzas",
+      "tecnicas": [
+        "cierre-centrado",
+        "pinza",
+        "dobladillo"
+      ]
+    },
+    "pantalon_tiro_alto": {
+      "nivel": "Intermedio",
+      "tiempo_min": 480,
+      "telas": [
+        "Casimir",
+        "Gabardina ligera",
+        "Crepé grueso"
+      ],
+      "evita": "Telas muy delgadas: marcan los bolsillos.",
+      "aguja": "80/12",
+      "merceria": [
+        "Cierre de 18 cm",
+        "Botón o gancho",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "pantalon-pinzas",
+      "tecnicas": [
+        "cierre-centrado",
+        "pinza",
+        "dobladillo"
+      ]
+    },
+    "short_resorte_mujer": {
+      "nivel": "Básico",
+      "tiempo_min": 150,
+      "telas": [
+        "Lino",
+        "Popelina",
+        "Viscosa"
+      ],
+      "evita": "Telas gruesas: el resorte no las recoge.",
+      "aguja": "80/12",
+      "merceria": [
+        "Resorte de 3 a 3.5 cm",
+        "Cordón de 1.4 m (opcional)",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "pantalon-resorte",
+      "tecnicas": [
+        "resorte-tunel",
+        "dobladillo"
+      ]
+    },
+    "pantalon_basico": {
+      "nivel": "Avanzado",
+      "tiempo_min": 300,
+      "telas": [
+        "Gabardina",
+        "Mezclilla ligera",
+        "Casimir"
+      ],
+      "evita": "Telas con licra: este molde es para tela firme.",
+      "aguja": "80/12",
+      "merceria": [
+        "Cierre de 18 cm",
+        "Botón o gancho",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "pantalon-completo",
+      "tecnicas": [
+        "pinza",
+        "cierre-centrado",
+        "bolsillo-parche"
+      ]
+    },
+    "chaleco_mujer": {
+      "nivel": "Avanzado",
+      "tiempo_min": 600,
+      "telas": [
+        "Lino con cuerpo",
+        "Casimir",
+        "Gabardina"
+      ],
+      "evita": "Telas con caída: los picos no se sostienen.",
+      "aguja": "80/12",
+      "merceria": [
+        "4 botones de 18 mm",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "armar-chaleco-mujer",
+      "tecnicas": [
+        "pinza",
+        "ojal",
+        "boton"
+      ]
+    },
+    "kimono_abierto": {
+      "nivel": "Básico",
+      "tiempo_min": 180,
+      "telas": [
+        "Viscosa",
+        "Gasa",
+        "Satín"
+      ],
+      "evita": "Telas tiesas: las mangas no caen.",
+      "aguja": "70/10",
+      "merceria": [
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "armar-kimono-abierto",
+      "tecnicas": [
+        "costura-francesa",
+        "dobladillo"
+      ]
+    },
+    "guayabera": {
+      "nivel": "Avanzado",
+      "tiempo_min": 840,
+      "telas": [
+        "Lino",
+        "Algodón ligero",
+        "Mezcla de lino"
+      ],
+      "evita": "Telas gruesas: las alforzas no se marcan.",
+      "aguja": "80/12",
+      "merceria": [
+        "9 botones de 11 mm",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "armar-guayabera",
+      "tecnicas": [
+        "bolsillo-parche",
+        "ojal",
+        "boton"
+      ]
+    },
+    "camisa_cubana": {
+      "nivel": "Intermedio",
+      "tiempo_min": 420,
+      "telas": [
+        "Viscosa estampada",
+        "Lino",
+        "Popelina"
+      ],
+      "evita": "Telas tiesas: el cuello no abre bien.",
+      "aguja": "80/12",
+      "merceria": [
+        "5 botones de 11 mm",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "camisa-hombre",
+      "tecnicas": [
+        "bolsillo-parche",
+        "ojal",
+        "boton"
+      ]
+    },
+    "camisa_cuello_mao": {
+      "nivel": "Intermedio",
+      "tiempo_min": 480,
+      "telas": [
+        "Lino",
+        "Popelina",
+        "Manta"
+      ],
+      "evita": "Telas muy gruesas: la tirilla molesta en el cuello.",
+      "aguja": "80/12",
+      "merceria": [
+        "Unos 9 botones de 11 mm. El molde marca cuántos",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "camisa-hombre",
+      "tecnicas": [
+        "ojal",
+        "boton"
+      ]
+    },
+    "camisa_manga_larga": {
+      "nivel": "Avanzado",
+      "tiempo_min": 600,
+      "telas": [
+        "Popelina",
+        "Oxford",
+        "Chambray"
+      ],
+      "evita": "Telas resbalosas, si es tu primera camisa.",
+      "aguja": "80/12",
+      "merceria": [
+        "Unos 9 botones de 11 mm. El molde marca cuántos",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "camisa-hombre",
+      "tecnicas": [
+        "bolsillo-parche",
+        "ojal",
+        "boton"
+      ]
+    },
+    "sobrecamisa": {
+      "nivel": "Intermedio",
+      "tiempo_min": 600,
+      "telas": [
+        "Gabardina",
+        "Pana",
+        "Franela gruesa"
+      ],
+      "evita": "Telas delgadas: pierde el cuerpo de chamarra.",
+      "aguja": "90/14",
+      "merceria": [
+        "9 botones de 17 mm",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "camisa-hombre",
+      "tecnicas": [
+        "bolsillo-parche",
+        "ojal",
+        "boton"
+      ]
+    },
+    "playera_basica": {
+      "nivel": "Básico",
+      "tiempo_min": 150,
+      "telas": [
+        "Jersey de algodón",
+        "Jersey con licra"
+      ],
+      "evita": "Tela plana: no pasa por la cabeza.",
+      "aguja": "80/12 de punta de bola",
+      "merceria": [
+        "Hilo de poliéster"
+      ],
+      "tutorial": "playera-basica",
+      "tecnicas": [
+        "tela-punto",
+        "zigzag"
+      ]
+    },
+    "playera_polo": {
+      "nivel": "Intermedio",
+      "tiempo_min": 300,
+      "telas": [
+        "Piqué",
+        "Jersey grueso de algodón"
+      ],
+      "evita": "Jersey muy delgado: la aletilla se arruga.",
+      "aguja": "80/12 de punta de bola",
+      "merceria": [
+        "2 botones de 11 mm",
+        "Hilo de poliéster"
+      ],
+      "tutorial": "armar-polo",
+      "tecnicas": [
+        "tela-punto",
+        "ojal",
+        "boton"
+      ]
+    },
+    "playera_sin_manga": {
+      "nivel": "Básico",
+      "tiempo_min": 120,
+      "telas": [
+        "Jersey de algodón",
+        "Jersey con licra"
+      ],
+      "evita": "Tela plana: no pasa por la cabeza.",
+      "aguja": "80/12 de punta de bola",
+      "merceria": [
+        "Hilo de poliéster"
+      ],
+      "tutorial": "armar-playera-sin-manga",
+      "tecnicas": [
+        "tela-punto",
+        "zigzag"
+      ]
+    },
+    "pantalon_dos_pinzas": {
+      "nivel": "Intermedio",
+      "tiempo_min": 480,
+      "telas": [
+        "Lana fría",
+        "Gabardina ligera",
+        "Viscosa con caída"
+      ],
+      "evita": "Telas tiesas: las pinzas no caen.",
+      "aguja": "80/12",
+      "merceria": [
+        "Cierre de 18 cm",
+        "Botón o gancho",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "pantalon-pinzas",
+      "tecnicas": [
+        "cierre-centrado",
+        "dobladillo"
+      ]
+    },
+    "pantalon_una_pinza": {
+      "nivel": "Intermedio",
+      "tiempo_min": 480,
+      "telas": [
+        "Lana fría",
+        "Casimir",
+        "Gabardina ligera"
+      ],
+      "evita": "Telas que no guardan el planchado: se pierde la raya.",
+      "aguja": "80/12",
+      "merceria": [
+        "Cierre de 18 cm",
+        "Botón o gancho",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "pantalon-pinzas",
+      "tecnicas": [
+        "cierre-centrado",
+        "dobladillo"
+      ]
+    },
+    "pantalon_cargo": {
+      "nivel": "Avanzado",
+      "tiempo_min": 600,
+      "telas": [
+        "Gabardina",
+        "Loneta ligera",
+        "Ripstop de algodón"
+      ],
+      "evita": "Telas delgadas: los bolsillos cuelgan.",
+      "aguja": "90/14",
+      "merceria": [
+        "Cierre de 18 cm",
+        "Botón de 18 mm",
+        "2 botones o broches para las tapas",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "pantalon-pinzas",
+      "tecnicas": [
+        "bolsillo-cargo",
+        "cierre-centrado",
+        "ojal"
+      ]
+    },
+    "pantalon_barril": {
+      "nivel": "Intermedio",
+      "tiempo_min": 480,
+      "telas": [
+        "Mezclilla",
+        "Gabardina",
+        "Lino grueso"
+      ],
+      "evita": "Telas con mucha caída: la pierna no hace curva.",
+      "aguja": "90/14",
+      "merceria": [
+        "Cierre de 18 cm",
+        "Botón o gancho",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "pantalon-pinzas",
+      "tecnicas": [
+        "cierre-centrado",
+        "dobladillo"
+      ]
+    },
+    "pantalon_recto": {
+      "nivel": "Intermedio",
+      "tiempo_min": 420,
+      "telas": [
+        "Gabardina",
+        "Casimir",
+        "Mezclilla ligera"
+      ],
+      "evita": "Telas muy delgadas: marcan los bolsillos.",
+      "aguja": "80/12",
+      "merceria": [
+        "Cierre de 18 cm",
+        "Botón o gancho",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "pantalon-pinzas",
+      "tecnicas": [
+        "cierre-centrado",
+        "pinza",
+        "dobladillo"
+      ]
+    },
+    "jogger": {
+      "nivel": "Básico",
+      "tiempo_min": 210,
+      "telas": [
+        "French terry",
+        "Felpa ligera",
+        "Gabardina con licra"
+      ],
+      "evita": "Telas muy gruesas: hacen bulto en la cintura.",
+      "aguja": "90/14 de punta de bola",
+      "merceria": [
+        "Resorte de 3 a 3.5 cm",
+        "Cordón de 1.4 m",
+        "Hilo de poliéster"
+      ],
+      "tutorial": "pantalon-resorte",
+      "tecnicas": [
+        "tela-punto",
+        "resorte-tunel"
+      ]
+    },
+    "pantalon_resorte": {
+      "nivel": "Básico",
+      "tiempo_min": 180,
+      "telas": [
+        "Lino",
+        "Gabardina suave",
+        "Popelina gruesa"
+      ],
+      "evita": "Telas muy gruesas: hacen bulto en la cintura.",
+      "aguja": "80/12",
+      "merceria": [
+        "Resorte de 3 a 3.5 cm",
+        "Cordón de 1.4 m (opcional)",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "pantalon-resorte",
+      "tecnicas": [
+        "resorte-tunel",
+        "dobladillo"
+      ]
+    },
+    "bermuda_pinza": {
+      "nivel": "Intermedio",
+      "tiempo_min": 420,
+      "telas": [
+        "Gabardina",
+        "Lino",
+        "Casimir ligero"
+      ],
+      "evita": "Telas muy delgadas: marcan los bolsillos.",
+      "aguja": "80/12",
+      "merceria": [
+        "Cierre de 18 cm",
+        "Botón o gancho",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "pantalon-pinzas",
+      "tecnicas": [
+        "cierre-centrado",
+        "dobladillo"
+      ]
+    },
+    "short_resorte_hombre": {
+      "nivel": "Básico",
+      "tiempo_min": 150,
+      "telas": [
+        "Lino",
+        "Popelina gruesa",
+        "French terry"
+      ],
+      "evita": "Telas muy gruesas: hacen bulto en la cintura.",
+      "aguja": "80/12",
+      "merceria": [
+        "Resorte de 3 a 3.5 cm",
+        "Cordón de 1.4 m (opcional)",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "pantalon-resorte",
+      "tecnicas": [
+        "resorte-tunel",
+        "dobladillo"
+      ]
+    },
+    "boxer_tela": {
+      "nivel": "Básico",
+      "tiempo_min": 90,
+      "telas": [
+        "Popelina",
+        "Algodón",
+        "Franela delgada"
+      ],
+      "evita": "Telas ásperas o con costuras gruesas.",
+      "aguja": "70/10",
+      "merceria": [
+        "Resorte de 3 cm",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "pantalon-resorte",
+      "tecnicas": [
+        "resorte-tunel",
+        "dobladillo"
+      ]
+    },
+    "chaleco_clasico": {
+      "nivel": "Intermedio",
+      "tiempo_min": 420,
+      "telas": [
+        "Casimir",
+        "Lana fría",
+        "Lino grueso"
+      ],
+      "evita": "Telas con caída: los picos no se sostienen.",
+      "aguja": "80/12",
+      "merceria": [
+        "5 botones de 15 a 18 mm",
+        "Hebilla ajustadora de 2 cm",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "chaleco-clasico",
+      "tecnicas": [
+        "pinza",
+        "ojal",
+        "punto-escondido"
+      ]
+    },
+    "chaleco_cruzado": {
+      "nivel": "Avanzado",
+      "tiempo_min": 480,
+      "telas": [
+        "Casimir",
+        "Lana fría",
+        "Gabardina"
+      ],
+      "evita": "Telas delgadas: el cruce se arruga.",
+      "aguja": "80/12",
+      "merceria": [
+        "6 botones de 18 mm",
+        "Hebilla ajustadora de 2 cm",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "chaleco-clasico",
+      "tecnicas": [
+        "pinza",
+        "ojal",
+        "punto-escondido"
+      ]
+    },
+    "chaleco_trabajo": {
+      "nivel": "Intermedio",
+      "tiempo_min": 360,
+      "telas": [
+        "Mezclilla",
+        "Loneta ligera",
+        "Gabardina"
+      ],
+      "evita": "Telas delgadas: los bolsillos jalan.",
+      "aguja": "90/14",
+      "merceria": [
+        "5 botones metálicos de 17 mm",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "chaleco-clasico",
+      "tecnicas": [
+        "bolsillo-parche",
+        "ojal"
+      ]
+    },
+    "sudadera": {
+      "nivel": "Intermedio",
+      "tiempo_min": 240,
+      "telas": [
+        "Felpa",
+        "French terry"
+      ],
+      "evita": "Telas sin elasticidad: no pasa por la cabeza.",
+      "aguja": "90/14 de punta de bola",
+      "merceria": [
+        "Hilo de poliéster"
+      ],
+      "tutorial": "armar-sudadera",
+      "tecnicas": [
+        "tela-punto",
+        "zigzag"
+      ]
+    },
+    "sudadera_capucha": {
+      "nivel": "Intermedio",
+      "tiempo_min": 360,
+      "telas": [
+        "Felpa",
+        "French terry"
+      ],
+      "evita": "Telas sin elasticidad: no pasa por la cabeza.",
+      "aguja": "90/14 de punta de bola",
+      "merceria": [
+        "Cordón de 1.4 m",
+        "2 ojillos metálicos",
+        "Hilo de poliéster"
+      ],
+      "tutorial": "armar-sudadera",
+      "tecnicas": [
+        "tela-punto",
+        "bolsillo-parche",
+        "zigzag"
+      ]
+    },
+    "chamarra_bomber": {
+      "nivel": "Avanzado",
+      "tiempo_min": 840,
+      "telas": [
+        "Gabardina",
+        "Nylon",
+        "Satín grueso"
+      ],
+      "evita": "Telas muy elásticas: el cierre hace ondas.",
+      "aguja": "90/14",
+      "merceria": [
+        "Cierre separable. El molde dice el largo",
+        "Hilo del color de la tela"
+      ],
+      "tutorial": "armar-bomber",
+      "tecnicas": [
+        "cierre-centrado",
+        "punto-escondido"
+      ]
+    }
+  }
+}

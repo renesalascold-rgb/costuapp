@@ -4,7 +4,7 @@
       "nombre": "Tela",
       "trucos": [
         "Prelava la tela como la lavarás después: así encoge antes de cortar y no después de coser.",
-        "Para encontrar el derecho, revisa el orillo: a veces trae letras o agujeritos que se sienten lisos por el derecho [verificar en cada tela].",
+        "Para encontrar el derecho, compara las dos caras con buena luz: el color y el dibujo se ven más nítidos por el derecho. Si se ven iguales, elige una y úsala en todas las piezas.",
         "Corta siempre con la flecha del hilo paralela al orillo; mide en dos puntos de la flecha para confirmarlo.",
         "Para tu primer pantalón usa una tela de algodón de grosor medio y sin elasticidad: es más fácil de coser que la mezclilla gruesa o las telas resbalosas.",
         "Guarda los retazos: sirven para probar la tensión, el largo de puntada y los ojales."
@@ -18,7 +18,7 @@
         "Al empezar, sujeta los dos hilos hacia atrás durante las primeras puntadas para que no se enreden abajo.",
         "Si la máquina hace nudos por debajo, casi siempre es el hilo de arriba: vuelve a enhebrar con el prensatelas arriba.",
         "Gira el volante solo hacia ti.",
-        "Limpia la pelusa de la zona de la canilla con un pincel; revisa en tu manual si tu máquina necesita aceite [verificar]."
+        "Limpia la pelusa de la zona de la canilla con un pincel. Tu manual dice si la máquina lleva aceite y dónde."
       ]
     },
     {
@@ -37,9 +37,30 @@
         "Reserva tus tijeras de tela solo para tela; el papel les quita filo.",
         "Antes de cortar, acomoda todas las piezas sobre la tela y revisa que quepan.",
         "Corta con la tela plana sobre la mesa, sin levantarla.",
-        "Marca los piquetes con un corte pequeño hacia afuera o con gis; no cortes hacia adentro del margen.",
+        "Marca los piquetes con gis o con un cortecito de 3 mm, y que nunca llegue a la costura.",
         "Revisa el cuadro de prueba de 10 × 10 cm del PDF antes de recortar el molde.",
         "Para piezas en espejo, corta con la tela doblada derecho con derecho; así sale una pieza derecha y una izquierda."
+      ]
+    },
+    {
+      "nombre": "Ajuste",
+      "trucos": [
+        "Cose primero una prueba en manta. Cuesta poco y ahí se corrige todo.",
+        "Si la blusa jala en el busto, le falta largo al delantero, no ancho: mide tu talle delantero y vuelve a sacar el molde.",
+        "Si el escote se abre, hazle una pinza chica en la orilla de la prueba y pásala al molde.",
+        "Si el pantalón hace arrugas hacia la entrepierna, baja medio centímetro la curva del tiro.",
+        "Pruébate la prenda con los zapatos y la ropa interior que vas a usar.",
+        "Corrige un lado, pásalo al molde y recorta el otro igual."
+      ]
+    },
+    {
+      "nombre": "Tela de punto",
+      "trucos": [
+        "Usa aguja de punta de bola: aparta los hilos en lugar de romperlos.",
+        "Si la orilla sale ondulada, baja la presión del prensatelas o pon papel de seda debajo.",
+        "El rib se corta más corto que el escote y se estira al coserlo.",
+        "Corta la tela de punto al día siguiente de comprarla: suele venir estirada del rollo.",
+        "Cose una tira angosta de la misma tela en los hombros para que no se cuelguen."
       ]
     }
   ]

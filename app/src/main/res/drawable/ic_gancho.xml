@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Se genera con arte/iconos_barra.py. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M12,9.2V8.7C12,7.7 12.7,7.2 13.3,6.7C14,6.2 14.4,5.5 14.4,4.700A2.400,2.400 0 1 0 9.600,4.700" android:strokeColor="#FF000000" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    <path android:pathData="M12,9.200L20.800,15.600C22,16.500 21.400,18.300 19.900,18.300H4.100C2.600,18.300 2,16.500 3.200,15.600Z" android:strokeColor="#FF000000" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+</vector>

@@ -1,29 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Icono dibujado a mano: aguja con hilo formando una puntada. -->
+<!-- Icono de Costup: el hilo forma un gancho, pasa por la aguja y sigue en puntadas. Se genera con arte/icono_final.py. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- aguja -->
-    <path
-        android:fillColor="#FF5D4037"
-        android:pathData="M72,28 L76,32 L42,74 L36,78 L38,72 Z" />
-    <!-- ojo de la aguja -->
-    <path
-        android:fillColor="#FFF3E9DC"
-        android:pathData="M70,32 L72,34 L66,41 L64,39 Z" />
-    <!-- hilo -->
-    <path
-        android:strokeColor="#FFC0392B"
-        android:strokeWidth="2.5"
-        android:fillColor="#00000000"
-        android:strokeLineCap="round"
-        android:pathData="M67,37 C58,30 46,36 50,46 C54,56 40,60 34,52" />
-    <!-- puntadas -->
-    <path
-        android:strokeColor="#FF5D4037"
-        android:strokeWidth="2.5"
-        android:strokeLineCap="round"
-        android:pathData="M30,84 L38,84 M44,84 L52,84 M58,84 L66,84 M72,84 L80,84" />
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.86"
+        android:scaleY="0.86"
+        android:translateX="-0.6"
+        android:translateY="0.9">
+        <path
+            android:pathData="M54,45.5C54,40.6 60.6,39.4 60.6,32.6A6.6,6.6 0 1 0 47.4,32.6"
+            android:strokeColor="#FFD32E"
+            android:strokeWidth="5.0"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M54,45.5L32,59.2C26.4,62.7 25.6,66.4 28.8,70"
+            android:strokeColor="#FFD32E"
+            android:strokeWidth="5.0"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M79.4,70.4C79.4,76.6 77.4,80.4 71.6,80.4L66,80.4"
+            android:strokeColor="#FFD32E"
+            android:strokeWidth="4.0"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M58.6,80.4H52.4M45,80.4H38.8"
+            android:strokeColor="#FFD32E"
+            android:strokeWidth="4.0"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:fillColor="#FFFDF8"
+            android:fillType="evenOdd"
+            android:pathData="M23.4,70C32.4,67.64 47.4,66.30 59.4,65.70L81.7,65.70A4.3,4.3 0 0 1 81.7,74.30L59.4,74.30C47.4,73.70 32.4,72.36 23.4,70ZM75.32,68.28A1.72,1.72 0 0 0 75.32,71.72L81.08,71.72A1.72,1.72 0 0 0 81.08,68.28Z" />
+        <path
+            android:pathData="M54,45.5L76,59.2C80.6,62.1 81.6,65.2 79.8,69"
+            android:strokeColor="#FFD32E"
+            android:strokeWidth="5.0"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
 </vector>

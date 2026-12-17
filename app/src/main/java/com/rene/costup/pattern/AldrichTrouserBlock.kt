@@ -36,7 +36,7 @@ object AldrichTrouserBlock : PatternBlock {
     override val name = "Pantalón básico"
     override val gender = Gender.WOMEN
     override val summary = "Recto, con pinzas cosidas. Solo el bloque base."
-    override val garment = Garment.BASIC
+    override val type = GarmentType.TROUSERS
     override val method = "Winifred Aldrich – bloque de pantalón básico (Metric Pattern Cutting for Women's Wear)"
     override val required = listOf(
         MeasurementKey.WAIST,

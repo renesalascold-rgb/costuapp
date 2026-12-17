@@ -21,7 +21,6 @@ sealed class VestBlock(
     final override val id: String,
     final override val name: String,
     final override val summary: String,
-    final override val garment: Garment,
     /** Holgura total en el pecho y mínima en la cintura. */
     val chestEase: Double,
     val waistEase: Double,
@@ -38,20 +37,21 @@ sealed class VestBlock(
 ) : PatternBlock {
 
     data object Classic : VestBlock(
-        "chaleco_clasico", "Chaleco clásico", "Escote en V, cinco botones y picos al frente.", Garment.VEST,
+        "chaleco_clasico", "Chaleco clásico", "Escote en V, cinco botones y picos al frente.",
         chestEase = 8.0, waistEase = 7.0, overlap = 1.8, rows = 5, points = true,
     )
 
     data object DoubleBreasted : VestBlock(
-        "chaleco_cruzado", "Chaleco cruzado", "Seis botones en dos filas y bajo recto.", Garment.VEST_DOUBLE,
+        "chaleco_cruzado", "Chaleco cruzado", "Seis botones en dos filas y bajo recto.",
         chestEase = 8.0, waistEase = 7.0, overlap = 6.5, rows = 3, double = true, breakDy = 2.0,
     )
 
     data object Work : VestBlock(
-        "chaleco_trabajo", "Chaleco de trabajo", "Holgado, con bolsillos de parche. Sin pinzas.", Garment.VEST_WORK,
+        "chaleco_trabajo", "Chaleco de trabajo", "Holgado, con bolsillos de parche. Sin pinzas.",
         chestEase = 14.0, waistEase = 12.0, overlap = 2.0, rows = 5, fitted = false, breakDy = -7.0, extraLength = 6.0,
     )
 
+    final override val type = GarmentType.VESTS
     override val method = "Trazado propio de Costup con proporciones de sastrería. Cose primero una prueba en manta."
     override val required = listOf(
         MeasurementKey.CHEST, MeasurementKey.WAIST, MeasurementKey.BACK_LENGTH, MeasurementKey.SHOULDERS,
@@ -212,7 +212,7 @@ sealed class VestBlock(
             strip("Bolsillo de parche", "Cortar 2. Margen de 3 cm arriba", PATCH_W, PATCH_H, mapOf(Fabric.MAIN to 2), fold = false, top = 3.0),
         ) else listOf(
             strip("Cartera de bolsillo", "Cortar 2. Doblar a lo largo", 6.0, 13.0, mapOf(Fabric.MAIN to 2, Fabric.INTERFACING to 2)),
-            strip("Cinta ajustadora", "Cortar 2. Doblar a lo largo", 5.0, 30.0, mapOf(Fabric.LINING to 2)),
+            Parts.strip("Cinta ajustadora", "Cortar 2. Doblar a lo largo", 5.0, 30.0, mapOf(Fabric.LINING to 2), fold = true),
         )
         if (m[MeasurementKey.NECK] == null) warnings += "Sin la medida de cuello se usó una estimada (%.0f cm).".format(neck)
         if (abs(tipX - (shoulders / 2 - 3.0)) > 0.01) warnings += "La espalda es muy angosta para tu cuello. Revisa esas dos medidas."

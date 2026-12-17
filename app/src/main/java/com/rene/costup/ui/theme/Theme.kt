@@ -9,6 +9,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -25,8 +26,15 @@ object Taller {
     val RedDeep = Color(0xFF6E1218)
     val Tape = Color(0xFFFFD32E)
     val Ink = Color(0xFF241314)
+    val Navy = Color(0xFF33407A)
     val Paper = Color(0xFFFFFFFF)
     val PaperPiece = Color(0xFFFBF1EF)
+}
+
+/** Tinta o blanco: el que mejor se lee sobre [field]. */
+fun onField(field: Color): Color {
+    val l = field.luminance() + 0.05f
+    return if (l / (Taller.Ink.luminance() + 0.05f) >= 1.05f / l) Taller.Ink else Color.White
 }
 
 private val Light = lightColorScheme(

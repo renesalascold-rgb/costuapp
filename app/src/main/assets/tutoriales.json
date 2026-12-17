@@ -2,38 +2,45 @@
   "rutas": [
     {
       "id": "maquina",
-      "nombre": "1. Tu máquina de coser",
+      "nombre": "Tu máquina de coser",
+      "corto": "Máquina",
       "descripcion": "Enhebrar, preparar la canilla y ajustar la tensión."
     },
     {
       "id": "mano",
-      "nombre": "2. Puntadas a mano",
+      "nombre": "Puntadas a mano",
+      "corto": "A mano",
       "descripcion": "Lo básico para hilvanar, coser firme y hacer bastillas invisibles."
     },
     {
       "id": "costuras",
-      "nombre": "3. Costuras y acabados",
-      "descripcion": "Costura recta, zigzag, sobrehilado, costura francesa y dobladillos."
+      "nombre": "Costuras y acabados",
+      "corto": "Costuras",
+      "descripcion": "Costura recta, zigzag, dobladillos, fruncidos, bies, resorte y tela de punto."
     },
     {
       "id": "detalles",
-      "nombre": "4. Cierres, botones, pinzas y bolsillos",
-      "descripcion": "Los detalles que lleva un pantalón."
+      "nombre": "Cierres, botones, pinzas y bolsillos",
+      "corto": "Detalles",
+      "descripcion": "Los detalles que hacen que una prenda se vea terminada."
     },
     {
       "id": "pantalon",
-      "nombre": "5. Armado de un pantalón",
-      "descripcion": "Todo junto: del molde impreso al pantalón terminado."
+      "nombre": "Pantalones y shorts",
+      "corto": "Pantalones",
+      "descripcion": "Para mujer y hombre, con resorte o con bragueta."
     },
     {
       "id": "sastreria",
-      "nombre": "6. Pantalones, chalecos y camisas",
-      "descripcion": "El orden de armado de los moldes de hombre de la app."
+      "nombre": "Arma ropa de hombre",
+      "corto": "Hombre",
+      "descripcion": "El orden de armado de camisas, playeras, chalecos, sudaderas y la chamarra."
     },
     {
       "id": "mujer",
-      "nombre": "7. Faldas, blusas y vestidos",
-      "descripcion": "El orden de armado de los moldes de mujer de la app."
+      "nombre": "Arma ropa de mujer",
+      "corto": "Mujer",
+      "descripcion": "El orden de armado de vestidos, blusas, faldas, chaleco y kimono."
     }
   ],
   "tutoriales": [
@@ -43,6 +50,7 @@
       "titulo": "Enhebrar el hilo superior",
       "nivel": "Básico",
       "tiempo_min": 15,
+      "portada": "enhebrado",
       "materiales": [
         "Máquina de coser",
         "Hilo",
@@ -58,7 +66,7 @@
           "ilustracion": "carrete"
         },
         {
-          "texto": "Baja el hilo por el canal frontal, rodea el disco de tensión y súbelo hasta el tira-hilo (la palanca que sube y baja). Pásalo por su ranura u ojo como indique el manual [verificar en tu manual].",
+          "texto": "Baja el hilo por el canal frontal, rodea el disco de tensión y súbelo hasta el tira-hilo (la palanca que sube y baja). Pásalo por su ranura u ojo.",
           "ilustracion": "enhebrado"
         },
         {
@@ -66,7 +74,7 @@
           "ilustracion": "enhebrado"
         },
         {
-          "texto": "Enhebra la aguja. En la mayoría de las máquinas domésticas va de frente hacia atrás, pero algunas van de lado [verificar en tu manual]. Deja unos 10 cm de hilo libre.",
+          "texto": "Enhebra la aguja. En la mayoría de las máquinas domésticas va de frente hacia atrás, pero algunas van de lado: revísalo en tu manual. Deja unos 10 cm de hilo libre.",
           "ilustracion": "aguja_enhebrar"
         },
         {
@@ -81,6 +89,7 @@
       "titulo": "Devanar y colocar la canilla",
       "nivel": "Básico",
       "tiempo_min": 15,
+      "portada": "canilla_colocar",
       "materiales": [
         "Máquina de coser",
         "Canilla del modelo de tu máquina",
@@ -88,7 +97,7 @@
       ],
       "pasos": [
         {
-          "texto": "Usa canillas del tipo que pide tu máquina; una canilla de otro modelo puede verse igual y causar puntadas malas [verificar en tu manual].",
+          "texto": "Usa canillas del tipo que pide tu máquina; una canilla de otro modelo puede verse igual y causar puntadas malas.",
           "ilustracion": "canilla_colocar"
         },
         {
@@ -96,7 +105,7 @@
           "ilustracion": "canilla_devanar"
         },
         {
-          "texto": "Pisa el pedal a velocidad media. En muchas máquinas hay que desembragar el volante (girando su perilla) para que la aguja no se mueva; otras lo hacen solas [verificar en tu manual]. El devanador se detiene cuando la canilla está llena.",
+          "texto": "Pisa el pedal a velocidad media. En muchas máquinas hay que desembragar el volante (girando su perilla) para que la aguja no se mueva; otras lo hacen solas. El devanador se detiene cuando la canilla está llena.",
           "ilustracion": "canilla_devanar"
         },
         {
@@ -104,7 +113,7 @@
           "ilustracion": "maquina"
         },
         {
-          "texto": "Coloca la canilla en su caja o alojamiento con el hilo saliendo en el sentido que marca el manual o la tapa de la máquina [verificar en tu manual] y pásalo por la ranura de tensión.",
+          "texto": "Coloca la canilla en su caja o alojamiento con el hilo saliendo en el sentido que marca el manual o la tapa de la máquina, y pásalo por la ranura de tensión.",
           "ilustracion": "canilla_colocar"
         },
         {
@@ -119,6 +128,7 @@
       "titulo": "Ajustar la tensión del hilo",
       "nivel": "Básico",
       "tiempo_min": 20,
+      "portada": "tension",
       "materiales": [
         "Retazos de la tela que vas a usar",
         "Hilo de dos colores distintos"
@@ -137,7 +147,7 @@
           "ilustracion": "tension"
         },
         {
-          "texto": "Mueve la perilla de a medio número y vuelve a probar. La tensión de la canilla casi nunca hay que tocarla [verificar en tu manual].",
+          "texto": "Mueve la perilla de a medio número y vuelve a probar. La tensión de la canilla casi nunca hay que tocarla.",
           "ilustracion": "tension"
         },
         {
@@ -152,6 +162,7 @@
       "titulo": "Enhebrar a mano, nudo e hilván",
       "nivel": "Básico",
       "tiempo_min": 15,
+      "portada": "hilvan",
       "materiales": [
         "Aguja de mano",
         "Hilo",
@@ -182,6 +193,7 @@
       "titulo": "Punto atrás",
       "nivel": "Básico",
       "tiempo_min": 20,
+      "portada": "punto_atras",
       "materiales": [
         "Aguja de mano",
         "Hilo",
@@ -212,6 +224,7 @@
       "titulo": "Punto escondido para bastillas",
       "nivel": "Básico",
       "tiempo_min": 25,
+      "portada": "punto_escondido",
       "materiales": [
         "Aguja de mano",
         "Hilo del color de la tela",
@@ -242,6 +255,7 @@
       "titulo": "Costura recta y remate",
       "nivel": "Básico",
       "tiempo_min": 20,
+      "portada": "costura_recta",
       "materiales": [
         "Máquina enhebrada",
         "Retazos",
@@ -277,6 +291,7 @@
       "titulo": "Puntada zigzag",
       "nivel": "Básico",
       "tiempo_min": 15,
+      "portada": "zigzag",
       "materiales": [
         "Máquina con zigzag",
         "Retazos"
@@ -302,6 +317,7 @@
       "titulo": "Sobrehilado con zigzag",
       "nivel": "Básico",
       "tiempo_min": 15,
+      "portada": "sobrehilado",
       "materiales": [
         "Máquina con zigzag",
         "Tijeras"
@@ -316,7 +332,7 @@
           "ilustracion": "sobrehilado"
         },
         {
-          "texto": "Si tu máquina trae prensatelas de sobrehilado, úsalo: mantiene el borde plano [verificar en tu manual].",
+          "texto": "Si tu máquina trae prensatelas de sobrehilado, úsalo: mantiene el borde plano.",
           "ilustracion": "sobrehilado"
         },
         {
@@ -331,6 +347,7 @@
       "titulo": "Costura francesa",
       "nivel": "Intermedio",
       "tiempo_min": 30,
+      "portada": "costura_francesa_1",
       "materiales": [
         "Tela delgada",
         "Máquina",
@@ -366,6 +383,7 @@
       "titulo": "Dobladillo (bastilla) doble a máquina",
       "nivel": "Básico",
       "tiempo_min": 25,
+      "portada": "dobladillo",
       "materiales": [
         "Plancha",
         "Alfileres",
@@ -391,11 +409,162 @@
       ]
     },
     {
+      "id": "fruncir",
+      "ruta": "costuras",
+      "titulo": "Fruncir tela",
+      "nivel": "Básico",
+      "tiempo_min": 20,
+      "portada": "fruncir",
+      "materiales": [
+        "Retazo de tela ligera",
+        "Hilo",
+        "Alfileres"
+      ],
+      "pasos": [
+        {
+          "texto": "Pon la puntada más larga de tu máquina y afloja un poco la tensión del hilo de arriba.",
+          "ilustracion": "tension"
+        },
+        {
+          "texto": "Cose dos líneas paralelas dentro del margen: una a 5 mm de la orilla y otra a 1 cm. No remates y deja colas de 10 cm.",
+          "ilustracion": "fruncir_lineas"
+        },
+        {
+          "texto": "Divide en cuatro partes la orilla que vas a fruncir y la orilla donde va cosida. Marca con alfileres.",
+          "ilustracion": "alfileres"
+        },
+        {
+          "texto": "Jala los dos hilos de abajo al mismo tiempo, de las puntas hacia el centro, hasta que las dos orillas midan lo mismo.",
+          "ilustracion": "fruncir"
+        },
+        {
+          "texto": "Reparte las arrugas con los dedos y cose con puntada normal. Deja el fruncido hacia arriba para ver cómo queda.",
+          "ilustracion": "fruncir"
+        },
+        {
+          "texto": "Saca con el descosedor los hilos largos que se vean por el derecho.",
+          "ilustracion": "descosedor"
+        }
+      ]
+    },
+    {
+      "id": "bies",
+      "ruta": "costuras",
+      "titulo": "Rematar un escote con bies",
+      "nivel": "Intermedio",
+      "tiempo_min": 35,
+      "portada": "bies",
+      "materiales": [
+        "Tela ligera para las tiras",
+        "Regla y gis",
+        "Alfileres",
+        "Plancha"
+      ],
+      "pasos": [
+        {
+          "texto": "Corta las tiras a 45° del orillo. Al sesgo la tela estira y sigue la curva sin arrugarse.",
+          "ilustracion": "sesgo"
+        },
+        {
+          "texto": "Si te falta largo, une dos tiras en diagonal. Plancha la costura abierta.",
+          "ilustracion": "bies_unir"
+        },
+        {
+          "texto": "Prende la tira al escote, derecho con derecho, y cose. En la curva hacia adentro estira un poco la tira, nunca la prenda.",
+          "ilustracion": "bies"
+        },
+        {
+          "texto": "Haz cortes pequeños en el margen de la curva, sin llegar a la costura.",
+          "ilustracion": "piquetes"
+        },
+        {
+          "texto": "Voltea la tira hacia el revés, dobla la orilla hacia adentro y plancha.",
+          "ilustracion": "planchar"
+        },
+        {
+          "texto": "Cose por el revés a 2 mm de la orilla doblada.",
+          "ilustracion": "bies"
+        }
+      ]
+    },
+    {
+      "id": "resorte-tunel",
+      "ruta": "costuras",
+      "titulo": "Poner resorte en un túnel",
+      "nivel": "Básico",
+      "tiempo_min": 25,
+      "portada": "resorte",
+      "materiales": [
+        "Resorte",
+        "Seguro",
+        "Alfileres",
+        "Plancha"
+      ],
+      "pasos": [
+        {
+          "texto": "Dobla la orilla 1 cm y plancha. Vuelve a doblar el ancho del resorte más 5 mm.",
+          "ilustracion": "dobladillo"
+        },
+        {
+          "texto": "Cose junto al doblez de abajo y deja 5 cm sin coser.",
+          "ilustracion": "resorte"
+        },
+        {
+          "texto": "Prende un seguro en una punta del resorte y pásalo por el túnel. Sujeta la otra punta con un alfiler para que no se meta.",
+          "ilustracion": "resorte"
+        },
+        {
+          "texto": "Pruébate la prenda y ajusta. Encima las puntas 2 cm y cóselas en cuadro.",
+          "ilustracion": "resorte_unir"
+        },
+        {
+          "texto": "Cierra la abertura estirando el resorte mientras coses.",
+          "ilustracion": "costura_recta"
+        }
+      ]
+    },
+    {
+      "id": "tela-punto",
+      "ruta": "costuras",
+      "titulo": "Coser tela de punto",
+      "nivel": "Básico",
+      "tiempo_min": 25,
+      "portada": "rib",
+      "materiales": [
+        "Retazo de jersey o felpa",
+        "Aguja de punta de bola",
+        "Hilo de poliéster"
+      ],
+      "pasos": [
+        {
+          "texto": "Cambia a una aguja de punta de bola. La normal rompe el tejido y deja agujeros.",
+          "ilustracion": "aguja_enhebrar"
+        },
+        {
+          "texto": "Usa un zigzag angosto: de 0.5 a 1 mm de ancho y 2.5 mm de largo.",
+          "ilustracion": "zigzag"
+        },
+        {
+          "texto": "Guía la tela sin estirarla. Si la orilla sale ondulada, la estás jalando.",
+          "ilustracion": "maquina"
+        },
+        {
+          "texto": "Estira la costura terminada. Si truena un hilo, haz el zigzag un poco más ancho.",
+          "ilustracion": "zigzag"
+        },
+        {
+          "texto": "Para el bajo usa aguja doble o dos zigzags paralelos.",
+          "ilustracion": "dobladillo"
+        }
+      ]
+    },
+    {
       "id": "cierre-centrado",
       "ruta": "detalles",
       "titulo": "Pegar un cierre centrado",
       "nivel": "Intermedio",
       "tiempo_min": 40,
+      "portada": "cierre",
       "materiales": [
         "Cierre",
         "Prensatelas para cierre",
@@ -431,6 +600,7 @@
       "titulo": "Pegar un botón",
       "nivel": "Básico",
       "tiempo_min": 15,
+      "portada": "boton",
       "materiales": [
         "Botón",
         "Aguja",
@@ -462,6 +632,7 @@
       "titulo": "Ojal a máquina",
       "nivel": "Intermedio",
       "tiempo_min": 25,
+      "portada": "ojal",
       "materiales": [
         "Máquina con programa de ojal",
         "Entretela",
@@ -470,7 +641,7 @@
       ],
       "pasos": [
         {
-          "texto": "Marca el largo del ojal. Una regla común es diámetro del botón más su grosor [verificar con una prueba].",
+          "texto": "Marca el largo del ojal. Una regla común es diámetro del botón más su grosor. Confírmalo con una prueba.",
           "ilustracion": "marcar"
         },
         {
@@ -478,7 +649,7 @@
           "ilustracion": "ojal"
         },
         {
-          "texto": "Pon el prensatelas de ojal y usa el programa de tu máquina (de 1 o de 4 pasos, según el modelo) [verificar en tu manual]. Prueba primero en un retazo con las mismas capas.",
+          "texto": "Pon el prensatelas de ojal y usa el programa de tu máquina (de 1 o de 4 pasos, según el modelo). Prueba primero en un retazo con las mismas capas.",
           "ilustracion": "ojal"
         },
         {
@@ -493,6 +664,7 @@
       "titulo": "Coser una pinza",
       "nivel": "Intermedio",
       "tiempo_min": 20,
+      "portada": "pinza",
       "materiales": [
         "Gis o marcador para tela",
         "Alfileres",
@@ -513,7 +685,7 @@
           "ilustracion": "pinza"
         },
         {
-          "texto": "Plancha la pinza sobre un cojín de sastre o una toalla enrollada, sin aplastar la punta. Las pinzas verticales suelen plancharse hacia el centro de la prenda [verificar].",
+          "texto": "Plancha la pinza sobre un cojín de sastre o una toalla enrollada, sin aplastar la punta. Las pinzas verticales suelen plancharse hacia el centro de la prenda.",
           "ilustracion": "planchar"
         }
       ]
@@ -524,6 +696,7 @@
       "titulo": "Bolsillo de parche",
       "nivel": "Intermedio",
       "tiempo_min": 40,
+      "portada": "bolsillo_parche",
       "materiales": [
         "Tela",
         "Cartulina",
@@ -550,16 +723,176 @@
       ]
     },
     {
+      "id": "bolsillo-cargo",
+      "ruta": "detalles",
+      "titulo": "Bolsillo cargo con tapa",
+      "nivel": "Intermedio",
+      "tiempo_min": 60,
+      "portada": "tapa",
+      "materiales": [
+        "Piezas del bolsillo y de la tapa",
+        "Entretela para la tapa",
+        "Botón o broche",
+        "Plancha"
+      ],
+      "pasos": [
+        {
+          "texto": "Dobla 3 cm arriba del bolsillo y cose. Plancha los otros lados hacia adentro, justo en la línea de costura.",
+          "ilustracion": "bolsillo_parche"
+        },
+        {
+          "texto": "Cose la tapa derecho con derecho, sin la orilla de arriba. Recorta la punta, voltéala y plánchala.",
+          "ilustracion": "tapa"
+        },
+        {
+          "texto": "Haz el ojal en la tapa, o pon un broche.",
+          "ilustracion": "ojal"
+        },
+        {
+          "texto": "Con el costado del pantalón ya cosido, centra el bolsillo sobre esa costura, desde la línea marcada. Pasa dos pespuntes en los lados y el fondo.",
+          "ilustracion": "bolsillo_parche"
+        },
+        {
+          "texto": "Pon la tapa 1.5 cm arriba del bolsillo, boca abajo. Cósela, voltéala y pespunta a 6 mm.",
+          "ilustracion": "tapa"
+        }
+      ]
+    },
+    {
+      "id": "pantalon-resorte",
+      "ruta": "pantalon",
+      "titulo": "Armar un pantalón, short, jogger o palazzo de resorte",
+      "nivel": "Básico",
+      "tiempo_min": 180,
+      "materiales": [
+        "Molde impreso de la sección Diseños",
+        "Tela ligera: lino, popelina gruesa o gabardina suave",
+        "Resorte de 3 a 3.5 cm de ancho",
+        "Cordón de 1.4 m (opcional)",
+        "Popelina para bolsillos",
+        "Hilo del color de la tela"
+      ],
+      "pasos": [
+        {
+          "texto": "Corta las piezas con el hilo paralelo al orillo y pasa los piquetes. Sobrehíla las orillas de las piernas.",
+          "ilustracion": "corte"
+        },
+        {
+          "texto": "Cose una bolsa de bolsillo a cada delantero y a cada trasero, entre los dos piquetes del costado. El bóxer no lleva.",
+          "ilustracion": "bolsillo_parche"
+        },
+        {
+          "texto": "Une los costados y sigue por el contorno de la bolsa, en una sola costura.",
+          "ilustracion": "costura_recta"
+        },
+        {
+          "texto": "Une la entrepierna de cada pierna. El trasero es medio centímetro más corto: estíralo un poco.",
+          "ilustracion": "pantalon_entrepierna"
+        },
+        {
+          "texto": "Mete una pierna dentro de la otra, derecho con derecho, y cose el tiro completo. Pasa dos costuras.",
+          "ilustracion": "punto_atras"
+        },
+        {
+          "texto": "Si vas a usar cordón, haz los dos ojales marcados al frente de la pretina antes de armarla.",
+          "ilustracion": "ojal"
+        },
+        {
+          "texto": "Une las dos mitades de la pretina para formar un aro, dóblala a lo largo y cósela a la cintura. Deja 5 cm sin coser atrás.",
+          "ilustracion": "pretina"
+        },
+        {
+          "texto": "Mete el resorte con un seguro, pruébate el pantalón, ajusta el largo del resorte y cose sus puntas. Cierra la abertura.",
+          "ilustracion": "alfileres"
+        },
+        {
+          "texto": "Haz el dobladillo. El molde trae 4 cm para eso. En el jogger, en su lugar, cierra los puños de rib en aro y cóselos estirándolos.",
+          "ilustracion": "dobladillo"
+        }
+      ]
+    },
+    {
+      "id": "pantalon-pinzas",
+      "ruta": "pantalon",
+      "titulo": "Armar un pantalón con pinzas",
+      "nivel": "Intermedio",
+      "tiempo_min": 480,
+      "materiales": [
+        "Molde impreso de la sección Diseños",
+        "Manta para la prueba",
+        "Tela con caída: lana fría, gabardina ligera o mezcla de viscosa",
+        "Popelina para bolsillos",
+        "Entretela para pretina y bragueta",
+        "Cierre de 18 cm, botón o gancho",
+        "Hilo del color de la tela"
+      ],
+      "pasos": [
+        {
+          "texto": "Corta y cose primero una prueba en manta, sin bolsillos. Pruébatela sentado y de pie, y corrige el molde antes de tocar la tela buena.",
+          "ilustracion": "molde_tela"
+        },
+        {
+          "texto": "Acomoda el hilo del molde paralelo al orillo. Si la tela tiene rayas, haz coincidir una raya con la línea marcada «Raya» en las cuatro piernas.",
+          "ilustracion": "corte"
+        },
+        {
+          "texto": "Marca pliegues, pinzas y piquetes con gis. Sobrehíla las orillas de las piernas, menos la cintura.",
+          "ilustracion": "marcar"
+        },
+        {
+          "texto": "Dobla cada pliegue del delantero: lleva la línea de adentro sobre la de afuera, hacia el costado. Hilvana dentro del margen. No lo cosas hacia abajo, debe abrir. En el acampanado es una pinza: esa sí se cose hasta la punta.",
+          "ilustracion": "pinza"
+        },
+        {
+          "texto": "Plancha la raya del delantero desde el primer pliegue hasta el bajo. En el modelo barril la raya es opcional.",
+          "ilustracion": "planchar"
+        },
+        {
+          "texto": "Cose las pinzas del trasero y plánchalas hacia el centro.",
+          "ilustracion": "pinza"
+        },
+        {
+          "texto": "Cose una bolsa de bolsillo a cada delantero y a cada trasero, entre los dos piquetes del costado.",
+          "ilustracion": "bolsillo_parche"
+        },
+        {
+          "texto": "Une los costados por arriba y por abajo del bolsillo, y sigue por el contorno de la bolsa. En el cargo, pega ahora los bolsillos de las piernas.",
+          "ilustracion": "costura_recta"
+        },
+        {
+          "texto": "Arma la bragueta: entretela la vista, cósela al delantero izquierdo y coloca el cierre. En el derecho va la aletilla doblada.",
+          "ilustracion": "cierre"
+        },
+        {
+          "texto": "Une la entrepierna de cada pierna. El trasero es medio centímetro más corto: estíralo un poco arriba de la rodilla.",
+          "ilustracion": "pantalon_entrepierna"
+        },
+        {
+          "texto": "Mete una pierna dentro de la otra, derecho con derecho, y cose el tiro desde la bragueta hasta atrás. Pasa dos costuras: es la zona que más trabaja.",
+          "ilustracion": "punto_atras"
+        },
+        {
+          "texto": "Entretela las dos mitades de la pretina y cóselas a la cintura. Une el centro trasero al final, para poder ajustar la cintura.",
+          "ilustracion": "pretina"
+        },
+        {
+          "texto": "Pruébate el pantalón con los zapatos que vas a usar, marca el largo y haz el dobladillo con puntada escondida. El molde trae 4 cm para eso.",
+          "ilustracion": "dobladillo"
+        }
+      ]
+    },
+    {
       "id": "pantalon-completo",
       "ruta": "pantalon",
       "titulo": "Armado completo de un pantalón básico",
       "nivel": "Avanzado",
       "tiempo_min": 300,
+      "portada": "pantalon_piezas",
       "materiales": [
         "Molde impreso desde la app",
         "Tela (calcúlala en Trucos)",
         "Hilo",
-        "Cierre [verificar largo, suele usarse de 18 a 20 cm]",
+        "Cierre de 18 a 20 cm",
         "Botón",
         "Entretela",
         "Alfileres",
@@ -607,7 +940,7 @@
           "ilustracion": "cierre"
         },
         {
-          "texto": "Pretina: corta una tira del largo de la cintura del pantalón más el cruce y los márgenes, con entretela; cósela a la cintura, dóblala y cierra por dentro [verificar medidas: el molde base todavía no incluye la pretina].",
+          "texto": "Pretina: corta una tira del largo de la cintura del pantalón más el cruce y los márgenes, con entretela; cósela a la cintura, dóblala y cierra por dentro. El molde básico no trae pretina, por eso se corta a medida.",
           "ilustracion": "pretina"
         },
         {
@@ -621,83 +954,13 @@
       ]
     },
     {
-      "id": "pantalon-pinzas",
-      "ruta": "sastreria",
-      "titulo": "Armar un pantalón con pinzas",
-      "nivel": "Intermedio",
-      "tiempo_min": 480,
-      "materiales": [
-        "Molde impreso de la sección Moldes",
-        "Manta para la prueba",
-        "Tela con caída: lana fría, gabardina ligera o mezcla de viscosa",
-        "Popelina para bolsillos",
-        "Entretela para pretina y bragueta",
-        "Cierre de 18 cm, botón o gancho",
-        "Hilo del color de la tela"
-      ],
-      "pasos": [
-        {
-          "texto": "Corta y cose primero una prueba en manta, sin bolsillos. Pruébatela sentado y de pie, y corrige el molde antes de tocar la tela buena.",
-          "ilustracion": "molde_tela"
-        },
-        {
-          "texto": "Acomoda el hilo del molde paralelo al orillo. Si la tela tiene rayas, haz coincidir una raya con la línea marcada «Raya» en las cuatro piernas.",
-          "ilustracion": "corte"
-        },
-        {
-          "texto": "Marca pliegues, pinzas y piquetes con gis. Sobrehíla las orillas de las piernas, menos la cintura.",
-          "ilustracion": "marcar"
-        },
-        {
-          "texto": "Dobla cada pliegue del delantero: lleva la línea de adentro sobre la de afuera, hacia el costado. Hilvana dentro del margen. No lo cosas hacia abajo, debe abrir.",
-          "ilustracion": "pinza"
-        },
-        {
-          "texto": "Plancha la raya del delantero desde el primer pliegue hasta el bajo. En el modelo barril la raya es opcional.",
-          "ilustracion": "planchar"
-        },
-        {
-          "texto": "Cose las pinzas del trasero y plánchalas hacia el centro.",
-          "ilustracion": "pinza"
-        },
-        {
-          "texto": "Cose una bolsa de bolsillo a cada delantero y a cada trasero, entre los dos piquetes del costado.",
-          "ilustracion": "bolsillo_parche"
-        },
-        {
-          "texto": "Une los costados por arriba y por abajo del bolsillo, y sigue por el contorno de la bolsa.",
-          "ilustracion": "costura_recta"
-        },
-        {
-          "texto": "Arma la bragueta: entretela la vista, cósela al delantero izquierdo y coloca el cierre. En el derecho va la aletilla doblada.",
-          "ilustracion": "cierre"
-        },
-        {
-          "texto": "Une la entrepierna de cada pierna. El trasero es medio centímetro más corto: estíralo un poco arriba de la rodilla.",
-          "ilustracion": "pantalon_entrepierna"
-        },
-        {
-          "texto": "Mete una pierna dentro de la otra, derecho con derecho, y cose el tiro desde la bragueta hasta atrás. Pasa dos costuras: es la zona que más trabaja.",
-          "ilustracion": "punto_atras"
-        },
-        {
-          "texto": "Entretela las dos mitades de la pretina y cóselas a la cintura. Une el centro trasero al final, para poder ajustar la cintura.",
-          "ilustracion": "pretina"
-        },
-        {
-          "texto": "Pruébate el pantalón con los zapatos que vas a usar, marca el largo y haz el dobladillo con puntada escondida. El molde trae 4 cm para eso.",
-          "ilustracion": "dobladillo"
-        }
-      ]
-    },
-    {
       "id": "chaleco-clasico",
       "ruta": "sastreria",
       "titulo": "Armar un chaleco clásico",
       "nivel": "Intermedio",
       "tiempo_min": 420,
       "materiales": [
-        "Molde impreso de la sección Moldes",
+        "Molde impreso de la sección Diseños",
         "Manta para la prueba",
         "Tela para el delantero",
         "Forro para la espalda y el interior",
@@ -757,66 +1020,13 @@
       ]
     },
     {
-      "id": "pantalon-resorte",
-      "ruta": "sastreria",
-      "titulo": "Armar un pantalón, short o palazzo de resorte",
-      "nivel": "Básico",
-      "tiempo_min": 180,
-      "materiales": [
-        "Molde impreso de la sección Moldes",
-        "Tela ligera: lino, popelina gruesa o gabardina suave",
-        "Resorte de 3 a 3.5 cm de ancho",
-        "Cordón de 1.4 m (opcional)",
-        "Popelina para bolsillos",
-        "Hilo del color de la tela"
-      ],
-      "pasos": [
-        {
-          "texto": "Corta las piezas con el hilo paralelo al orillo y pasa los piquetes. Sobrehíla las orillas de las piernas.",
-          "ilustracion": "corte"
-        },
-        {
-          "texto": "Cose una bolsa de bolsillo a cada delantero y a cada trasero, entre los dos piquetes del costado.",
-          "ilustracion": "bolsillo_parche"
-        },
-        {
-          "texto": "Une los costados y sigue por el contorno de la bolsa, en una sola costura.",
-          "ilustracion": "costura_recta"
-        },
-        {
-          "texto": "Une la entrepierna de cada pierna. El trasero es medio centímetro más corto: estíralo un poco.",
-          "ilustracion": "pantalon_entrepierna"
-        },
-        {
-          "texto": "Mete una pierna dentro de la otra, derecho con derecho, y cose el tiro completo. Pasa dos costuras.",
-          "ilustracion": "punto_atras"
-        },
-        {
-          "texto": "Si vas a usar cordón, haz los dos ojales marcados al frente de la pretina antes de armarla.",
-          "ilustracion": "ojal"
-        },
-        {
-          "texto": "Une las dos mitades de la pretina para formar un aro, dóblala a lo largo y cósela a la cintura. Deja 5 cm sin coser atrás.",
-          "ilustracion": "pretina"
-        },
-        {
-          "texto": "Mete el resorte con un seguro, pruébate el pantalón, ajusta el largo del resorte y cose sus puntas. Cierra la abertura.",
-          "ilustracion": "alfileres"
-        },
-        {
-          "texto": "Haz el dobladillo. El molde trae 4 cm para eso.",
-          "ilustracion": "dobladillo"
-        }
-      ]
-    },
-    {
       "id": "playera-basica",
       "ruta": "sastreria",
       "titulo": "Armar una playera",
       "nivel": "Básico",
       "tiempo_min": 150,
       "materiales": [
-        "Molde impreso de la sección Moldes",
+        "Molde impreso de la sección Diseños",
         "Jersey de algodón",
         "Rib o cárdigan para el cuello",
         "Aguja para tela de punto (punta de bola) 80/12",
@@ -864,11 +1074,11 @@
       "nivel": "Intermedio",
       "tiempo_min": 480,
       "materiales": [
-        "Molde impreso: camisa cubana o de manga larga",
+        "Molde impreso: camisa cubana, de manga larga, de cuello mao o sobrecamisa",
         "Manta para la prueba",
         "Popelina, lino, oxford o viscosa",
         "Entretela ligera",
-        "5 botones para la cubana o 9 para la de manga larga",
+        "5 botones para la cubana; unos 9 para las demás",
         "Hilo del color de la tela"
       ],
       "pasos": [
@@ -897,7 +1107,7 @@
           "ilustracion": "planchar"
         },
         {
-          "texto": "Arma el cuello derecho con derecho, recorta las puntas, voltéalo y plánchalo. En la de manga larga, mételo entre las dos tirillas.",
+          "texto": "Arma el cuello derecho con derecho, recorta las puntas, voltéalo y plánchalo. En la de manga larga, mételo entre las dos tirillas. El cuello mao es solo la tirilla.",
           "ilustracion": "planchar"
         },
         {
@@ -927,6 +1137,267 @@
         {
           "texto": "Haz los ojales en el delantero izquierdo y pega los botones en el derecho, en las marcas.",
           "ilustracion": "ojal"
+        }
+      ]
+    },
+    {
+      "id": "armar-guayabera",
+      "ruta": "sastreria",
+      "titulo": "Armar una guayabera",
+      "nivel": "Avanzado",
+      "tiempo_min": 840,
+      "materiales": [
+        "Molde impreso de la sección Diseños",
+        "Lino o algodón ligero",
+        "Entretela ligera",
+        "9 botones de 11 mm",
+        "Regla larga y gis",
+        "Hilo del color de la tela"
+      ],
+      "pasos": [
+        {
+          "texto": "Traza en la tela las alforzas antes de cortar los delanteros: cinco líneas al hilo por cada lado, a 2.6 cm una de otra.",
+          "ilustracion": "alforzas"
+        },
+        {
+          "texto": "Dobla por cada línea y cose a 3 mm del doblez, de arriba abajo. Quedan a 2 cm. Plancha todas hacia el costado.",
+          "ilustracion": "alforzas"
+        },
+        {
+          "texto": "Pon el molde del delantero sobre la tela ya alforzada, con sus líneas encima de las costuras, y corta. Después corta las demás piezas.",
+          "ilustracion": "corte"
+        },
+        {
+          "texto": "Haz el dobladillo de arriba de los cuatro bolsillos. Pégalos en las líneas marcadas, encima de las alforzas.",
+          "ilustracion": "bolsillo_parche"
+        },
+        {
+          "texto": "Pon la espalda entre los dos canesús y cose. Une también los hombros del delantero.",
+          "ilustracion": "hombros"
+        },
+        {
+          "texto": "Pega la entretela a la vista, cósela a la orilla del delantero, voltéala y plancha.",
+          "ilustracion": "planchar"
+        },
+        {
+          "texto": "Arma el cuello, voltéalo y cóselo al escote empezando por la nuca.",
+          "ilustracion": "cuello"
+        },
+        {
+          "texto": "Monta las mangas con la camisa abierta. La copa mide 1 cm más: repártelo arriba.",
+          "ilustracion": "manga"
+        },
+        {
+          "texto": "Cose manga y costado de una sola pasada, pero detente 8 cm antes del bajo. Ahí queda la abertura.",
+          "ilustracion": "costados"
+        },
+        {
+          "texto": "Dobla y cose las orillas de las dos aberturas y el bajo.",
+          "ilustracion": "dobladillo"
+        },
+        {
+          "texto": "Haz cinco ojales en el delantero izquierdo y pega los botones en el derecho. Los otros cuatro van arriba, al centro de cada bolsillo.",
+          "ilustracion": "ojal"
+        }
+      ]
+    },
+    {
+      "id": "armar-polo",
+      "ruta": "sastreria",
+      "titulo": "Armar una playera polo",
+      "nivel": "Intermedio",
+      "tiempo_min": 300,
+      "materiales": [
+        "Molde impreso de la sección Diseños",
+        "Piqué o jersey de algodón",
+        "Rib, o un cuello de polo ya tejido",
+        "Entretela para tela de punto",
+        "2 botones de 11 mm",
+        "Aguja de punta de bola"
+      ],
+      "pasos": [
+        {
+          "texto": "Marca la abertura en el centro del delantero: 15 cm hacia abajo. No la cortes todavía.",
+          "ilustracion": "marcar"
+        },
+        {
+          "texto": "Entretela las dos aletillas y dóblalas a lo largo. Cose una a cada lado de la marca, con 3 cm entre las dos costuras.",
+          "ilustracion": "aletilla"
+        },
+        {
+          "texto": "Corta por el centro. Al llegar a 1.5 cm del final, abre en Y hacia las dos esquinas.",
+          "ilustracion": "aletilla"
+        },
+        {
+          "texto": "Voltea las aletillas hacia adentro, ponlas una sobre otra y cose un cuadro abajo para sujetarlas.",
+          "ilustracion": "aletilla"
+        },
+        {
+          "texto": "Une los hombros.",
+          "ilustracion": "hombros"
+        },
+        {
+          "texto": "Prende el cuello al escote de centro a centro, estirándolo un poco. Cose con zigzag angosto y tapa la costura con una tira de la misma tela.",
+          "ilustracion": "cuello"
+        },
+        {
+          "texto": "Monta las mangas con la playera abierta. Cierra manga y costado de una pasada.",
+          "ilustracion": "manga"
+        },
+        {
+          "texto": "Haz los bajos con aguja doble o zigzag. Pon los dos botones con sus ojales.",
+          "ilustracion": "boton"
+        }
+      ]
+    },
+    {
+      "id": "armar-playera-sin-manga",
+      "ruta": "sastreria",
+      "titulo": "Armar una playera sin manga",
+      "nivel": "Básico",
+      "tiempo_min": 120,
+      "materiales": [
+        "Molde impreso de la sección Diseños",
+        "Jersey de algodón",
+        "Rib para los vivos",
+        "Aguja de punta de bola",
+        "Hilo de poliéster"
+      ],
+      "pasos": [
+        {
+          "texto": "Corta delantero y espalda al doblez. Los vivos se trazan con regla directo en el rib.",
+          "ilustracion": "corte"
+        },
+        {
+          "texto": "Une un solo hombro.",
+          "ilustracion": "hombros"
+        },
+        {
+          "texto": "Dobla a lo largo el vivo del escote y cóselo a la orilla, estirando solo el vivo. Voltea el margen hacia adentro y pespunta.",
+          "ilustracion": "rib"
+        },
+        {
+          "texto": "Une el otro hombro, junto con las puntas del vivo.",
+          "ilustracion": "hombros"
+        },
+        {
+          "texto": "Cose igual los vivos de las sisas, con los costados todavía abiertos.",
+          "ilustracion": "rib"
+        },
+        {
+          "texto": "Cierra los costados.",
+          "ilustracion": "costados"
+        },
+        {
+          "texto": "Haz el dobladillo con aguja doble o zigzag.",
+          "ilustracion": "dobladillo"
+        }
+      ]
+    },
+    {
+      "id": "armar-sudadera",
+      "ruta": "sastreria",
+      "titulo": "Armar una sudadera",
+      "nivel": "Intermedio",
+      "tiempo_min": 300,
+      "materiales": [
+        "Molde impreso de la sección Diseños",
+        "Felpa o french terry",
+        "Rib para cuello, puños y cintura",
+        "Cordón de 1.4 m y 2 ojillos, si lleva capucha",
+        "Aguja de punta de bola 90/14",
+        "Hilo de poliéster"
+      ],
+      "pasos": [
+        {
+          "texto": "Corta todo. Los puños, la cintura y el cuello redondo se trazan con regla directo en el rib.",
+          "ilustracion": "corte"
+        },
+        {
+          "texto": "Con capucha: dobla y cose la orilla de arriba y los lados inclinados de la bolsa. Pégala en la línea marcada del delantero.",
+          "ilustracion": "bolsa_canguro"
+        },
+        {
+          "texto": "Une los hombros. Cose encima una tira de la misma tela para que no se estiren.",
+          "ilustracion": "hombros"
+        },
+        {
+          "texto": "Monta las mangas con la prenda abierta. Dos piquetes van atrás y uno adelante.",
+          "ilustracion": "manga"
+        },
+        {
+          "texto": "Cose manga y costado de una sola pasada.",
+          "ilustracion": "costados"
+        },
+        {
+          "texto": "Cuello redondo: cierra el rib en aro, dóblalo y divídelo en cuatro. Cóselo al escote estirando solo el rib.",
+          "ilustracion": "rib"
+        },
+        {
+          "texto": "Capucha: pon los ojillos, une las dos piezas por la curva y cose el túnel del cordón. Cósela al escote de centro a centro.",
+          "ilustracion": "capucha"
+        },
+        {
+          "texto": "Cierra los puños y la cintura en aro, dóblalos y cóselos estirando solo el rib.",
+          "ilustracion": "rib"
+        },
+        {
+          "texto": "Plancha con vapor, sin aplastar el rib.",
+          "ilustracion": "planchar"
+        }
+      ]
+    },
+    {
+      "id": "armar-bomber",
+      "ruta": "sastreria",
+      "titulo": "Armar una chamarra bomber",
+      "nivel": "Avanzado",
+      "tiempo_min": 840,
+      "materiales": [
+        "Molde impreso de la sección Diseños",
+        "Gabardina, nylon o satín grueso",
+        "Forro",
+        "Rib grueso",
+        "Cierre separable, del largo que dice el molde",
+        "Entretela",
+        "Hilo del color de la tela"
+      ],
+      "pasos": [
+        {
+          "texto": "Corta delanteros, espalda y mangas en tela y en forro. El rib, las carteras y las bolsas se trazan con regla.",
+          "ilustracion": "corte"
+        },
+        {
+          "texto": "Haz los bolsillos con cartera en la línea inclinada de cada delantero. Las bolsas van en forro.",
+          "ilustracion": "tapa"
+        },
+        {
+          "texto": "Une hombros, mangas y costados de la tela. Haz lo mismo con el forro, pero deja 15 cm abiertos en un costado.",
+          "ilustracion": "costados"
+        },
+        {
+          "texto": "Dobla el rib de la cintura y cóselo abajo, de orilla a orilla, estirando solo el rib.",
+          "ilustracion": "rib"
+        },
+        {
+          "texto": "Dobla el rib del cuello y cóselo al escote. Cierra los puños en aro y cóselos a las mangas.",
+          "ilustracion": "rib"
+        },
+        {
+          "texto": "Separa el cierre. Cose cada mitad a su delantero, derecho con derecho, del cuello a la cintura de rib.",
+          "ilustracion": "cierre_separable"
+        },
+        {
+          "texto": "Junta forro y chamarra, derecho con derecho. Cose cuello, los dos lados del cierre y la cintura.",
+          "ilustracion": "forro"
+        },
+        {
+          "texto": "Voltea todo por la abertura del costado. Une por dentro las bocas de las mangas y cierra la abertura.",
+          "ilustracion": "forro"
+        },
+        {
+          "texto": "Pespunta a 5 mm del cierre, de los dos lados, para que no se meta el forro.",
+          "ilustracion": "costura_recta"
         }
       ]
     },
@@ -1033,7 +1504,7 @@
       "nivel": "Intermedio",
       "tiempo_min": 420,
       "materiales": [
-        "Molde impreso: blusa sin manga, de manga corta o vestido",
+        "Molde impreso: blusa sin manga, de manga corta, vestido línea A o entallado",
         "Manta para la prueba",
         "Popelina, lino, viscosa o crepé",
         "Forro y cierre invisible de 55 cm para el vestido entallado",
@@ -1090,7 +1561,7 @@
       "nivel": "Básico",
       "tiempo_min": 120,
       "materiales": [
-        "Molde impreso de la sección Moldes",
+        "Molde impreso de la sección Diseños",
         "Viscosa, popelina delgada o lino",
         "Hilo del color de la tela"
       ],
@@ -1118,6 +1589,668 @@
         {
           "texto": "Haz el dobladillo de mangas y bajo.",
           "ilustracion": "dobladillo"
+        }
+      ]
+    },
+    {
+      "id": "armar-corte-cintura",
+      "ruta": "mujer",
+      "titulo": "Armar un vestido con corte en la cintura",
+      "nivel": "Intermedio",
+      "tiempo_min": 540,
+      "materiales": [
+        "Molde impreso: vestido con vuelo, de manga globo o blusa peplum",
+        "Manta para la prueba",
+        "Popelina, lino o vichy de algodón",
+        "Forro ligero para el cuerpo",
+        "Cierre invisible de 55 cm",
+        "Hilo del color de la tela"
+      ],
+      "pasos": [
+        {
+          "texto": "Cose en manta solo el cuerpo, con sus pinzas. La costura de abajo debe caer justo en tu cintura. Si no, corrige el largo en el molde.",
+          "ilustracion": "prueba_manta"
+        },
+        {
+          "texto": "Corta todo. La falda recta y los puños son rectángulos: trázalos con regla directo en la tela.",
+          "ilustracion": "corte"
+        },
+        {
+          "texto": "Cose las pinzas de busto y de cintura, en tela y en forro. Plancha las de busto hacia abajo y las de cintura hacia el centro.",
+          "ilustracion": "pinza"
+        },
+        {
+          "texto": "Une los hombros: tela con tela y forro con forro.",
+          "ilustracion": "hombros"
+        },
+        {
+          "texto": "Junta cuerpo y forro, derecho con derecho, y cose el escote. Sin manga, cose también las sisas. Haz cortes en las curvas, voltea y plancha.",
+          "ilustracion": "escote"
+        },
+        {
+          "texto": "Con manga globo: frunce la copa entre los piquetes y cósela a la sisa de la tela. El forro se cierra a mano al final.",
+          "ilustracion": "manga_globo"
+        },
+        {
+          "texto": "Cose los costados en una sola pasada: tela con tela y sigue forro con forro.",
+          "ilustracion": "costados"
+        },
+        {
+          "texto": "Cose los costados de la falda. Si es recta, frúncela hasta que mida lo mismo que el cuerpo.",
+          "ilustracion": "fruncir"
+        },
+        {
+          "texto": "Une la falda al cuerpo por la cintura. Haz coincidir costados y centro, y deja libre el forro.",
+          "ilustracion": "cintura"
+        },
+        {
+          "texto": "Pon el cierre invisible en el centro de atrás, del escote a la cadera. Cose el resto de esa costura hacia abajo.",
+          "ilustracion": "cierre"
+        },
+        {
+          "texto": "Dobla la orilla del forro sobre la costura de la cintura y cósela a mano.",
+          "ilustracion": "punto_escondido"
+        },
+        {
+          "texto": "Con vuelo o peplum: cuelga la prenda un día y empareja el largo. Haz el dobladillo.",
+          "ilustracion": "dobladillo"
+        }
+      ]
+    },
+    {
+      "id": "armar-cruzado",
+      "ruta": "mujer",
+      "titulo": "Armar un vestido o blusa que se cruza",
+      "nivel": "Intermedio",
+      "tiempo_min": 480,
+      "materiales": [
+        "Molde impreso: vestido cruzado o blusa cruzada",
+        "Manta para la prueba",
+        "Viscosa, crepé o popelina suave",
+        "1 broche de presión",
+        "Hilo del color de la tela"
+      ],
+      "pasos": [
+        {
+          "texto": "Cose el cuerpo en manta y crúzalo. El escote debe quedar pegado al pecho. Si se abre, hazle una pinza de 1 cm en la orilla y pásala al molde.",
+          "ilustracion": "prueba_manta"
+        },
+        {
+          "texto": "Corta todo. Las cintas son rectángulos: trázalas con regla directo en la tela.",
+          "ilustracion": "corte"
+        },
+        {
+          "texto": "Cose las pinzas del cuerpo y de la falda. Une los hombros.",
+          "ilustracion": "pinza"
+        },
+        {
+          "texto": "Cose el bies a lo largo del escote, de cintura a cintura, estirándolo un poco. Así la orilla abraza.",
+          "ilustracion": "bies"
+        },
+        {
+          "texto": "Dobla las cintas a lo largo, cóselas, voltéalas y plánchalas.",
+          "ilustracion": "cinta"
+        },
+        {
+          "texto": "Monta las mangas con el cuerpo abierto. Dos piquetes van atrás.",
+          "ilustracion": "manga"
+        },
+        {
+          "texto": "Cose los costados. En el derecho deja 4 cm abiertos en la cintura: por ahí sale la cinta larga.",
+          "ilustracion": "costados"
+        },
+        {
+          "texto": "Une los costados de la falda, remata las orillas del frente y cósela al cuerpo por la cintura.",
+          "ilustracion": "cintura"
+        },
+        {
+          "texto": "El delantero izquierdo va abajo: cose la cinta larga en su punta. El derecho va arriba y lleva la corta.",
+          "ilustracion": "cruce"
+        },
+        {
+          "texto": "Pon un broche de presión en el cruce del escote. Cuelga la prenda un día y haz el dobladillo.",
+          "ilustracion": "dobladillo"
+        }
+      ]
+    },
+    {
+      "id": "armar-camisera",
+      "ruta": "mujer",
+      "titulo": "Armar una camisa de mujer o un vestido camisero",
+      "nivel": "Avanzado",
+      "tiempo_min": 720,
+      "materiales": [
+        "Molde impreso: camisa de mujer o vestido camisero",
+        "Manta para la prueba",
+        "Popelina, chambray o lino",
+        "Entretela ligera",
+        "Botones de 11 mm: el molde marca cuántos",
+        "Hilo del color de la tela"
+      ],
+      "pasos": [
+        {
+          "texto": "Cose una prueba en manta, sin cuello, y ciérrala con alfileres. La marca del botón del busto debe caer a la altura de tu busto.",
+          "ilustracion": "prueba_manta"
+        },
+        {
+          "texto": "Corta todo. Pega la entretela al cuello, la tirilla, los puños y el cinturón.",
+          "ilustracion": "corte"
+        },
+        {
+          "texto": "Cose las pinzas de busto y plánchalas hacia abajo.",
+          "ilustracion": "pinza"
+        },
+        {
+          "texto": "Dobla la orilla de cada delantero hacia adentro por la línea «Doblez», mete el canto y cose.",
+          "ilustracion": "aletilla"
+        },
+        {
+          "texto": "Camisero: pega los dos bolsillos en la línea marcada.",
+          "ilustracion": "bolsillo_parche"
+        },
+        {
+          "texto": "Une los hombros.",
+          "ilustracion": "hombros"
+        },
+        {
+          "texto": "Arma el cuello derecho con derecho, recorta las puntas y voltéalo. Mételo entre las dos tirillas y cose.",
+          "ilustracion": "cuello"
+        },
+        {
+          "texto": "Cose la tirilla al escote, de orilla a orilla, empezando por la nuca.",
+          "ilustracion": "cuello"
+        },
+        {
+          "texto": "Manga larga: haz la abertura con una tira de tela antes de montarla.",
+          "ilustracion": "manga"
+        },
+        {
+          "texto": "Monta las mangas con la prenda abierta. La copa mide 1.5 cm más: repártelo arriba, sin pliegues.",
+          "ilustracion": "manga"
+        },
+        {
+          "texto": "Cose manga y costado de una sola pasada. Después cose los puños, o dobla hacia afuera la manga corta.",
+          "ilustracion": "costados"
+        },
+        {
+          "texto": "Haz el dobladillo. En el bajo curvo dobla 5 mm dos veces y ve despacio.",
+          "ilustracion": "dobladillo"
+        },
+        {
+          "texto": "Haz los ojales en el delantero derecho y pega los botones en el izquierdo. Camisero: cose el cinturón, voltéalo y plánchalo.",
+          "ilustracion": "ojal"
+        }
+      ]
+    },
+    {
+      "id": "armar-olanes",
+      "ruta": "mujer",
+      "titulo": "Armar un vestido de olanes",
+      "nivel": "Intermedio",
+      "tiempo_min": 540,
+      "materiales": [
+        "Molde impreso de la sección Diseños",
+        "Viscosa, plumeti o popelina ligera",
+        "1 botón pequeño",
+        "Hilo del color de la tela"
+      ],
+      "pasos": [
+        {
+          "texto": "Corta delantero, espalda y mangas con el molde. Los olanes son rectángulos: traza dos de cada uno, con regla, directo en la tela.",
+          "ilustracion": "corte"
+        },
+        {
+          "texto": "Cose las pinzas de busto y une los hombros.",
+          "ilustracion": "pinza"
+        },
+        {
+          "texto": "Abre 12 cm en el centro de la espalda, remata la abertura y remata el escote con bies.",
+          "ilustracion": "bies"
+        },
+        {
+          "texto": "Frunce la copa de las mangas entre los piquetes y móntalas. Cose manga y costado de una pasada.",
+          "ilustracion": "manga_globo"
+        },
+        {
+          "texto": "Une los costados de cada olán para formar tres aros.",
+          "ilustracion": "olanes"
+        },
+        {
+          "texto": "Frunce la orilla de arriba de cada aro. El primero debe medir lo mismo que el cuerpo; cada uno de los otros, lo mismo que la orilla del anterior.",
+          "ilustracion": "fruncir"
+        },
+        {
+          "texto": "Cose los tres niveles, uno tras otro. Plancha las costuras hacia arriba.",
+          "ilustracion": "olanes"
+        },
+        {
+          "texto": "Pon el botón y su presilla en el cuello. Haz el dobladillo de las mangas y del bajo.",
+          "ilustracion": "boton"
+        }
+      ]
+    },
+    {
+      "id": "armar-tirantes",
+      "ruta": "mujer",
+      "titulo": "Armar un top de tirantes o un vestido lencero",
+      "nivel": "Intermedio",
+      "tiempo_min": 300,
+      "materiales": [
+        "Molde impreso: top de tirantes o vestido lencero",
+        "Satín, crepé satinado o viscosa",
+        "Aguja 70/10",
+        "Hilo de poliéster",
+        "Papel delgado, si la tela resbala"
+      ],
+      "pasos": [
+        {
+          "texto": "Vestido: extiende la tela en una sola capa. Calca el molde con la flecha paralela al orillo, voltéalo sobre su centro y calca la otra mitad.",
+          "ilustracion": "sesgo"
+        },
+        {
+          "texto": "Si la tela resbala, ponle papel delgado debajo y corta los dos juntos.",
+          "ilustracion": "corte"
+        },
+        {
+          "texto": "Cose las pinzas de busto y plánchalas hacia abajo.",
+          "ilustracion": "pinza"
+        },
+        {
+          "texto": "Une los costados con costura francesa: queda limpia por los dos lados.",
+          "ilustracion": "costura_francesa_2"
+        },
+        {
+          "texto": "Dobla los tirantes a lo largo, cóselos, voltéalos con un seguro y plánchalos.",
+          "ilustracion": "cinta"
+        },
+        {
+          "texto": "Remata con bies el escote, la espalda y las sisas. Mete las puntas de los tirantes antes de voltear el bies.",
+          "ilustracion": "bies"
+        },
+        {
+          "texto": "Pruébate la prenda, ajusta los tirantes a tu medida y cóselos.",
+          "ilustracion": "prueba_manta"
+        },
+        {
+          "texto": "Cuelga el vestido dos días: al sesgo siempre crece. Empareja y haz un dobladillo angosto.",
+          "ilustracion": "dobladillo"
+        }
+      ]
+    },
+    {
+      "id": "armar-campesina",
+      "ruta": "mujer",
+      "titulo": "Armar una blusa o vestido campesino",
+      "nivel": "Básico",
+      "tiempo_min": 240,
+      "materiales": [
+        "Molde impreso: blusa o vestido campesino",
+        "Manta de cielo, popelina o lino",
+        "Resorte de 1 cm",
+        "Resorte de 2 cm, para la cintura del vestido",
+        "Hilos de bordar, si la vas a decorar",
+        "Hilo del color de la tela"
+      ],
+      "pasos": [
+        {
+          "texto": "Si la vas a bordar, borda el delantero antes de armar. Deja libres los 5 cm de arriba, que se recogen.",
+          "ilustracion": "bordado"
+        },
+        {
+          "texto": "Cose las mangas al delantero y a la espalda por la curva, de la orilla de arriba a la axila. El delantero lleva un piquete y la espalda, dos.",
+          "ilustracion": "raglan"
+        },
+        {
+          "texto": "Cose manga y costado de una sola pasada, de la boca de la manga al bajo.",
+          "ilustracion": "costados"
+        },
+        {
+          "texto": "Dobla la orilla del escote 1 cm y luego 2 cm. Cose el túnel y deja 5 cm abiertos. Haz lo mismo en las mangas, con 1.5 cm.",
+          "ilustracion": "resorte"
+        },
+        {
+          "texto": "Mete los resortes con un seguro. Pruébate la prenda, ajusta, cose las puntas y cierra.",
+          "ilustracion": "resorte"
+        },
+        {
+          "texto": "Vestido: cose el túnel de cintura por el revés, sobre la línea marcada, y mete su resorte.",
+          "ilustracion": "resorte"
+        },
+        {
+          "texto": "Haz el dobladillo.",
+          "ilustracion": "dobladillo"
+        }
+      ]
+    },
+    {
+      "id": "armar-manga-globo",
+      "ruta": "mujer",
+      "titulo": "Armar una blusa de manga globo",
+      "nivel": "Intermedio",
+      "tiempo_min": 360,
+      "materiales": [
+        "Molde impreso de la sección Diseños",
+        "Popelina, viscosa o plumeti",
+        "Entretela ligera para los puños",
+        "1 botón pequeño",
+        "Hilo del color de la tela"
+      ],
+      "pasos": [
+        {
+          "texto": "Corta todo y marca los piquetes de mangas y sisas. De ellos depende el fruncido.",
+          "ilustracion": "piquetes"
+        },
+        {
+          "texto": "Cose las pinzas de busto y une los hombros.",
+          "ilustracion": "pinza"
+        },
+        {
+          "texto": "Corta la abertura del cuello en el centro de atrás, remátala y remata el escote con bies.",
+          "ilustracion": "bies"
+        },
+        {
+          "texto": "Pasa dos costuras largas en la copa de la manga, solo entre los piquetes, y dos en toda la boca.",
+          "ilustracion": "fruncir_lineas"
+        },
+        {
+          "texto": "Prende la manga a la sisa: axila con axila y piquete con piquete. Jala los hilos hasta que la copa mida lo mismo que la sisa.",
+          "ilustracion": "manga_globo"
+        },
+        {
+          "texto": "Cose con el fruncido hacia arriba, para verlo. Reparte más vuelo en lo alto del hombro.",
+          "ilustracion": "manga_globo"
+        },
+        {
+          "texto": "Cose manga y costado de una sola pasada.",
+          "ilustracion": "costados"
+        },
+        {
+          "texto": "Pega la entretela a los puños, ciérralos en aro y dóblalos. Frunce la boca de la manga a esa medida y cose.",
+          "ilustracion": "fruncir"
+        },
+        {
+          "texto": "Haz el dobladillo y pon el botón con su presilla.",
+          "ilustracion": "boton"
+        }
+      ]
+    },
+    {
+      "id": "armar-falda-cruzada",
+      "ruta": "mujer",
+      "titulo": "Armar una falda cruzada",
+      "nivel": "Básico",
+      "tiempo_min": 270,
+      "materiales": [
+        "Molde impreso de la sección Diseños",
+        "Popelina, lino o viscosa",
+        "Entretela para la pretina",
+        "Hilo del color de la tela"
+      ],
+      "pasos": [
+        {
+          "texto": "Corta la espalda al doblez y dos delanteros. La pretina y las cintas son rectángulos: trázalas con regla directo en la tela.",
+          "ilustracion": "corte"
+        },
+        {
+          "texto": "Cose las pinzas y plánchalas hacia el centro.",
+          "ilustracion": "pinza"
+        },
+        {
+          "texto": "Une los costados.",
+          "ilustracion": "costados"
+        },
+        {
+          "texto": "Remata la orilla de cada delantero: dobla 1 cm, luego 2 cm, y cose de arriba abajo.",
+          "ilustracion": "dobladillo"
+        },
+        {
+          "texto": "Une las dos mitades de la pretina y pégale entretela. Haz un ojal de 4 cm donde cae el costado derecho.",
+          "ilustracion": "ojal"
+        },
+        {
+          "texto": "Dobla las cintas a lo largo, cóselas, voltéalas y plánchalas.",
+          "ilustracion": "cinta"
+        },
+        {
+          "texto": "Cose la pretina a la cintura. Antes de cerrar las puntas, mete la cinta larga en la izquierda y la corta en la derecha.",
+          "ilustracion": "pretina"
+        },
+        {
+          "texto": "Cuelga la falda un día y haz el dobladillo. El molde trae 4 cm para eso.",
+          "ilustracion": "dobladillo"
+        }
+      ]
+    },
+    {
+      "id": "armar-falda-tableada",
+      "ruta": "mujer",
+      "titulo": "Armar una falda tableada",
+      "nivel": "Intermedio",
+      "tiempo_min": 420,
+      "materiales": [
+        "Molde impreso de la sección Diseños",
+        "Gabardina ligera, casimir o tela escocesa",
+        "Entretela",
+        "Cierre invisible de 20 cm",
+        "Trapo de algodón para planchar",
+        "Hilo del color de la tela"
+      ],
+      "pasos": [
+        {
+          "texto": "Corta las dos piezas al doblez. Marca cada línea de tabla con gis o hilván, de la cintura al bajo.",
+          "ilustracion": "marcar"
+        },
+        {
+          "texto": "Cose solo el costado derecho y haz el dobladillo ahora. Con las tablas dobladas sería mucho más difícil.",
+          "ilustracion": "dobladillo"
+        },
+        {
+          "texto": "Lleva cada línea sobre su pareja, todas hacia el mismo lado. Prende con alfileres de la cintura al bajo.",
+          "ilustracion": "tablas"
+        },
+        {
+          "texto": "Plancha las tablas con un trapo húmedo encima. Déjalas enfriar antes de moverlas.",
+          "ilustracion": "planchar"
+        },
+        {
+          "texto": "Cose cada tabla por su orilla, de la cintura a 12 cm hacia abajo.",
+          "ilustracion": "tablas"
+        },
+        {
+          "texto": "Pon el cierre en el costado izquierdo y cose el resto de esa costura.",
+          "ilustracion": "cierre"
+        },
+        {
+          "texto": "Hilvana la cintura, cose la pretina y agrega el broche.",
+          "ilustracion": "pretina"
+        }
+      ]
+    },
+    {
+      "id": "armar-falda-satinada",
+      "ruta": "mujer",
+      "titulo": "Armar una falda satinada al sesgo",
+      "nivel": "Básico",
+      "tiempo_min": 180,
+      "materiales": [
+        "Molde impreso de la sección Diseños",
+        "Satín, crepé satinado o viscosa",
+        "Resorte de 3 cm",
+        "Aguja 70/10",
+        "Hilo de poliéster"
+      ],
+      "pasos": [
+        {
+          "texto": "Extiende la tela en una sola capa y déjala reposar una hora antes de cortar.",
+          "ilustracion": "sesgo"
+        },
+        {
+          "texto": "Pon la flecha del molde paralela al orillo. Calca, voltea el molde sobre su centro y calca la otra mitad. Haz dos piezas.",
+          "ilustracion": "sesgo"
+        },
+        {
+          "texto": "Cose los costados con puntada de 2 mm, sin jalar. Plancha con poco calor.",
+          "ilustracion": "costados"
+        },
+        {
+          "texto": "Cuelga la falda un día completo para que el sesgo ceda.",
+          "ilustracion": "colgar"
+        },
+        {
+          "texto": "Dobla la cintura 5 mm y luego 3.5 cm. Cose el túnel y deja 5 cm abiertos.",
+          "ilustracion": "resorte"
+        },
+        {
+          "texto": "Mete el resorte, pruébate la falda, une las puntas y cierra.",
+          "ilustracion": "resorte"
+        },
+        {
+          "texto": "Empareja el largo con la falda puesta y haz un dobladillo angosto.",
+          "ilustracion": "dobladillo"
+        }
+      ]
+    },
+    {
+      "id": "armar-falda-sirena",
+      "ruta": "mujer",
+      "titulo": "Armar una falda sirena de seis gajos",
+      "nivel": "Intermedio",
+      "tiempo_min": 420,
+      "materiales": [
+        "Molde impreso de la sección Diseños",
+        "Crepé con cuerpo, gabardina ligera o casimir",
+        "Entretela",
+        "Cierre invisible de 20 cm",
+        "Hilo del color de la tela"
+      ],
+      "pasos": [
+        {
+          "texto": "Corta seis gajos iguales, todos con la flecha en el mismo sentido. Marca los dos piquetes de cada lado.",
+          "ilustracion": "gajos"
+        },
+        {
+          "texto": "Une tres gajos para el frente y tres para atrás. Haz coincidir cadera con cadera y rodilla con rodilla.",
+          "ilustracion": "gajos"
+        },
+        {
+          "texto": "Une los dos grupos por el costado derecho.",
+          "ilustracion": "costados"
+        },
+        {
+          "texto": "Pon el cierre en el costado izquierdo y cose el resto de esa costura.",
+          "ilustracion": "cierre"
+        },
+        {
+          "texto": "Haz cortes pequeños en el margen, a la altura de la rodilla, para que la curva no jale. Plancha abierto.",
+          "ilustracion": "piquetes"
+        },
+        {
+          "texto": "Cose la pretina y agrega el broche.",
+          "ilustracion": "pretina"
+        },
+        {
+          "texto": "Haz un dobladillo de 2 cm. Frunce apenas la orilla para que asiente en la curva.",
+          "ilustracion": "dobladillo"
+        }
+      ]
+    },
+    {
+      "id": "armar-chaleco-mujer",
+      "ruta": "mujer",
+      "titulo": "Armar un chaleco sastre",
+      "nivel": "Avanzado",
+      "tiempo_min": 600,
+      "materiales": [
+        "Molde impreso de la sección Diseños",
+        "Manta para la prueba",
+        "Lino con cuerpo, casimir o gabardina",
+        "Forro",
+        "Entretela",
+        "4 botones de 18 mm",
+        "Hilo del color de la tela"
+      ],
+      "pasos": [
+        {
+          "texto": "Cose una prueba en manta con todas las pinzas. El escote debe asentar sin abrirse.",
+          "ilustracion": "prueba_manta"
+        },
+        {
+          "texto": "Corta delanteros y espalda en tela y en forro. Pega una tira de entretela de 6 cm en el escote y en la orilla de los botones.",
+          "ilustracion": "corte"
+        },
+        {
+          "texto": "Cose las pinzas de busto y de cintura, en tela y en forro.",
+          "ilustracion": "pinza"
+        },
+        {
+          "texto": "Arma las carteras, cóselas en la línea marcada y plánchalas hacia arriba. Son de adorno.",
+          "ilustracion": "tapa"
+        },
+        {
+          "texto": "Une los hombros: tela con tela y forro con forro.",
+          "ilustracion": "hombros"
+        },
+        {
+          "texto": "Junta chaleco y forro, derecho con derecho. Cose escote, orilla, picos y las dos sisas. Deja abiertos los costados y el bajo de la espalda.",
+          "ilustracion": "forro"
+        },
+        {
+          "texto": "Haz cortes en las curvas y recorta los picos. Voltea los delanteros pasándolos por los hombros.",
+          "ilustracion": "piquetes"
+        },
+        {
+          "texto": "Cose los costados en una sola pasada: tela con tela y sigue forro con forro.",
+          "ilustracion": "costados"
+        },
+        {
+          "texto": "Cierra el bajo de la espalda por el revés y deja 10 cm abiertos. Voltea y ciérralos a mano.",
+          "ilustracion": "punto_escondido"
+        },
+        {
+          "texto": "Plancha. Haz los ojales en el delantero derecho y pega los cuatro botones.",
+          "ilustracion": "ojal"
+        }
+      ]
+    },
+    {
+      "id": "armar-kimono-abierto",
+      "ruta": "mujer",
+      "titulo": "Armar un kimono abierto",
+      "nivel": "Básico",
+      "tiempo_min": 180,
+      "materiales": [
+        "Molde impreso de la sección Diseños",
+        "Viscosa, gasa o popelina con caída",
+        "Hilo del color de la tela"
+      ],
+      "pasos": [
+        {
+          "texto": "Corta la espalda al doblez y dos delanteros en espejo. La banda es un rectángulo: trázala con regla directo en la tela.",
+          "ilustracion": "corte"
+        },
+        {
+          "texto": "Une hombros y parte de arriba de las mangas en una sola costura.",
+          "ilustracion": "hombros"
+        },
+        {
+          "texto": "Cose la parte de abajo de la manga y el costado. En la curva usa puntada corta.",
+          "ilustracion": "costados"
+        },
+        {
+          "texto": "Haz cortes en la curva de la axila, sin llegar a la costura. Plancha.",
+          "ilustracion": "piquetes"
+        },
+        {
+          "texto": "Haz el dobladillo de las mangas y del bajo.",
+          "ilustracion": "dobladillo"
+        },
+        {
+          "texto": "Une las dos mitades de la banda, dóblala a lo largo y plánchala.",
+          "ilustracion": "cinta"
+        },
+        {
+          "texto": "Prende la banda con su unión en el centro de la nuca y baja por los dos delanteros. Cósela y sobrehíla el margen.",
+          "ilustracion": "bies"
         }
       ]
     }
