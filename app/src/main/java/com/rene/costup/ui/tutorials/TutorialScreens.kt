@@ -76,7 +76,8 @@ private class Started(val tutorial: Tutorial, val design: PatternBlock?, val pro
 
 @Composable
 fun TutorialsScreen(app: AppContainer, onOpen: (String, String?) -> Unit) {
-    val progress by app.db.progress().all().collectAsState(initial = emptyList())
+    // Hasta saber qué hay a medias no se arma la lista: si no, «Sigue donde te quedaste» nacería escondido arriba.
+    val progress = app.progress.collectAsState().value ?: return
     val content = app.content
     val byId = remember(progress) { progress.associateBy { it.tutorialId } }
     val started = remember(progress) {
@@ -159,7 +160,7 @@ private fun TutorialRow(t: Tutorial, garment: PatternBlock?, p: TutorialProgress
 @Composable
 fun TutorialDetailScreen(app: AppContainer, id: String, design: String?, onBack: () -> Unit) {
     val t = app.content.tutorial(id)
-    val all by app.db.progress().all().collectAsState(initial = null)
+    val all by app.progress.collectAsState()
     val view = LocalView.current
     DisposableEffect(Unit) { view.keepScreenOn = true; onDispose { view.keepScreenOn = false } }
     val garment = PatternRegistry.byId(design.orEmpty())

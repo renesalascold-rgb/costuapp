@@ -81,7 +81,7 @@ import kotlinx.coroutines.launch
 /** Las personas a las que se les cose. */
 @Composable
 fun ProfilesScreen(app: AppContainer, onOpen: (Long) -> Unit) {
-    val profiles by app.db.profiles().all().collectAsState(initial = null)
+    val profiles by app.people.collectAsState()
     Column(Modifier.fillMaxSize()) {
         BigTitle("Medidas")
         val list = profiles ?: return@Column

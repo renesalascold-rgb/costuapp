@@ -46,6 +46,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
@@ -106,8 +107,8 @@ fun DesignScreen(
     val block = PatternRegistry.byId(id) ?: return
     val sheet = app.content.designs[id] ?: return
     val tutorial = app.content.tutorial(sheet.tutorial)
-    val profiles by app.db.profiles().all().collectAsState(initial = null)
-    val progress by app.db.progress().all().collectAsState(initial = emptyList())
+    val profiles by app.people.collectAsState()
+    val progress by app.progress.collectAsState()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
@@ -176,9 +177,10 @@ fun DesignScreen(
     val ink = onField(field)
     StatusBarIcons(dark = ink == Taller.Ink)
     val scroll = rememberLazyListState()
-    val nameHidden by remember { derivedStateOf { scroll.firstVisibleItemIndex > 0 || scroll.firstVisibleItemScrollOffset > 220 } }
+    val nameEnd = with(LocalDensity.current) { 84.dp.roundToPx() }
+    val nameHidden by remember(nameEnd) { derivedStateOf { scroll.firstVisibleItemIndex > 0 || scroll.firstVisibleItemScrollOffset > nameEnd } }
     val shopping = remember(shown, width, ready != null) { shoppingFor(block, sheet, amounts, width, exact = ready != null) }
-    val steps = progress.firstOrNull { it.tutorialId == progressKey(sheet.tutorial, id) }
+    val steps = progress?.firstOrNull { it.tutorialId == progressKey(sheet.tutorial, id) }
 
     Column(Modifier.fillMaxSize()) {
         // La barra y el dibujo comparten color: al bajar, el nombre sube a la barra.

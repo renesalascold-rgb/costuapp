@@ -4,6 +4,8 @@ import android.content.res.Resources
 import android.graphics.BitmapFactory
 import android.util.LruCache
 import androidx.annotation.DrawableRes
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.runtime.Composable
@@ -109,5 +111,7 @@ fun GarmentArt(id: String, modifier: Modifier = Modifier, alignment: Alignment =
     val image by produceState<ImageBitmap?>(recent.get(art), art) {
         value = recent.get(art) ?: withContext(Dispatchers.IO) { read(res, art) }
     }
-    image?.let { Image(it, contentDescription = null, modifier, alignment, ContentScale.Fit) } ?: Spacer(modifier)
+    // Si ya estaba leído aparece de inmediato; si no, entra suave.
+    val shown by animateFloatAsState(if (image != null) 1f else 0f, tween(160), label = "figurín")
+    image?.let { Image(it, contentDescription = null, modifier, alignment, ContentScale.Fit, alpha = shown) } ?: Spacer(modifier)
 }

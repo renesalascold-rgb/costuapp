@@ -69,7 +69,7 @@ fun TricksScreen(app: AppContainer) {
 
 @Composable
 private fun FabricTab(app: AppContainer) {
-    val profiles by app.db.profiles().all().collectAsState(initial = emptyList())
+    val profiles = app.people.collectAsState().value.orEmpty()
     var blockId by rememberSaveable { mutableStateOf(PatternRegistry.of(app.prefs.gender).first().id) }
     var widthText by rememberSaveable { mutableStateOf(app.prefs.fabricWidth.toString()) }
     var extraText by rememberSaveable { mutableStateOf(trim(DEFAULT_EXTRA_PERCENT)) }

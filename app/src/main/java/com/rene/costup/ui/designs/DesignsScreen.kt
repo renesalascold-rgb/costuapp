@@ -62,7 +62,7 @@ fun DesignsScreen(app: AppContainer, onOpen: (String) -> Unit, onNewProfile: () 
     val gender = app.prefs.gender
     var filter by rememberSaveable { mutableStateOf(ALL) }
     var picking by rememberSaveable { mutableStateOf(false) }
-    val profiles by app.db.profiles().all().collectAsState(initial = null)
+    val profiles by app.people.collectAsState()
     val sheets = app.content.designs
     val types = remember(gender) { PatternRegistry.types(gender) }
     val shown = remember(gender, filter) {
