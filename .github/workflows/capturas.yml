@@ -1,44 +1,16 @@
-name: Capturas (temporal)
+name: Firma (temporal)
 on:
   push:
     branches: [ "rediseno-capturas" ]
 permissions:
   contents: write
 jobs:
-  capturas:
+  firma:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: "17" }
-      - uses: gradle/actions/setup-gradle@v4
-      - name: Compilar
+      - name: ¿Hay una llave de depuración ya puesta?
         run: |
-          chmod +x gradlew
-          set -o pipefail
-          ./gradlew test assembleDebug 2>&1 | tee build.log
-      - name: Publicar errores
-        if: failure()
-        run: |
-          mkdir -p out && (grep -E "^e:|^w:|FAILED|error:|went wrong|Exception|ERROR" build.log > out/errores.txt || tail -80 build.log > out/errores.txt)
-      - name: KVM
-        if: success()
-        run: |
-          mkdir -p out && grep -E "^w:" build.log > out/avisos.txt || true
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-      - name: Emulador
-        if: success()
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 33
-          arch: x86_64
-          profile: pixel_5
-          disable-animations: false
-          script: pip install -q pillow && python3 .github/capturas.py
-      - name: Subir a rama de capturas
-        if: always()
-        run: |
-          mkdir -p out && cd out && git init -q -b capturas-rediseno && git config user.name ci && git config user.email ci@example.com
-          git add -A && git commit -q --allow-empty -m "capturas" && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" capturas-rediseno
+          mkdir out && (ls -la ~/.android 2>&1 || true) > out/firma.txt
+          cd out && git init -q -b capturas-rediseno && git config user.name ci && git config user.email ci@example.com
+          git add -A && git commit -q -m "firma" && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" capturas-rediseno
